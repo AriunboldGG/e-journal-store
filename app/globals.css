@@ -1,26 +1,596 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------
+   Цахим дэвтэр tokens. Defined once; everything else reads these.
+   ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #050807;
+  --surface: #0f1512;
+  --surface-2: #18201c;
+  --border: rgb(255 255 255 / 0.1);
+  --border-strong: rgb(255 255 255 / 0.18);
+  --text: #f4f7f5;
+  --muted: #9ba8a1;
+  --accent: #8be04e;
+  --accent-strong: #a3ef6c;
+  --accent-ink: #06140c;
+  --brand-deep: #0b5132;
+  --paper: #fbfdfb;
+  --paper-2: #eef3ef;
+  --paper-ink: #101a15;
+  --paper-muted: #4a5a52;
+  --paper-line: #d8e2db;
+  --rule-red: #d9483b;
+  --danger-on-dark: #ff9a8f;
+  --danger-on-paper: #b3261e;
+  --warn-on-dark: #f3c969;
+  --warn-on-paper: #8a5a00;
+  --ok-on-paper: #1f6b3a;
+  --grid-line: rgb(255 255 255 / 0.055);
+  --focus: var(--accent);
+
+  --radius-panel: 20px;
+  --radius-field: 12px;
+  --header-h: 64px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-ink: var(--accent-ink);
+  --color-brand-deep: var(--brand-deep);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-ink: var(--paper-ink);
+  --color-paper-muted: var(--paper-muted);
+  --color-paper-line: var(--paper-line);
+  --color-rule-red: var(--rule-red);
+  --color-danger: var(--danger-on-dark);
+  --color-danger-paper: var(--danger-on-paper);
+  --color-warn: var(--warn-on-dark);
+  --color-warn-paper: var(--warn-on-paper);
+  --color-ok-paper: var(--ok-on-paper);
+
+  --font-sans: var(--font-geologica), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geologica), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-panel: var(--radius-panel);
+  --radius-field: var(--radius-field);
+
+  --ease-out: var(--ease-out);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  /* ------------------------------------------------------------------
+     Base
+     ------------------------------------------------------------------ */
+  html {
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 24px);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--accent);
+  }
+
+  /* Display voice: the same family, cut sharper. */
+  .font-display {
+    font-variation-settings: "SHRP" 100;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    hyphens: manual;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Prices and quantities line up in columns. */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  * {
+    scrollbar-color: var(--surface-2) transparent;
+  }
+
+  /* Inside white paper cards the focus ring switches to deep green for contrast. */
+  .on-paper {
+    --focus: var(--brand-deep);
+    color: var(--paper-ink);
+  }
+
+}
+
+@layer components {
+  /* ------------------------------------------------------------------
+     Squared notebook paper. A faint grid at the top of every page that
+     fades out below the first screen.
+     ------------------------------------------------------------------ */
+  .paper-grid {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: min(1100px, 140vh);
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: center top;
+    mask-image: radial-gradient(ellipse 85% 70% at 50% 0%, #000 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 0%, #000 35%, transparent 100%);
+    z-index: 0;
+  }
+
+  /* The small red double rule from the notebook cover. Used under one key heading. */
+  .double-rule {
+    display: block;
+    width: 72px;
+    height: 7px;
+    border-top: 2px solid var(--rule-red);
+    border-bottom: 2px solid var(--rule-red);
+  }
+
+  /* Ruled lines for the order summary, like a ledger page. */
+  .ruled > * + * {
+    border-top: 1px solid var(--paper-line);
+  }
+
+  /* ------------------------------------------------------------------
+     Buttons. Pills. The primary carries the offset ring and the glow;
+     no other element on the site glows.
+     ------------------------------------------------------------------ */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+    transition:
+      transform 160ms var(--ease-out),
+      background-color 160ms var(--ease-out),
+      box-shadow 200ms var(--ease-out),
+      border-color 160ms var(--ease-out),
+      color 160ms var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(1px) scale(0.98);
+  }
+
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+    outline: 1px solid rgb(139 224 78 / 0.45);
+    outline-offset: 3px;
+    box-shadow: 0 10px 32px -10px rgb(139 224 78 / 0.6);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent-strong);
+    box-shadow: 0 14px 40px -10px rgb(139 224 78 / 0.75);
+  }
+
+  .btn-primary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  .btn-primary:disabled {
+    background: #3d5a2b;
+    color: rgb(244 247 245 / 0.75);
+    outline-color: transparent;
+    box-shadow: none;
+  }
+
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--surface-2);
+    border-color: rgb(255 255 255 / 0.3);
+  }
+
+  /* Solid dark button for use on white paper cards. */
+  .btn-ink {
+    background: var(--paper-ink);
+    color: var(--paper);
+  }
+
+  .btn-ink:hover:not(:disabled) {
+    background: var(--brand-deep);
+  }
+
+  .btn-ink:disabled {
+    background: var(--paper-2);
+    color: var(--paper-muted);
+  }
+
+  .btn-ghost {
+    color: var(--text);
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--surface-2);
+  }
+
+  .btn-sm {
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    color: var(--text);
+    transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+    cursor: pointer;
+  }
+
+  .icon-btn:hover {
+    background: var(--surface-2);
+  }
+
+  .icon-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* ------------------------------------------------------------------
+     Panels and fields
+     ------------------------------------------------------------------ */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-panel);
+  }
+
+  .paper-card {
+    background: var(--paper);
+    color: var(--paper-ink);
+    border-radius: var(--radius-panel);
+    --focus: var(--brand-deep);
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-field);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.4;
+    transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+  }
+
+  .field::placeholder {
+    color: rgb(155 168 161 / 0.85);
+  }
+
+  .field:hover {
+    border-color: var(--border-strong);
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgb(139 224 78 / 0.25);
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: var(--danger-on-dark);
+  }
+
+  .field[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 3px rgb(255 154 143 / 0.25);
+  }
+
+  .field:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  textarea.field {
+    min-height: 128px;
+    resize: vertical;
+  }
+
+  select.field {
+    appearance: none;
+    padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%239BA8A1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+  }
+
+  .label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    color: var(--text);
+  }
+
+  .hint {
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+
+  .error-text {
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    color: var(--danger-on-dark);
+  }
+
+  /* Custom checkbox that still is a native checkbox. */
+  .check {
+    appearance: none;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface-2);
+    display: inline-grid;
+    place-content: center;
+    cursor: pointer;
+    transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+  }
+
+  .check::after {
+    content: "";
+    width: 11px;
+    height: 6px;
+    border-left: 2.5px solid var(--accent-ink);
+    border-bottom: 2.5px solid var(--accent-ink);
+    transform: translateY(-1px) rotate(-45deg) scale(0);
+    transition: transform 140ms var(--ease-out);
+  }
+
+  .check:checked {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .check:checked::after {
+    transform: translateY(-1px) rotate(-45deg) scale(1);
+  }
+
+  .check-radio {
+    border-radius: 9999px;
+  }
+
+  .check-radio::after {
+    width: 10px;
+    height: 10px;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--accent-ink);
+    transform: scale(0);
+  }
+
+  .check-radio:checked::after {
+    transform: scale(1);
+  }
+
+  /* Underlined text links */
+  .link {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: rgb(139 224 78 / 0.6);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1.5px;
+    transition: text-decoration-color 160ms var(--ease-out), color 160ms var(--ease-out);
+  }
+
+  .link:hover {
+    color: var(--accent-strong);
+    text-decoration-color: currentColor;
+  }
+
+  /* Skeleton shimmer */
+  .skeleton {
+    background: linear-gradient(90deg, var(--surface) 0%, var(--surface-2) 50%, var(--surface) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+    border-radius: 12px;
+  }
+
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+
+  .hero-card {
+    transform: rotate(var(--tilt, 0deg));
+    animation: card-rise 900ms var(--ease-out) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .bump {
+    animation: count-bump 420ms var(--ease-out);
+  }
+
+  .toast-in {
+    animation: toast-in 260ms var(--ease-out) both;
+  }
+
+  .sheet-right[data-state="open"] {
+    animation: sheet-in-right 320ms var(--ease-out);
+  }
+
+  .sheet-right[data-state="closed"] {
+    animation: sheet-out-right 220ms var(--ease-out);
+  }
+
+  .overlay[data-state="open"] {
+    animation: fade-in 240ms var(--ease-out);
+  }
+
+  .overlay[data-state="closed"] {
+    animation: fade-out 200ms var(--ease-out);
+  }
+
+  .menu-panel[data-state="open"] {
+    animation: fade-in 200ms var(--ease-out);
+  }
+
+  .menu-panel[data-state="closed"] {
+    animation: fade-out 160ms var(--ease-out);
+  }
+}
+/* ------------------------------------------------------------------
+   Motion: the one hero entrance, and the add-to-cart response.
+   Content is visible by default; animations only add movement.
+   ------------------------------------------------------------------ */
+@keyframes card-rise {
+  from {
+    transform: translateY(28px) rotate(var(--tilt, 0deg));
+    opacity: 0.001;
+  }
+  to {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+    opacity: 1;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes count-bump {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes sheet-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes sheet-out-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

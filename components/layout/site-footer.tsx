@@ -1,0 +1,93 @@
+import Link from "next/link";
+import { cacheLife } from "next/cache";
+import { Mail, MapPin, Phone, Clock } from "lucide-react";
+import { mainNav, site } from "@/lib/site";
+import { StoreLinks } from "./store-links";
+
+async function CurrentYear() {
+  "use cache";
+  cacheLife("days");
+  return <>{new Date().getFullYear()}</>;
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="relative mt-24 border-t border-line bg-surface/40">
+      <div className="mx-auto grid max-w-[1200px] gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1.2fr_1.1fr]">
+        <div>
+          <p className="font-display text-xl font-semibold tracking-[-0.02em]">
+            Цахим <span className="text-accent">дэвтэр</span>
+          </p>
+          <p className="mt-3 max-w-xs text-muted">{site.tagline}</p>
+          <a
+            href={site.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link mt-5 inline-block"
+          >
+            Facebook хуудас
+          </a>
+        </div>
+
+        <nav aria-label="Хөл хэсгийн цэс">
+          <h2 className="text-sm font-semibold text-muted">Цэс</h2>
+          <ul className="mt-3 space-y-1">
+            {mainNav.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="inline-flex min-h-10 items-center hover:text-accent-strong">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/cart" className="inline-flex min-h-10 items-center hover:text-accent-strong">
+                Сагс
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 className="text-sm font-semibold text-muted">Холбоо барих</h2>
+          <ul className="mt-3 space-y-3">
+            <li className="flex gap-3">
+              <Phone size={18} className="mt-1 shrink-0 text-muted" aria-hidden />
+              <a href={`tel:${site.phone}`} className="tnum hover:text-accent-strong">
+                {site.phoneDisplay}
+              </a>
+            </li>
+            <li className="flex gap-3">
+              <Mail size={18} className="mt-1 shrink-0 text-muted" aria-hidden />
+              <a href={`mailto:${site.email}`} className="break-all hover:text-accent-strong">
+                {site.email}
+              </a>
+            </li>
+            <li className="flex gap-3">
+              <MapPin size={18} className="mt-1 shrink-0 text-muted" aria-hidden />
+              <span>{site.address}</span>
+            </li>
+            <li className="flex gap-3">
+              <Clock size={18} className="mt-1 shrink-0 text-muted" aria-hidden />
+              <span>{site.hours}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="text-sm font-semibold text-muted">Цахим дэвтэр апп</h2>
+          <StoreLinks className="mt-3" />
+        </div>
+      </div>
+      <div className="border-t border-line">
+        <div className="mx-auto flex max-w-[1200px] flex-col gap-2 px-5 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p>
+            © <CurrentYear /> {site.company}
+          </p>
+          <a href={site.privacy} target="_blank" rel="noopener noreferrer" className="link w-fit text-muted">
+            Нууцлалын бодлого
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}
