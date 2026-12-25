@@ -30,6 +30,9 @@ create table public.products (
   stock integer not null default 0 check (stock >= 0),
   category_id uuid not null references public.categories (id) on delete restrict,
   specs jsonb not null default '[]'::jsonb check (jsonb_typeof(specs) = 'array'),
+  season text not null default 'all' check (season in ('winter', 'spring-autumn', 'summer', 'all')),
+  -- Empty array means one size (bags, scarves).
+  sizes text[] not null default '{}',
   is_featured boolean not null default false,
   is_active boolean not null default true,
   created_at timestamptz not null default now()
@@ -49,7 +52,8 @@ create table public.product_images (
 create index product_images_product_idx on public.product_images (product_id, sort_order);
 
 create type public.order_status as enum ('pending', 'confirmed', 'delivering', 'completed', 'cancelled');
-create type public.payment_method as enum ('bank_transfer', 'cash_on_delivery');
+create type public.payment_method as enum ('qpay', 'bank_transfer', 'cash_on_delivery');
+create type public.payment_status as enum ('unpaid', 'paid');
 
 create sequence public.order_number_seq start 1001;
 
@@ -64,6 +68,9 @@ create table public.orders (
   address text not null check (char_length(address) between 5 and 300),
   note text check (note is null or char_length(note) <= 500),
   payment_method public.payment_method not null,
+  -- Set to 'paid' only by the QPay callback handler (server side), never by the browser.
+  payment_status public.payment_status not null default 'unpaid',
+  qpay_invoice_id text,
   subtotal integer not null check (subtotal >= 0),
   delivery_fee integer not null default 0 check (delivery_fee >= 0),
   total integer not null check (total >= 0),
@@ -80,6 +87,7 @@ create table public.order_items (
   order_id uuid not null references public.orders (id) on delete cascade,
   product_id uuid references public.products (id) on delete set null,
   product_name text not null,
+  size text check (size is null or char_length(size) between 1 and 20),
   unit_price integer not null check (unit_price >= 0),
   quantity integer not null check (quantity between 1 and 99)
 );
@@ -209,6 +217,7 @@ declare
   -- TODO(owner): delivery fee policy is unknown; orders record 0 until it is set.
   v_delivery_fee integer := 0;
   v_line record;
+  v_lines jsonb;
   v_wanted jsonb;
 begin
   if v_user is null then
@@ -226,15 +235,35 @@ begin
     raise exception 'EMPTY_CART' using errcode = 'P0001';
   end if;
 
-  -- One row per product, quantities summed.
+  -- One row per product and size; then one row per product for the stock check.
+  select jsonb_agg(jsonb_build_object('product_id', product_id, 'size', size, 'quantity', quantity))
+  into v_lines
+  from (
+    select (e ->> 'product_id')::uuid as product_id,
+           nullif(e ->> 'size', '') as size,
+           sum((e ->> 'quantity')::integer)::integer as quantity
+    from jsonb_array_elements(p_items) e
+    group by 1, 2
+  ) agg;
+
   select jsonb_agg(jsonb_build_object('product_id', product_id, 'quantity', quantity))
   into v_wanted
   from (
-    select (e ->> 'product_id')::uuid as product_id,
-           sum((e ->> 'quantity')::integer)::integer as quantity
-    from jsonb_array_elements(p_items) e
+    select w.product_id, sum(w.quantity)::integer as quantity
+    from jsonb_to_recordset(v_lines) as w(product_id uuid, size text, quantity integer)
     group by 1
   ) agg;
+
+  -- A size must be one the product offers; one-size products take no size.
+  if exists (
+    select 1
+    from jsonb_to_recordset(v_lines) as w(product_id uuid, size text, quantity integer)
+    join public.products p on p.id = w.product_id
+    where (cardinality(p.sizes) = 0 and w.size is not null)
+       or (cardinality(p.sizes) > 0 and (w.size is null or not (w.size = any (p.sizes))))
+  ) then
+    raise exception 'BAD_SIZE' using errcode = 'P0001';
+  end if;
 
   if exists (
     select 1 from jsonb_to_recordset(v_wanted) as w(product_id uuid, quantity integer)
@@ -275,9 +304,9 @@ begin
   )
   returning id into v_order_id;
 
-  insert into public.order_items (order_id, product_id, product_name, unit_price, quantity)
-  select v_order_id, p.id, p.name, p.price, w.quantity
-  from jsonb_to_recordset(v_wanted) as w(product_id uuid, quantity integer)
+  insert into public.order_items (order_id, product_id, product_name, size, unit_price, quantity)
+  select v_order_id, p.id, p.name, w.size, p.price, w.quantity
+  from jsonb_to_recordset(v_lines) as w(product_id uuid, size text, quantity integer)
   join public.products p on p.id = w.product_id;
 
   update public.products p

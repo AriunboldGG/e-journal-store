@@ -4,8 +4,8 @@ import { cx } from "@/lib/format";
 export function StockBadge({ stock, tone = "paper", showCount = false }: { stock: number; tone?: "paper" | "dark"; showCount?: boolean }) {
   const state = stockState(stock);
   const dot = {
-    in: "bg-[#2f9e55]",
-    low: "bg-[#d99a1e]",
+    in: "bg-dot-ok",
+    low: "bg-dot-warn",
     out: "bg-rule-red",
   }[state];
   const text =

@@ -1,5 +1,6 @@
 "use client";
 
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Dialog } from "radix-ui";
@@ -67,6 +68,7 @@ export function MobileMenu({ account }: { account: ReactNode }) {
             }}>
               {account}
             </div>
+            <ThemeToggle withLabel className="mt-6" />
             <div className="mt-auto pt-10 text-muted">
               <a href={`tel:${site.phone}`} className="link block w-fit py-2">
                 {site.phoneDisplay}

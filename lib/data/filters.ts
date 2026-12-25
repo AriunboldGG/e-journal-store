@@ -1,4 +1,4 @@
-import type { ProductFilters, SortKey } from "./types";
+import { seasonFilters, type ProductFilters, type Season, type SortKey } from "./types";
 
 export const sortOptions: Array<{ value: SortKey; label: string }> = [
   { value: "new", label: "Шинэ" },
@@ -22,9 +22,11 @@ export function parseFilters(params: RawParams): ProductFilters {
   const sort = one(params.sort);
   const page = Number.parseInt(one(params.page), 10);
   const category = one(params.category);
+  const season = one(params.season) as Season;
   return {
     q: one(params.q).slice(0, 60),
     category: /^[a-z0-9-]{1,40}$/.test(category) ? category : "",
+    season: (seasonFilters as string[]).includes(season) ? season : "",
     min: money(one(params.min)),
     max: money(one(params.max)),
     inStock: one(params.stock) === "1",
@@ -38,6 +40,7 @@ export function filtersToQuery(f: Partial<ProductFilters>): string {
   const p = new URLSearchParams();
   if (f.q) p.set("q", f.q);
   if (f.category) p.set("category", f.category);
+  if (f.season) p.set("season", f.season);
   if (f.min !== null && f.min !== undefined) p.set("min", String(f.min));
   if (f.max !== null && f.max !== undefined) p.set("max", String(f.max));
   if (f.inStock) p.set("stock", "1");

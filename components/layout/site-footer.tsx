@@ -23,7 +23,7 @@ export function SiteFooter() {
             href={site.facebook}
             target="_blank"
             rel="noopener noreferrer"
-            className="link mt-5 inline-block"
+            className="link mt-5 inline-flex min-h-10 items-center"
           >
             Facebook хуудас
           </a>
@@ -49,24 +49,24 @@ export function SiteFooter() {
 
         <div>
           <h2 className="text-sm font-semibold text-muted">Холбоо барих</h2>
-          <ul className="mt-3 space-y-3">
-            <li className="flex gap-3">
+          <ul className="mt-3 space-y-1">
+            <li className="flex min-h-10 items-start gap-3 py-1.5">
               <Phone size={18} className="mt-1 shrink-0 text-muted" aria-hidden />
-              <a href={`tel:${site.phone}`} className="tnum hover:text-accent-strong">
+              <a href={`tel:${site.phone}`} className="tnum -my-2 inline-flex min-h-10 items-center hover:text-accent-strong">
                 {site.phoneDisplay}
               </a>
             </li>
-            <li className="flex gap-3">
+            <li className="flex min-h-10 items-start gap-3 py-1.5">
               <Mail size={18} className="mt-1 shrink-0 text-muted" aria-hidden />
-              <a href={`mailto:${site.email}`} className="break-all hover:text-accent-strong">
+              <a href={`mailto:${site.email}`} className="-my-2 inline-flex min-h-10 items-center break-all hover:text-accent-strong">
                 {site.email}
               </a>
             </li>
-            <li className="flex gap-3">
+            <li className="flex min-h-10 items-start gap-3 py-1.5">
               <MapPin size={18} className="mt-1 shrink-0 text-muted" aria-hidden />
               <span>{site.address}</span>
             </li>
-            <li className="flex gap-3">
+            <li className="flex min-h-10 items-start gap-3 py-1.5">
               <Clock size={18} className="mt-1 shrink-0 text-muted" aria-hidden />
               <span>{site.hours}</span>
             </li>
@@ -83,7 +83,7 @@ export function SiteFooter() {
           <p>
             © <CurrentYear /> {site.company}
           </p>
-          <a href={site.privacy} target="_blank" rel="noopener noreferrer" className="link w-fit text-muted">
+          <a href={site.privacy} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-10 w-fit items-center text-muted">
             Нууцлалын бодлого
           </a>
         </div>

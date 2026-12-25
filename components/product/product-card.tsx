@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Ruler } from "lucide-react";
 import { AddToCartButton } from "@/components/cart/add-to-cart-button";
 import type { Product } from "@/lib/data/types";
 import { Price, discountPercent } from "./price";
@@ -12,7 +13,7 @@ export function toCartInput(p: Product) {
     name: p.name,
     price: p.price,
     stock: p.stock,
-    image: p.images[0]?.url ?? "/products/printer-80-1.svg",
+    image: p.images[0]?.url ?? "/icon.svg",
     alt: p.images[0]?.alt ?? p.name,
   };
 }
@@ -22,7 +23,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
   const off = discountPercent(product.price, product.compare_at_price);
   return (
     <article className="paper-card group relative flex h-full flex-col overflow-hidden">
-      <div className="relative aspect-square overflow-hidden bg-paper">
+      <div className="relative aspect-[4/5] overflow-hidden bg-paper-2">
         {image ? (
           <Image
             src={image.url}
@@ -30,7 +31,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
             fill
             priority={priority}
             sizes="(min-width: 1280px) 270px, (min-width: 1024px) 22vw, (min-width: 640px) 45vw, 46vw"
-            className="object-contain p-3 transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.04]"
+            className="object-cover transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.04]"
           />
         ) : null}
         {off ? (
@@ -43,7 +44,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
         <h3 className="line-clamp-2 min-h-[2.75em] text-[0.9375rem] font-medium leading-snug sm:text-base">
           <Link
             href={`/products/${product.slug}`}
-            className="after:absolute after:inset-0 after:rounded-[20px] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-[-3px] focus-visible:after:outline-brand-deep"
+            className="after:absolute after:inset-0 after:rounded-[20px] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-[-3px] focus-visible:after:outline-paper-focus"
           >
             {product.name}
           </Link>
@@ -51,7 +52,19 @@ export function ProductCard({ product, priority = false }: { product: Product; p
         <Price price={product.price} compareAt={product.compare_at_price} />
         <StockBadge stock={product.stock} />
         <div className="relative z-10 mt-auto pt-1">
-          <AddToCartButton product={toCartInput(product)} size="sm" compact className="w-full px-3" />
+          {product.sizes.length > 0 && product.stock > 0 ? (
+            // Clothes need a size first, so the card leads to the product page.
+            <Link
+              href={`/products/${product.slug}`}
+              className="btn btn-ink btn-sm w-full px-3"
+              aria-label={`${product.name}: хэмжээ сонгох`}
+            >
+              <Ruler size={18} aria-hidden />
+              Хэмжээ сонгох
+            </Link>
+          ) : (
+            <AddToCartButton product={toCartInput(product)} size="sm" compact className="w-full px-3" />
+          )}
         </div>
       </div>
     </article>
@@ -61,7 +74,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
 export function ProductCardSkeleton() {
   return (
     <div className="overflow-hidden rounded-[20px] bg-surface">
-      <div className="skeleton aspect-square rounded-none" />
+      <div className="skeleton aspect-[4/5] rounded-none" />
       <div className="space-y-3 p-4">
         <div className="skeleton h-4 w-11/12" />
         <div className="skeleton h-4 w-2/3" />

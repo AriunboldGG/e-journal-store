@@ -23,11 +23,11 @@ export function QuantityStepper({ value, max, onChange, label, tone = "dark", si
       role="group"
       aria-label={label}
       className={cx(
-        "inline-flex items-center rounded-full border px-0.5",
+        "inline-flex items-center rounded-full border px-0.5 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2",
         h,
         tone === "paper"
-          ? "border-paper-line bg-paper text-paper-ink"
-          : "border-line bg-surface-2 text-text",
+          ? "border-paper-line bg-paper text-paper-ink outline-paper-focus"
+          : "border-line bg-surface-2 text-text outline-accent",
       )}
     >
       <button
@@ -50,7 +50,7 @@ export function QuantityStepper({ value, max, onChange, label, tone = "dark", si
           if (Number.isFinite(n)) onChange(Math.max(1, Math.min(n, max)));
         }}
         aria-label="Тоо ширхэг"
-        className="tnum w-10 bg-transparent text-center font-semibold [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none"
+        className="tnum h-full w-10 bg-transparent text-center font-semibold [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none"
       />
       <button
         type="button"

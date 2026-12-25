@@ -13,6 +13,11 @@ type Props = {
   className?: string;
   /** Short label for tight spaces such as product cards. */
   compact?: boolean;
+  /** Chosen size; null for one-size products. */
+  chosenSize?: string | null;
+  /** Called instead of adding when the product has sizes and none is chosen. */
+  onMissingSize?: () => void;
+  needsSize?: boolean;
 };
 
 export function AddToCartButton({
@@ -22,11 +27,14 @@ export function AddToCartButton({
   size = "md",
   className,
   compact = false,
+  chosenSize = null,
+  onMissingSize,
+  needsSize = false,
 }: Props) {
   const { add, lines, hydrated } = useCart();
   const [added, setAdded] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const inCart = lines.find((l) => l.id === product.id)?.quantity ?? 0;
+  const inCart = lines.filter((l) => l.id === product.id).reduce((n, l) => n + l.quantity, 0);
   const soldOut = product.stock <= 0;
   const full = hydrated && !soldOut && inCart >= product.stock;
 
@@ -49,7 +57,11 @@ export function AddToCartButton({
       type="button"
       disabled={soldOut || full}
       onClick={() => {
-        const n = add(product, quantity);
+        if (needsSize && !chosenSize) {
+          onMissingSize?.();
+          return;
+        }
+        const n = add(product, quantity, chosenSize);
         if (n > 0) {
           setAdded(true);
           if (timer.current) clearTimeout(timer.current);

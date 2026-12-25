@@ -10,12 +10,12 @@ export function CartToast() {
   return (
     <div
       aria-live="polite"
-      className="pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] z-40 flex justify-center px-4 lg:bottom-6"
+      className="pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] z-40 flex justify-center px-4 md:bottom-6"
     >
       {toast ? (
         <div
           key={toast.id}
-          className="toast-in pointer-events-auto flex max-w-md items-center gap-3 rounded-full border border-line-strong bg-surface py-2 pl-4 pr-2 shadow-[0_16px_40px_-12px_rgb(0_0_0/0.8)]"
+          className="toast-in pointer-events-auto flex max-w-md items-center gap-3 rounded-full border border-line-strong bg-surface py-2 pl-4 pr-2 shadow-[0_16px_40px_-12px_var(--shadow)]"
         >
           <CheckCircle2 size={20} className="shrink-0 text-accent" aria-hidden />
           <p className="text-[0.9375rem]">{toast.text}</p>

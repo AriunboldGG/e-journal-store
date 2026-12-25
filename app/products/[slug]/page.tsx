@@ -9,6 +9,7 @@ import { StockBadge } from "@/components/product/stock-badge";
 import { PurchasePanel } from "@/components/product/purchase-panel";
 import { ProductCard, toCartInput } from "@/components/product/product-card";
 import { site } from "@/lib/site";
+import { seasonLabel } from "@/lib/data/types";
 
 export async function generateStaticParams() {
   const slugs = await getAllProductSlugs();
@@ -46,6 +47,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
     description: product.description,
     sku: product.id,
     category: product.category_name,
+    ...(product.sizes.length > 0 ? { size: product.sizes } : {}),
     image: product.images.map((i) => new URL(i.url, site.url).toString()),
     offers: {
       "@type": "Offer",
@@ -59,7 +61,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
   };
 
   return (
-    <div className="mx-auto max-w-[1200px] px-5 pb-24 sm:px-8 lg:pb-0">
+    <div className="mx-auto max-w-[1200px] px-5 pb-24 sm:px-8 md:pb-0">
       <script
         type="application/ld+json"
         // JSON.stringify output is safe once "<" is escaped.
@@ -86,10 +88,10 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         </ol>
       </nav>
 
-      <div className="mt-2 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-14">
+      <div className="mt-2 grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] md:gap-10 lg:gap-14">
         <Gallery images={product.images} name={product.name} />
 
-        <div className="lg:pt-4">
+        <div className="md:pt-2 lg:pt-4">
           <h1 className="font-display text-[1.75rem] font-medium leading-[1.15] tracking-[-0.025em] sm:text-4xl">
             {product.name}
           </h1>
@@ -103,12 +105,13 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
               </span>
             ) : null}
           </div>
-          <div className="mt-3">
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
             <StockBadge stock={product.stock} tone="dark" showCount />
+            <span className="rounded-full border border-line px-3 py-1 text-sm text-muted">{seasonLabel[product.season]}</span>
           </div>
 
           <div className="mt-8">
-            <PurchasePanel product={toCartInput(product)} />
+            <PurchasePanel product={toCartInput(product)} sizes={product.sizes} />
           </div>
 
           <div className="mt-10 border-t border-line pt-8">

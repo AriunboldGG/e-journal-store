@@ -9,8 +9,9 @@ export function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function NavLinks() {
-  const pathname = usePathname();
+export function NavLinks({ pathname: fixed }: { pathname?: string } = {}) {
+  const live = usePathname();
+  const pathname = fixed ?? live;
   return (
     <ul className="flex items-center gap-1">
       {mainNav.map((item) => {

@@ -12,7 +12,10 @@ import {
 } from "react";
 
 export type CartLine = {
+  /** Product id plus size: the same shirt in M and L is two lines. */
+  key: string;
   id: string;
+  size: string | null;
   slug: string;
   name: string;
   price: number;
@@ -22,7 +25,9 @@ export type CartLine = {
   quantity: number;
 };
 
-export type CartProductInput = Omit<CartLine, "quantity">;
+export type CartProductInput = Omit<CartLine, "quantity" | "key" | "size">;
+
+export const lineKey = (id: string, size: string | null) => (size ? `${id}::${size}` : id);
 
 type Removed = { line: CartLine; index: number };
 
@@ -34,9 +39,11 @@ type CartContextValue = {
   count: number;
   subtotal: number;
   /** Adds up to the available stock. Returns how many were actually added. */
-  add: (product: CartProductInput, quantity?: number) => number;
-  setQuantity: (id: string, quantity: number) => void;
-  remove: (id: string) => void;
+  add: (product: CartProductInput, quantity?: number, size?: string | null) => number;
+  setQuantity: (key: string, quantity: number) => void;
+  remove: (key: string) => void;
+  /** How many of a product are in the cart across all sizes. */
+  countOf: (id: string) => number;
   undoRemove: () => void;
   lastRemoved: CartLine | null;
   clear: () => void;
@@ -48,7 +55,7 @@ type CartContextValue = {
   toast: Toast | null;
 };
 
-const STORAGE_KEY = "td-cart-v1";
+const STORAGE_KEY = "td-cart-v2";
 const MAX_PER_LINE = 99;
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -61,6 +68,7 @@ function readStorage(): CartLine[] {
     if (!Array.isArray(parsed)) return [];
     return parsed.filter(
       (l): l is CartLine =>
+        typeof l?.key === "string" &&
         typeof l?.id === "string" &&
         typeof l?.name === "string" &&
         Number.isInteger(l?.quantity) &&
@@ -115,11 +123,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const add = useCallback<CartContextValue["add"]>(
-    (product, quantity = 1) => {
+    (product, quantity = 1, size = null) => {
       const current = linesRef.current;
-      const existing = current.find((l) => l.id === product.id);
+      const key = lineKey(product.id, size);
+      const existing = current.find((l) => l.key === key);
       const have = existing?.quantity ?? 0;
-      const limit = Math.min(product.stock, MAX_PER_LINE);
+      // Stock is per product, shared by all its sizes.
+      const otherSizes = current.filter((l) => l.id === product.id && l.key !== key).reduce((n, l) => n + l.quantity, 0);
+      const limit = Math.min(product.stock - otherSizes, MAX_PER_LINE);
       const canAdd = Math.max(0, Math.min(quantity, limit - have));
       if (canAdd === 0) {
         showToast(
@@ -130,12 +141,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
         return 0;
       }
       const next = existing
-        ? current.map((l) =>
-            l.id === product.id
-              ? { ...l, ...product, quantity: have + canAdd }
-              : l,
-          )
-        : [...current, { ...product, quantity: canAdd }];
+        ? current.map((l) => (l.key === key ? { ...l, ...product, quantity: have + canAdd } : l))
+        : [...current, { ...product, key, size, quantity: canAdd }];
       linesRef.current = next;
       setLines(next);
       setBumpKey((k) => k + 1);
@@ -150,32 +157,36 @@ export function CartProvider({ children }: { children: ReactNode }) {
     [showToast],
   );
 
-  const setQuantity = useCallback((id: string, quantity: number) => {
-    const next = linesRef.current.map((l) =>
-      l.id === id
-        ? {
-            ...l,
-            quantity: Math.max(1, Math.min(Math.floor(quantity) || 1, l.stock, MAX_PER_LINE)),
-          }
-        : l,
-    );
+  const setQuantity = useCallback((key: string, quantity: number) => {
+    const current = linesRef.current;
+    const next = current.map((l) => {
+      if (l.key !== key) return l;
+      const otherSizes = current.filter((o) => o.id === l.id && o.key !== key).reduce((n, o) => n + o.quantity, 0);
+      const max = Math.max(1, Math.min(l.stock - otherSizes, MAX_PER_LINE));
+      return { ...l, quantity: Math.max(1, Math.min(Math.floor(quantity) || 1, max)) };
+    });
     linesRef.current = next;
     setLines(next);
   }, []);
 
   const removedRef = useRef<Removed | null>(null);
 
-  const remove = useCallback((id: string) => {
+  const remove = useCallback((key: string) => {
     const current = linesRef.current;
-    const index = current.findIndex((l) => l.id === id);
+    const index = current.findIndex((l) => l.key === key);
     if (index === -1) return;
     const entry = { line: current[index], index };
     removedRef.current = entry;
     setRemoved(entry);
-    const next = current.filter((l) => l.id !== id);
+    const next = current.filter((l) => l.key !== key);
     linesRef.current = next;
     setLines(next);
   }, []);
+
+  const countOf = useCallback(
+    (id: string) => linesRef.current.filter((l) => l.id === id).reduce((n, l) => n + l.quantity, 0),
+    [],
+  );
 
   const undoRemove = useCallback(() => {
     const r = removedRef.current;
@@ -183,7 +194,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setRemoved(null);
     if (!r) return;
     const current = linesRef.current;
-    if (current.some((l) => l.id === r.line.id)) return;
+    if (current.some((l) => l.key === r.line.key)) return;
     const next = current.slice();
     next.splice(Math.min(r.index, next.length), 0, r.line);
     linesRef.current = next;
@@ -201,13 +212,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const changed: string[] = [];
     const current = linesRef.current;
     const next: CartLine[] = [];
+    const used = new Map<string, number>();
     for (const line of current) {
       const f = fresh.find((x) => x.id === line.id);
-      if (!f || f.stock <= 0) {
+      const left = (f?.stock ?? 0) - (used.get(line.id) ?? 0);
+      if (!f || left <= 0) {
         changed.push(line.name);
         continue;
       }
-      const quantity = Math.min(line.quantity, f.stock, MAX_PER_LINE);
+      const quantity = Math.min(line.quantity, left, MAX_PER_LINE);
+      used.set(line.id, (used.get(line.id) ?? 0) + quantity);
       if (f.price !== line.price || quantity !== line.quantity) changed.push(f.name);
       next.push({ ...line, name: f.name, price: f.price, stock: f.stock, quantity });
     }
@@ -236,6 +250,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       add,
       setQuantity,
       remove,
+      countOf,
       undoRemove,
       lastRemoved: removed?.line ?? null,
       clear,
@@ -245,7 +260,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       bumpKey,
       toast,
     }),
-    [lines, hydrated, add, setQuantity, remove, undoRemove, removed, clear, reconcile, isOpen, bumpKey, toast],
+    [lines, hydrated, add, setQuantity, remove, countOf, undoRemove, removed, clear, reconcile, isOpen, bumpKey, toast],
   );
 
   return <CartContext value={value}>{children}</CartContext>;

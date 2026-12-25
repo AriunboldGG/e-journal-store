@@ -3,39 +3,120 @@
 /* ------------------------------------------------------------------
    Цахим дэвтэр tokens. Defined once; everything else reads these.
    ------------------------------------------------------------------ */
-:root {
+/* Dark is the default. A blocking script in <head> sets data-theme from the
+   td-theme cookie before first paint, so there is no flash. */
+:root,
+[data-theme="dark"] {
   --bg: #050807;
   --surface: #0f1512;
   --surface-2: #18201c;
   --border: rgb(255 255 255 / 0.1);
   --border-strong: rgb(255 255 255 / 0.18);
+  --border-hover: rgb(255 255 255 / 0.3);
   --text: #f4f7f5;
   --muted: #9ba8a1;
+  --placeholder: rgb(155 168 161 / 0.85);
   --accent: #8be04e;
   --accent-strong: #a3ef6c;
   --accent-ink: #06140c;
+  --accent-ring: rgb(139 224 78 / 0.45);
+  --accent-glow: rgb(139 224 78 / 0.6);
+  --accent-glow-strong: rgb(139 224 78 / 0.75);
+  --accent-focus: rgb(139 224 78 / 0.25);
   --brand-deep: #0b5132;
-  --paper: #fbfdfb;
+  --on-brand: #eef6f0;
+  --on-brand-soft: #e3efe7;
+  --on-brand-muted: #c3d6ca;
+  --device: #07110c;
+  /* "Paper" cards: white on light, a raised dark surface on dark. */
+  --paper: #121a16;
+  --paper-2: #1b241f;
+  --paper-ink: #f4f7f5;
+  --paper-muted: #a3b0a9;
+  --paper-line: rgb(255 255 255 / 0.1);
+  --ink-hover: #d5ded9;
+  --paper-focus: #8be04e;
+  --rule-red: #d9483b;
+  --danger-on-dark: #ff9a8f;
+  --danger-on-paper: #ff9a8f;
+  --danger-focus: rgb(255 154 143 / 0.25);
+  --warn-on-dark: #f3c969;
+  --warn-on-paper: #f3c969;
+  --ok-on-paper: #7fd67a;
+  --dot-ok: #2f9e55;
+  --dot-warn: #d99a1e;
+  --disabled-bg: #3d5a2b;
+  --disabled-text: rgb(244 247 245 / 0.75);
+  --grid-line: rgb(255 255 255 / 0.055);
+  --shadow: rgb(0 0 0 / 0.9);
+  --shadow-soft: rgb(0 0 0 / 0.7);
+  --overlay: rgb(0 0 0 / 0.6);
+  --glow-a: rgb(139 224 78 / 0.22);
+  --glow-b: rgb(11 81 50 / 0.18);
+  --focus: var(--accent);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f4f7f4;
+  --surface: #ffffff;
+  --surface-2: #eaf0eb;
+  --border: rgb(16 26 21 / 0.12);
+  --border-strong: rgb(16 26 21 / 0.22);
+  --border-hover: rgb(16 26 21 / 0.36);
+  --text: #101a15;
+  --muted: #55645c;
+  --placeholder: rgb(85 100 92 / 0.8);
+  /* Darker green so accent text and buttons pass contrast on white. */
+  --accent: #2b7a16;
+  --accent-strong: #21640f;
+  --accent-ink: #ffffff;
+  --accent-ring: rgb(43 122 22 / 0.35);
+  --accent-glow: rgb(43 122 22 / 0.3);
+  --accent-glow-strong: rgb(43 122 22 / 0.4);
+  --accent-focus: rgb(43 122 22 / 0.2);
+  --brand-deep: #0b5132;
+  --on-brand: #eef6f0;
+  --on-brand-soft: #e3efe7;
+  --on-brand-muted: #c3d6ca;
+  --device: #07110c;
+  --paper: #ffffff;
   --paper-2: #eef3ef;
   --paper-ink: #101a15;
   --paper-muted: #4a5a52;
   --paper-line: #d8e2db;
+  --ink-hover: #0b5132;
+  --paper-focus: #0b5132;
   --rule-red: #d9483b;
-  --danger-on-dark: #ff9a8f;
+  --danger-on-dark: #b3261e;
   --danger-on-paper: #b3261e;
-  --warn-on-dark: #f3c969;
+  --danger-focus: rgb(179 38 30 / 0.2);
+  --warn-on-dark: #8a5a00;
   --warn-on-paper: #8a5a00;
   --ok-on-paper: #1f6b3a;
-  --grid-line: rgb(255 255 255 / 0.055);
-  --focus: var(--accent);
+  --dot-ok: #2f9e55;
+  --dot-warn: #d99a1e;
+  --disabled-bg: #c9d6cc;
+  --disabled-text: rgb(16 26 21 / 0.6);
+  --grid-line: rgb(16 26 21 / 0.06);
+  --shadow: rgb(16 26 21 / 0.18);
+  --shadow-soft: rgb(16 26 21 / 0.14);
+  --overlay: rgb(16 26 21 / 0.4);
+  --glow-a: rgb(139 224 78 / 0.28);
+  --glow-b: rgb(11 81 50 / 0.1);
+  color-scheme: light;
+}
 
+/* Fixed in every theme: a QR code must stay black on white to scan. */
+:root {
+  /* Bright green reads on the deep-green brand panel in both themes. */
+  --accent-on-brand: #8be04e;
+  --qr-ink: #000000;
+  --qr-bg: #ffffff;
   --radius-panel: 20px;
   --radius-field: 12px;
   --header-h: 64px;
-
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-
-  color-scheme: dark;
 }
 
 @theme inline {
@@ -61,6 +142,22 @@
   --color-warn: var(--warn-on-dark);
   --color-warn-paper: var(--warn-on-paper);
   --color-ok-paper: var(--ok-on-paper);
+  --color-on-brand: var(--on-brand);
+  --color-paper-focus: var(--paper-focus);
+  --color-accent-on-brand: var(--accent-on-brand);
+  --color-on-brand-soft: var(--on-brand-soft);
+  --color-on-brand-muted: var(--on-brand-muted);
+  --color-device: var(--device);
+  --color-dot-ok: var(--dot-ok);
+  --color-dot-warn: var(--dot-warn);
+  --color-overlay: var(--overlay);
+  --color-shadow: var(--shadow);
+  --color-shadow-soft: var(--shadow-soft);
+  --color-glow-a: var(--glow-a);
+  --color-glow-b: var(--glow-b);
+  --color-qr-ink: var(--qr-ink);
+  --color-qr-bg: var(--qr-bg);
+  --color-border-hover: var(--border-hover);
 
   --font-sans: var(--font-geologica), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-geologica), ui-sans-serif, system-ui, sans-serif;
@@ -86,6 +183,7 @@
     color: var(--text);
     font-family: var(--font-sans);
     font-size: 1rem;
+    font-weight: 360;
     line-height: 1.6;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
@@ -137,7 +235,7 @@
 
   /* Inside white paper cards the focus ring switches to deep green for contrast. */
   .on-paper {
-    --focus: var(--brand-deep);
+    --focus: var(--paper-focus);
     color: var(--paper-ink);
   }
 
@@ -216,14 +314,14 @@
   .btn-primary {
     background: var(--accent);
     color: var(--accent-ink);
-    outline: 1px solid rgb(139 224 78 / 0.45);
+    outline: 1px solid var(--accent-ring);
     outline-offset: 3px;
-    box-shadow: 0 10px 32px -10px rgb(139 224 78 / 0.6);
+    box-shadow: 0 10px 32px -10px var(--accent-glow);
   }
 
   .btn-primary:hover:not(:disabled) {
     background: var(--accent-strong);
-    box-shadow: 0 14px 40px -10px rgb(139 224 78 / 0.75);
+    box-shadow: 0 14px 40px -10px var(--accent-glow-strong);
   }
 
   .btn-primary:focus-visible {
@@ -232,8 +330,8 @@
   }
 
   .btn-primary:disabled {
-    background: #3d5a2b;
-    color: rgb(244 247 245 / 0.75);
+    background: var(--disabled-bg);
+    color: var(--disabled-text);
     outline-color: transparent;
     box-shadow: none;
   }
@@ -246,7 +344,7 @@
 
   .btn-secondary:hover:not(:disabled) {
     background: var(--surface-2);
-    border-color: rgb(255 255 255 / 0.3);
+    border-color: var(--border-hover);
   }
 
   /* Solid dark button for use on white paper cards. */
@@ -256,7 +354,7 @@
   }
 
   .btn-ink:hover:not(:disabled) {
-    background: var(--brand-deep);
+    background: var(--ink-hover);
   }
 
   .btn-ink:disabled {
@@ -329,7 +427,7 @@
   }
 
   .field::placeholder {
-    color: rgb(155 168 161 / 0.85);
+    color: var(--placeholder);
   }
 
   .field:hover {
@@ -339,7 +437,7 @@
   .field:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgb(139 224 78 / 0.25);
+    box-shadow: 0 0 0 3px var(--accent-focus);
   }
 
   .field[aria-invalid="true"] {
@@ -347,7 +445,7 @@
   }
 
   .field[aria-invalid="true"]:focus {
-    box-shadow: 0 0 0 3px rgb(255 154 143 / 0.25);
+    box-shadow: 0 0 0 3px var(--danger-focus);
   }
 
   .field:disabled {
@@ -443,7 +541,7 @@
   .link {
     color: var(--text);
     text-decoration: underline;
-    text-decoration-color: rgb(139 224 78 / 0.6);
+    text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent);
     text-underline-offset: 4px;
     text-decoration-thickness: 1.5px;
     transition: text-decoration-color 160ms var(--ease-out), color 160ms var(--ease-out);

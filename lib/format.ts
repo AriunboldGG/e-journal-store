@@ -13,17 +13,21 @@ export function formatPhone(digits: string): string {
   return d.length === 8 ? `${d.slice(0, 4)} ${d.slice(4)}` : digits;
 }
 
-const dateFormatter = new Intl.DateTimeFormat("mn-MN", {
+// Browsers often lack Mongolian date data, so build "2026.12.25 14:30" from parts
+// that every engine supports. Always Ulaanbaatar time.
+const dateParts = new Intl.DateTimeFormat("en-GB", {
   year: "numeric",
   month: "2-digit",
   day: "2-digit",
   hour: "2-digit",
   minute: "2-digit",
+  hourCycle: "h23",
   timeZone: "Asia/Ulaanbaatar",
 });
 
 export function formatDate(iso: string): string {
-  return dateFormatter.format(new Date(iso));
+  const parts = Object.fromEntries(dateParts.formatToParts(new Date(iso)).map((p) => [p.type, p.value]));
+  return `${parts.year}.${parts.month}.${parts.day} ${parts.hour}:${parts.minute}`;
 }
 
 export function cx(...classes: Array<string | false | null | undefined>): string {

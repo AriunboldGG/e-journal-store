@@ -9,11 +9,12 @@ import { ProductFilters, SortSelect } from "@/components/product/product-filters
 import { FilterStateProvider, ResultsFrame } from "@/components/product/filter-state";
 import { Pagination } from "@/components/product/pagination";
 import { formatPrice } from "@/lib/format";
+import { seasonLabel } from "@/lib/data/types";
 
 export const metadata: Metadata = {
   title: "Бүтээгдэхүүн",
   description:
-    "Баримтын принтер, баркод уншигч, мөнгөний шүүгээ, цаас, шошго. Үнэ, үлдэгдлийг шууд харж, онлайнаар захиалаарай.",
+    "Эмэгтэй, эрэгтэй, хүүхдийн хувцас, гутал, цүнх. Улирлаар шүүж, хэмжээгээ сонгоод онлайнаар захиалаарай.",
   alternates: { canonical: "/products" },
 };
 
@@ -25,7 +26,7 @@ export default function ProductsPage({ searchParams }: PageProps<"/products">) {
           Бүтээгдэхүүн
         </h1>
         <p className="mt-3 max-w-xl text-muted">
-          Дэлгүүрийн кассанд хэрэгтэй тоног төхөөрөмж. Үнэ, үлдэгдэл бүр дээр харагдана.
+          Гэр бүлийн хувцас, гутал, цүнх. Улирлаар шүүж, хэмжээгээ сонгоод захиална уу.
         </p>
       </div>
       <Suspense fallback={<CatalogSkeleton />}>
@@ -59,6 +60,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/products">[
   const active: string[] = [];
   if (filters.q) active.push(`“${filters.q}”`);
   if (category) active.push(category.name);
+  if (filters.season) active.push(seasonLabel[filters.season]);
   if (filters.min !== null || filters.max !== null)
     active.push(
       `${filters.min !== null ? formatPrice(filters.min) : "₮0"}–${filters.max !== null ? formatPrice(filters.max) : "…"}`,
@@ -71,6 +73,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/products">[
         <h2 id="results-heading" className="text-muted" aria-live="polite">
           <span className="tnum font-semibold text-text">{result.total}</span> бүтээгдэхүүн
           {category ? <span> · {category.name}</span> : null}
+          {filters.season ? <span> · {seasonLabel[filters.season]}</span> : null}
         </h2>
         <SortSelect />
       </div>

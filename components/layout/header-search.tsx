@@ -8,7 +8,7 @@ import { cx } from "@/lib/format";
 export function HeaderSearch({ className, id = "header-search" }: { className?: string; id?: string }) {
   const params = useSearchParams();
   return (
-    <Form action="/products" role="search" className={cx("relative", className)}>
+    <Form action="/products" role="search" aria-label="Сайтаас хайх" className={cx("relative", className)}>
       <label htmlFor={id} className="sr-only">
         Бүтээгдэхүүн хайх
       </label>

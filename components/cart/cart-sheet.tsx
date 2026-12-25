@@ -15,9 +15,9 @@ export function CartSheet() {
   return (
     <Dialog.Root open={isOpen} onOpenChange={setOpen}>
       <Dialog.Portal>
-        <Dialog.Overlay className="overlay fixed inset-0 z-50 bg-black/60" />
+        <Dialog.Overlay className="overlay fixed inset-0 z-50 bg-overlay" />
         <Dialog.Content
-          className="sheet-right fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-line bg-bg shadow-[-24px_0_64px_-24px_rgb(0_0_0/0.7)] focus:outline-none"
+          className="sheet-right fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-line bg-bg shadow-[-24px_0_64px_-24px_var(--shadow-soft)] focus:outline-none"
           aria-describedby={undefined}
         >
           <div className="flex items-center justify-between border-b border-line px-5 py-4">

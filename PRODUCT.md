@@ -10,21 +10,22 @@ web
 
 ## Users
 
-Owners and sellers of small and medium shops in Mongolia, mostly browsing on phones, often between customers or after closing. Their job on this site: find a piece of shop equipment, understand its price and whether it is in stock, create an account and place an order without calling anyone. A secondary audience is the same shop owners discovering the Цахим дэвтэр mobile app.
+Mongolian shoppers buying clothes for themselves and their families, mostly on phones. Their job on this site: find clothing, shoes or a bag for the right season, pick a size, see the price and stock, create an account and place an order without calling anyone. A secondary audience is the same shop owners discovering the Цахим дэвтэр mobile app.
 
 ## Product Purpose
 
-An online store run by Цахим дэвтэр софт ХХК that sells equipment a small shop needs, and introduces the company's Цахим дэвтэр app. Success means a shop owner completes browse → product → cart → sign up → checkout alone, and knows the app exists and where to get it.
+An online store run by Цахим дэвтэр софт ХХК that sells women's, men's and children's clothing, shoes and bags, and introduces the company's Цахим дэвтэр app. Success means a shop owner completes browse → product → cart → sign up → checkout alone, and knows the app exists and where to get it.
 
 ## Positioning
 
-Цахим дэвтэр already gives shop owners a "digital notebook" for their daily trade (tagline: Таны бизнесийн хувийн санхүүч). The store is the same company equipping the counter that the app runs: the equipment and the bookkeeping come from one Mongolian team that built its product by talking to traders.
+Цахим дэвтэр already gives shop owners a "digital notebook" for their daily trade (tagline: Таны бизнесийн хувийн санхүүч). The store is run by the same Mongolian team.
 
 ## Operating Context
 
 - Mongolian-language market; all UI text in Mongolian Cyrillic, short plain sentences, polite "та" forms.
 - Prices in whole tugrik, written `₮129,000`. Phone numbers are 8 digits, country code +976.
-- Payment by bank transfer or cash on delivery. QPay may be added later; no card or QPay flow exists today.
+- Payment by QPay (default), bank transfer or cash on delivery. QPay is a clearly labelled frontend demo until the backend and QPay merchant account are connected; no money moves.
+- Frontend-only for now: accounts and orders are stored in the visitor's browser and labelled as a demo.
 - Delivery addresses are given by Ulaanbaatar district plus street address.
 
 ## Capabilities and Constraints
@@ -35,7 +36,8 @@ An online store run by Цахим дэвтэр софт ХХК that sells equipm
 - Server-side order creation: prices and stock recalculated on the server, stock reduced in one transaction.
 - Contact form saved to the database.
 - Stack: Next.js App Router, TypeScript, Tailwind CSS, Supabase (Postgres, Auth, Storage), Zod, Radix primitives, Lucide icons.
-- *Open:* what the store actually sells. Demo data covers shop equipment (receipt printers, barcode scanners, cash drawers, label printers, tablet stands, paper rolls) until the owner confirms the range.
+- Clothing in 5 categories (Эмэгтэй, Эрэгтэй, Хүүхдийн хувцас, Гутал, Цүнх ба дагалдах) with a season filter (Өвөл, Хавар-намар, Зун). Demo data uses Pexels photos until real product photos exist.
+- *Open:* size chart per category, real product range and photos.
 - *Open:* delivery fee, delivery area, payment terms, return policy, bank account for transfers.
 - *Open:* support hours. The current site says both 24/7 and Mon–Fri 09:00–18:00; the store shows Mon–Fri 09:00–18:00 until confirmed.
 

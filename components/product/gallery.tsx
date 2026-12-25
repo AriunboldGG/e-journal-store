@@ -11,15 +11,15 @@ export function Gallery({ images, name }: { images: ProductImage[]; name: string
   if (!current) return null;
   return (
     <div>
-      <div className="paper-card relative aspect-square overflow-hidden">
+      <div className="paper-card relative aspect-[4/5] overflow-hidden">
         <Image
           key={current.url}
           src={current.url}
           alt={current.alt || name}
           fill
           priority
-          sizes="(min-width: 1024px) 560px, 100vw"
-          className="object-contain p-6 sm:p-10"
+          sizes="(min-width: 1200px) 560px, (min-width: 768px) 50vw, 100vw"
+          className="object-cover"
         />
       </div>
       {images.length > 1 ? (
@@ -37,7 +37,7 @@ export function Gallery({ images, name }: { images: ProductImage[]; name: string
                   i === index ? "outline-accent" : "outline-transparent hover:outline-line-strong",
                 )}
               >
-                <Image src={img.url} alt="" fill sizes="96px" className="object-contain p-2" />
+                <Image src={img.url} alt="" fill sizes="96px" className="object-cover" />
               </button>
             </li>
           ))}

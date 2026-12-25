@@ -1,3 +1,4 @@
+import { themeScript } from "@/lib/theme";
 import type { Metadata, Viewport } from "next";
 import { Geologica } from "next/font/google";
 import { CartProvider } from "@/components/cart/cart-provider";
@@ -21,7 +22,7 @@ const geologica = Geologica({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — дэлгүүрийн тоног төхөөрөмж`,
+    default: `${site.name} — хувцас, гутал, цүнх`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "mn_MN",
     siteName: site.name,
-    title: `${site.name} — дэлгүүрийн тоног төхөөрөмж`,
+    title: `${site.name} — хувцас, гутал, цүнх`,
     description: site.description,
     url: "/",
   },
@@ -39,24 +40,31 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050807",
-  colorScheme: "dark",
+  // Browser chrome colour follows the system setting; the page itself follows the td-theme cookie.
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f7f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#050807" },
+  ],
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="mn" className={`${geologica.variable} antialiased`}>
+    <html lang="mn" data-theme="dark" className={`${geologica.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="sr-only z-[60] rounded-full bg-accent px-5 py-3 font-semibold text-accent-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="fixed left-4 top-4 z-[60] -translate-y-[calc(100%+2rem)] rounded-full bg-accent px-5 py-3 font-semibold text-accent-ink transition-transform focus:translate-y-0"
         >
           Үндсэн агуулга руу шилжих
         </a>
         <CartProvider>
           <div className="paper-grid" aria-hidden />
           <SiteHeader />
-          <main id="main" className="relative z-10 flex-1 pt-24 sm:pt-28">
+          <main id="main" className="relative z-10 flex-1 overflow-x-clip pt-24 sm:pt-28">
             {children}
           </main>
           <SiteFooter />

@@ -29,6 +29,7 @@ const phone = z
 const fullName = z
   .string({ error: "Нэрээ оруулна уу." })
   .trim()
+  .min(1, { error: "Нэрээ оруулна уу." })
   .min(2, { error: "Нэрээ бүтэн оруулна уу." })
   .max(80, { error: "Нэр хэт урт байна." });
 
@@ -69,7 +70,7 @@ export const resetSchema = z
 
 export const profileSchema = z.object({ fullName, phone });
 
-export const paymentMethods = ["bank_transfer", "cash_on_delivery"] as const;
+export const paymentMethods = ["qpay", "bank_transfer", "cash_on_delivery"] as const;
 
 export const checkoutSchema = z.object({
   fullName,
@@ -87,6 +88,7 @@ export const checkoutSchema = z.object({
     .array(
       z.object({
         productId: z.uuid(),
+        size: z.string().trim().min(1).max(20).nullable().optional(),
         quantity: z.number().int().min(1).max(99),
       }),
     )
@@ -95,6 +97,7 @@ export const checkoutSchema = z.object({
 });
 
 export type CheckoutInput = z.input<typeof checkoutSchema>;
+export type CheckoutData = z.output<typeof checkoutSchema>;
 
 export const contactSchema = z.object({
   name: fullName,

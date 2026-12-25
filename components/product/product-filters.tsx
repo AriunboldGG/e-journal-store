@@ -4,7 +4,7 @@ import { Dialog } from "radix-ui";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import type { Category } from "@/lib/data/types";
+import { seasonFilters, seasonLabel, type Category } from "@/lib/data/types";
 import { sortOptions } from "@/lib/data/filters";
 import { cx } from "@/lib/format";
 import { useFilterState } from "./filter-state";
@@ -14,12 +14,14 @@ function useCurrent() {
   return {
     q: params.get("q") ?? "",
     category: params.get("category") ?? "",
+    season: params.get("season") ?? "",
     min: params.get("min") ?? "",
     max: params.get("max") ?? "",
     stock: params.get("stock") === "1",
     sort: params.get("sort") ?? "new",
     activeCount:
       (params.get("category") ? 1 : 0) +
+      (params.get("season") ? 1 : 0) +
       (params.get("min") || params.get("max") ? 1 : 0) +
       (params.get("stock") === "1" ? 1 : 0),
     key: params.toString(),
@@ -35,7 +37,7 @@ function SearchBox({ id }: { id: string }) {
     update({ q: q || null });
   };
   return (
-    <form role="search" onSubmit={onSubmit} className="relative">
+    <form role="search" aria-label="Бүтээгдэхүүнээс хайх" onSubmit={onSubmit} className="relative">
       <label htmlFor={id} className="sr-only">
         Бүтээгдэхүүн хайх
       </label>
@@ -108,6 +110,34 @@ function FilterFields({ categories, idPrefix, onDone }: { categories: Category[]
         </ul>
       </fieldset>
 
+      <fieldset>
+        <legend className="mb-3 text-sm font-semibold text-muted">Улирал</legend>
+        <div className="flex flex-wrap gap-2">
+          {[{ value: "", label: "Бүгд" }, ...seasonFilters.map((v) => ({ value: v, label: seasonLabel[v] }))].map((o) => {
+            const active = current.season === o.value;
+            return (
+              <button
+                key={o.value || "all"}
+                type="button"
+                aria-pressed={active}
+                onClick={() => {
+                  update({ season: o.value || null });
+                  onDone?.();
+                }}
+                className={cx(
+                  "inline-flex min-h-11 items-center rounded-full border px-4 text-[0.9375rem] transition-colors",
+                  active
+                    ? "border-accent/60 bg-accent/10 text-text"
+                    : "border-line text-muted hover:border-line-strong hover:text-text",
+                )}
+              >
+                {o.label}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+
       <form onSubmit={applyPrice} key={`${current.min}-${current.max}`} noValidate>
         <fieldset>
           <legend className="mb-3 text-sm font-semibold text-muted">Үнэ (₮)</legend>
@@ -155,22 +185,13 @@ function FilterFields({ categories, idPrefix, onDone }: { categories: Category[]
         </fieldset>
       </form>
 
-      <label htmlFor={`${idPrefix}-stock`} className="flex min-h-11 cursor-pointer items-center gap-3">
-        <input
-          id={`${idPrefix}-stock`}
-          type="checkbox"
-          className="check"
-          checked={current.stock}
-          onChange={(e) => update({ stock: e.target.checked ? "1" : null })}
-        />
-        <span>Зөвхөн бэлэн байгаа</span>
-      </label>
+      <StockToggle key={String(current.stock)} id={`${idPrefix}-stock`} initial={current.stock} />
 
       {current.activeCount > 0 ? (
         <button
           type="button"
           onClick={() => {
-            update({ category: null, min: null, max: null, stock: null });
+            update({ category: null, season: null, min: null, max: null, stock: null });
             onDone?.();
           }}
           className="link text-sm"
@@ -179,6 +200,27 @@ function FilterFields({ categories, idPrefix, onDone }: { categories: Category[]
         </button>
       ) : null}
     </div>
+  );
+}
+
+/** Flips at once; the URL catches up in the background. */
+function StockToggle({ id, initial }: { id: string; initial: boolean }) {
+  const { update } = useFilterState();
+  const [checked, setChecked] = useState(initial);
+  return (
+    <label htmlFor={id} className="flex min-h-11 cursor-pointer items-center gap-3">
+      <input
+        id={id}
+        type="checkbox"
+        className="check"
+        checked={checked}
+        onChange={(e) => {
+          setChecked(e.target.checked);
+          update({ stock: e.target.checked ? "1" : null });
+        }}
+      />
+      <span>Зөвхөн бэлэн байгаа</span>
+    </label>
   );
 }
 
@@ -201,9 +243,12 @@ export function ProductFilters({ categories }: { categories: Category[] }) {
           <SearchBox id="filter-search-mobile" />
         </div>
         <Dialog.Root open={open} onOpenChange={setOpen}>
-          <Dialog.Trigger className="btn btn-secondary relative shrink-0 px-4">
+          <Dialog.Trigger
+            className="btn btn-secondary relative shrink-0 px-3.5 sm:px-4"
+            aria-label={current.activeCount > 0 ? `Шүүлтүүр, ${current.activeCount} идэвхтэй` : "Шүүлтүүр"}
+          >
             <SlidersHorizontal size={18} aria-hidden />
-            Шүүлтүүр
+            <span className="hidden sm:inline">Шүүлтүүр</span>
             {current.activeCount > 0 ? (
               <span className="tnum grid size-5 place-items-center rounded-full bg-accent text-xs font-bold text-accent-ink">
                 {current.activeCount}
@@ -211,7 +256,7 @@ export function ProductFilters({ categories }: { categories: Category[] }) {
             ) : null}
           </Dialog.Trigger>
           <Dialog.Portal>
-            <Dialog.Overlay className="overlay fixed inset-0 z-50 bg-black/60" />
+            <Dialog.Overlay className="overlay fixed inset-0 z-50 bg-overlay" />
             <Dialog.Content
               className="sheet-right fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col border-l border-line bg-bg focus:outline-none"
               aria-describedby={undefined}
@@ -223,7 +268,7 @@ export function ProductFilters({ categories }: { categories: Category[] }) {
                 </Dialog.Close>
               </div>
               <div className="flex-1 overflow-y-auto px-5 py-6">
-                <FilterFields categories={categories} idPrefix="m" />
+                <FilterFields categories={categories} idPrefix="m" onDone={() => setOpen(false)} />
               </div>
               <div className="border-t border-line px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4">
                 <Dialog.Close className="btn btn-primary w-full">Үр дүнг харах</Dialog.Close>
