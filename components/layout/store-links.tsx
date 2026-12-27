@@ -36,9 +36,7 @@ export function StoreLinks({ className, tone = "dark" }: { className?: string; t
           Google Play
         </a>
       </div>
-      <p className={cx("text-sm", tone === "paper" ? "text-paper-muted" : "text-muted")}>
-        Huawei AppGallery-аас мөн татаж авах боломжтой.
-      </p>
+      
     </div>
   );
 }

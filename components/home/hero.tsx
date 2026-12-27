@@ -61,11 +61,11 @@ export function Hero({ product, extra }: { product: Product; extra: Product }) {
                 </Link>
               </h2>
               <Price price={product.price} compareAt={product.compare_at_price} />
-              <StockBadge stock={product.stock} />
+              <StockBadge stock={product.stock} showCount />
               {product.sizes.length > 0 ? (
                 <Link href={`/products/${product.slug}`} className="btn btn-ink btn-sm mt-1 w-full">
                   <Ruler size={18} aria-hidden />
-                  Хэмжээ сонгох
+                  Сонгох
                 </Link>
               ) : (
                 <AddToCartButton product={toCartInput(product)} size="sm" className="mt-1 w-full" />

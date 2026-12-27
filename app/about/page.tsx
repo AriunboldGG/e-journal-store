@@ -40,7 +40,7 @@ export default function AboutPage() {
             Апп юу <span className="text-accent">хийдэг вэ</span>
           </h2>
           <p className="mt-5 max-w-sm text-muted">
-            Цахим дэвтэр нь дэлгүүрийн өдөр тутмын тооцоог цаасан дэвтрээс утас руу шилжүүлдэг.
+            Цахим дэвтэр нь дэлгүүрийн өдөр тутмын тооцоог хялбараар бүртгэж, хийж таны санхүүгийн бүх тооцооллыг хийдэг.
           </p>
         </div>
         <ul className="grid gap-3 sm:grid-cols-2">
@@ -58,12 +58,12 @@ export default function AboutPage() {
           <h2 id="get" className="font-display text-2xl font-medium tracking-[-0.02em]">
             Апп татах
           </h2>
-          <p className="mt-3 text-paper-muted">Утсандаа суулгаад худалдаагаа өнөөдрөөс хөтөлж эхлээрэй.</p>
+          <p className="mt-3 text-paper-muted">Утсандаа суулгаад бараа, борлуулалт, авлага, өглөг, зарлага, хүргэлт, санхүү, өдөр тутмын хаалтаа өнөөдрөөс хөтөлж эхлээрэй.</p>
           <StoreLinks tone="paper" className="mt-6" />
         </div>
         <div className="panel flex flex-col p-6 sm:p-8">
           <h2 className="font-display text-2xl font-medium tracking-[-0.02em]">Дэлгүүр</h2>
-          <p className="mt-3 text-muted">Гэр бүлийнхээ хувцас, гутал, цүнхийг эндээс захиална.</p>
+          <p className="mt-3 text-muted">Таны бараа таны вебсайтад л харагдана</p>
           <Link href="/products" className="btn btn-primary mt-6 w-fit">
             Бүтээгдэхүүн үзэх
             <ArrowRight size={18} aria-hidden />

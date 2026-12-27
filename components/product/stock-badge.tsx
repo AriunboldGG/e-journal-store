@@ -16,7 +16,7 @@ export function StockBadge({ stock, tone = "paper", showCount = false }: { stock
     <p className={cx("inline-flex items-center gap-2 text-sm font-medium", text)}>
       <span className={cx("size-2 shrink-0 rounded-full", dot)} aria-hidden />
       {stockLabel[state]}
-      {showCount && state === "low" ? <span className="tnum">· {stock} ширхэг</span> : null}
+      {showCount && state !== "out" ? <span className="tnum">· {stock} ширхэг</span> : null}
     </p>
   );
 }

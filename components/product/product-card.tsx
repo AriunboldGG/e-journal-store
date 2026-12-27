@@ -50,17 +50,17 @@ export function ProductCard({ product, priority = false }: { product: Product; p
           </Link>
         </h3>
         <Price price={product.price} compareAt={product.compare_at_price} />
-        <StockBadge stock={product.stock} />
+        <StockBadge stock={product.stock} showCount />
         <div className="relative z-10 mt-auto pt-1">
           {product.sizes.length > 0 && product.stock > 0 ? (
             // Clothes need a size first, so the card leads to the product page.
             <Link
               href={`/products/${product.slug}`}
               className="btn btn-ink btn-sm w-full px-3"
-              aria-label={`${product.name}: хэмжээ сонгох`}
+              aria-label={`${product.name}: Сонгох`}
             >
               <Ruler size={18} aria-hidden />
-              Хэмжээ сонгох
+              Сонгох
             </Link>
           ) : (
             <AddToCartButton product={toCartInput(product)} size="sm" compact className="w-full px-3" />

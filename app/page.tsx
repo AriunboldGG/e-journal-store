@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/hero";
-import { AppSection, Categories, ClosingCta, Faq, Featured, HowItWorks } from "@/components/home/sections";
+import { AppSection, Categories, Faq, Featured, HowItWorks } from "@/components/home/sections";
 import { getAllProducts, getCategories, getFeaturedProducts } from "@/lib/data/catalog";
 import { site } from "@/lib/site";
 
@@ -45,7 +45,6 @@ export default async function Home() {
       <HowItWorks />
       <AppSection />
       <Faq />
-      <ClosingCta />
     </>
   );
 }

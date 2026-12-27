@@ -89,7 +89,7 @@ export function HowItWorks() {
           <h2 id="how-heading" className="font-display text-3xl font-medium tracking-[-0.03em] sm:text-4xl">
             Захиалга <span className="text-accent">гурван алхам</span>
           </h2>
-          <p className="mt-5 max-w-sm text-muted">Хэнд ч залгах шаардлагагүй. Утаснаасаа хэдхэн минутад захиална.</p>
+          <p className="mt-5 max-w-sm text-muted">Хүссэн газраасаа, хүссэн бараагаа захиалаад аваарай</p>
         </div>
         <ol className="relative grid gap-4">
           {/* The thin line joining the steps. */}
@@ -137,7 +137,7 @@ function AppPreview() {
               <p className="text-xs text-paper/75">Өдрийн хаалт</p>
               <p className="font-display text-lg font-medium">Өнөөдөр</p>
             </div>
-            <span className="rounded-full bg-paper/15 px-2.5 py-1 text-xs">Жишээ</span>
+            <span className="rounded-full bg-paper/15 px-2.5 py-1 text-xs">Хялбархан</span>
           </div>
           <ul className="ruled px-5">
             {rows.map((r) => (
@@ -172,7 +172,7 @@ export function AppSection() {
             </h2>
             <p className="mt-4 text-xl text-on-brand-soft">{site.tagline}</p>
             <p className="mt-4 max-w-xl text-on-brand-muted">
-              Өдөр тутмын худалдаагаа утаснаасаа хөтөлнө. Цаасан дэвтрийн оронд бүх тооцоо нэг дор, ил тод.
+              Цахим дэвтэр нь бараа борлуулалтын бизнес эрхлэгчдэд зориулсан өдөр тутмын борлуулалтын бүртгэл, орлого зарлага, хүргэлтийн бүртгэл, өглөг авлагын хяналт, өдөр тутмын хаалт зэрэг санхүүгийн бүхий л үйл ажиллагааг нэг дор багтаасан гар утасны апп юм.
             </p>
             <ul className="mt-7 flex flex-wrap gap-2" aria-label="Апп-ын боломжууд">
               {site.appFeatures.map((f) => (
@@ -193,12 +193,12 @@ export function AppSection() {
 const faqs = [
   {
     q: "Захиалгаа хэрхэн өгөх вэ?",
-    a: `Бараагаа сагсандаа нэмээд «Захиалах» товчийг дарна. Утсаар ч захиалж болно: ${site.phoneDisplay}.`,
+    a: `Бараагаа сагсандаа нэмээд «Захиалах» товчийг дарна.`,
   },
   {
     q: "Хэмжээгээ хэрхэн сонгох вэ?",
     // TODO(owner): add a size chart (cm) per category when it is ready.
-    a: `Бүтээгдэхүүн бүрийн хуудсанд байгаа хэмжээнүүдээс сонгоно. Эргэлзвэл ${site.phoneDisplay} дугаараас зөвлөгөө аваарай.`,
+    a: `Бүтээгдэхүүн бүрийн хуудсанд байгаа хэмжээнүүдээс сонгоно. Эргэлзвэл тухайн дэлгүүрийн дугаараас зөвлөгөө аваарай.`,
   },
   {
     q: "Төлбөрөө хэрхэн төлөх вэ?",
@@ -207,12 +207,12 @@ const faqs = [
   {
     // TODO(owner): delivery fee, area and time are not decided. Replace with the real policy.
     q: "Хүргэлт хэдэн хоногт, ямар үнээр хийгдэх вэ?",
-    a: "Хүргэлтийн хугацаа, төлбөрийг захиалга баталгаажуулах үед манай ажилтан танд мэдэгдэнэ.",
+    a: "Хүргэлтийн хугацаа, төлбөрийг захиалга баталгаажуулах үед дэлгүүрийн ажилтан танд мэдэгдэнэ.",
   },
   {
     // TODO(owner): return policy is not decided. Replace with the real policy.
     q: "Барааг буцааж, солиулж болох уу?",
-    a: `Буцаалт, солилтын нөхцөлийг ${site.phoneDisplay} дугаараас эсвэл ${site.email} хаягаар лавлана уу.`,
+    a: `Тухайн дэлгүүрийн холбоо барих бүртгэлээр холбогдож лавлана.`,
   },
 ];
 
@@ -241,29 +241,6 @@ export function Faq() {
             <p className="max-w-[60ch] pb-6 text-muted">{f.a}</p>
           </details>
         ))}
-      </div>
-    </section>
-  );
-}
-
-export function ClosingCta() {
-  return (
-    <section aria-labelledby="cta-heading" className={`${sectionWrap} pb-8 pt-16 sm:pt-24`}>
-      <div className="panel relative overflow-hidden px-6 py-14 text-center sm:px-12 sm:py-20">
-        <div className="paper-grid !h-full" aria-hidden />
-        <h2 id="cta-heading" className="relative mx-auto max-w-3xl font-display text-3xl font-medium leading-[1.1] tracking-[-0.03em] sm:text-5xl">
-          Улирлын хувцсаа <span className="text-accent">өнөөдөр захиалаарай</span>
-        </h2>
-        <p className="relative mx-auto mt-5 max-w-lg text-muted">Хэмжээ, үлдэгдэл бүр дээр харагдана. Асуух зүйл байвал утсаар холбогдоорой.</p>
-        <div className="relative mt-9 flex flex-wrap justify-center gap-4">
-          <Link href="/products" className="btn btn-primary">
-            Бүтээгдэхүүн үзэх
-            <ArrowRight size={18} aria-hidden />
-          </Link>
-          <Link href="/contact" className="btn btn-secondary">
-            Холбоо барих
-          </Link>
-        </div>
       </div>
     </section>
   );
