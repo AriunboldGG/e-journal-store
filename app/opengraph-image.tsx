@@ -31,11 +31,8 @@ export default async function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "#050807",
-          backgroundImage:
-            "linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)",
-          backgroundSize: "40px 40px",
-          color: "#F4F7F5",
+          background: "#111214",
+          color: "#F4F6FA",
           fontFamily: font ? "Geologica" : "sans-serif",
         }}
       >
@@ -45,10 +42,6 @@ export default async function OpengraphImage() {
         <div style={{ display: "flex", flexDirection: "column", fontSize: 76, lineHeight: 1.05, letterSpacing: -2 }}>
           <span>{line1}</span>
           <span style={{ color: "#8BE04E" }}>{line2}</span>
-          <div style={{ display: "flex", flexDirection: "column", gap: 6, marginTop: 28 }}>
-            <div style={{ width: 96, height: 3, background: "#D9483B" }} />
-            <div style={{ width: 96, height: 3, background: "#D9483B" }} />
-          </div>
         </div>
       </div>
     ),

@@ -1,10 +1,10 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { createContext, useCallback, useContext, useTransition, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useOptimistic, useTransition,type ReactNode } from "react";
 import { cx } from "@/lib/format";
 
-type Ctx = { pending: boolean; update: (changes: Record<string, string | null>) => void };
+type Ctx = { pending: boolean; query: string; update: (changes: Record<string, string | null>) => void };
 
 const FilterContext = createContext<Ctx | null>(null);
 
@@ -13,10 +13,12 @@ export function FilterStateProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const params = useSearchParams();
   const [pending, startTransition] = useTransition();
+  // The controls show the choice at once; the URL and results follow.
+  const [query, setQuery] = useOptimistic(params.toString());
 
   const update = useCallback(
     (changes: Record<string, string | null>) => {
-      const next = new URLSearchParams(params.toString());
+      const next = new URLSearchParams(query);
       for (const [k, v] of Object.entries(changes)) {
         if (v === null || v === "") next.delete(k);
         else next.set(k, v);
@@ -24,13 +26,14 @@ export function FilterStateProvider({ children }: { children: ReactNode }) {
       if (!("page" in changes)) next.delete("page");
       const qs = next.toString();
       startTransition(() => {
+        setQuery(qs);
         router.push(qs ? `/products?${qs}` : "/products", { scroll: false });
       });
     },
-    [params, router],
+    [query, router, setQuery],
   );
 
-  return <FilterContext value={{ pending, update }}>{children}</FilterContext>;
+  return <FilterContext value={{ pending, query, update }}>{children}</FilterContext>;
 }
 
 export function useFilterState(): Ctx {

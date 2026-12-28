@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ShoppingBag } from "lucide-react";
+import { Check, Plus, ShoppingBag } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cx } from "@/lib/format";
 import { useCart, type CartProductInput } from "./cart-provider";
@@ -18,6 +18,10 @@ type Props = {
   /** Called instead of adding when the product has sizes and none is chosen. */
   onMissingSize?: () => void;
   needsSize?: boolean;
+  /** The chosen size has nothing left to add. */
+  full?: boolean;
+  /** A bare round "+" button styled by `className`; the label is read out only. */
+  iconOnly?: boolean;
 };
 
 export function AddToCartButton({
@@ -30,13 +34,15 @@ export function AddToCartButton({
   chosenSize = null,
   onMissingSize,
   needsSize = false,
+  full: sizeFull = false,
+  iconOnly = false,
 }: Props) {
   const { add, lines, hydrated } = useCart();
   const [added, setAdded] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inCart = lines.filter((l) => l.id === product.id).reduce((n, l) => n + l.quantity, 0);
   const soldOut = product.stock <= 0;
-  const full = hydrated && !soldOut && inCart >= product.stock;
+  const full = hydrated && !soldOut && (sizeFull || inCart >= product.stock);
 
   useEffect(() => () => {
     if (timer.current) clearTimeout(timer.current);
@@ -69,19 +75,23 @@ export function AddToCartButton({
         }
       }}
       className={cx(
-        "btn",
-        variant === "primary" ? "btn-primary" : "btn-ink",
-        size === "sm" && "btn-sm",
+        iconOnly ? "disabled:opacity-60" : "btn",
+        !iconOnly && (variant === "primary" ? "btn-primary" : "btn-ink"),
+        !iconOnly && size === "sm" && "btn-sm",
         className,
       )}
-      aria-label={compact && !soldOut ? `${product.name}: сагсанд нэмэх` : undefined}
+      aria-label={(compact || iconOnly) && !soldOut ? `${product.name}: сагсанд нэмэх` : undefined}
     >
-      {added ? (
+      {added || (iconOnly && full) ? (
         <Check size={18} aria-hidden />
-      ) : soldOut ? null : (
+      ) : soldOut ? null : iconOnly ? (
+        <Plus size={22} aria-hidden />
+      ) : (
         <ShoppingBag size={18} aria-hidden />
       )}
-      <span aria-live="polite">{label}</span>
+      <span aria-live="polite" className={iconOnly ? "sr-only" : undefined}>
+        {label}
+      </span>
     </button>
   );
 }

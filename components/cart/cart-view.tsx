@@ -8,7 +8,7 @@ import { CartLines } from "./cart-lines";
 import { useCartSync } from "./use-cart-sync";
 
 export function CartView() {
-  const { lines, subtotal, count, hydrated, lastRemoved } = useCart();
+  const { lines, subtotal, count, hydrated } = useCart();
   const { changed } = useCartSync();
 
   if (!hydrated) {
@@ -24,7 +24,7 @@ export function CartView() {
     );
   }
 
-  if (lines.length === 0 && !lastRemoved) {
+  if (lines.length === 0) {
     return (
       <div className="panel mx-auto flex max-w-lg flex-col items-center px-6 py-16 text-center">
         <span className="grid size-16 place-items-center rounded-full border border-line bg-surface-2">

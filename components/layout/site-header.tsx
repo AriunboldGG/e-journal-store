@@ -3,6 +3,7 @@ import { isSupabaseConfigured } from "@/lib/env";
 import { CartButton } from "@/components/cart/cart-button";
 import { AccountSlot, MobileAccountLinks, SignInLink } from "./account-slot";
 import { HeaderSearch } from "./header-search";
+import { HeaderContrast } from "./header-contrast";
 import { MobileMenu } from "./mobile-menu";
 import { NavLinks } from "./nav-links";
 import { Wordmark } from "./wordmark";
@@ -37,7 +38,8 @@ function MenuButtonPlaceholder() {
 export function SiteHeader() {
   return (
     <header className="fixed inset-x-3 top-3 z-40 sm:inset-x-5 sm:top-4">
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-2 rounded-full border border-line bg-surface/85 pl-5 pr-2 shadow-[0_12px_40px_-16px_var(--shadow)] backdrop-blur-md">
+      <HeaderContrast />
+      <div className="site-pill mx-auto flex h-16 max-w-[1200px] items-center gap-2 rounded-full border border-line bg-surface/85 pl-5 pr-2 shadow-[0_12px_40px_-16px_var(--shadow)] backdrop-blur-[14px]">
         <Wordmark />
         <nav aria-label="Үндсэн" className="mx-auto hidden lg:block">
           <Suspense fallback={<StaticNav />}>

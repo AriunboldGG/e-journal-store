@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { Order } from "@/lib/data/types";
 import { orderStatusLabel, paymentLabel, paymentStatusLabel } from "@/lib/data/types";
 import { formatDate, formatPhone, formatPrice } from "@/lib/format";
+import { formatArea } from "@/lib/locations";
 
 export function StatusPill({ status }: { status: Order["status"] }) {
   const tone =
@@ -69,7 +70,7 @@ export function OrderDetail({ order }: { order: Order }) {
           <div>
             <dt className="text-sm text-muted">Хаяг</dt>
             <dd>
-              {order.district} дүүрэг, {order.address}
+              {formatArea(order.district)}, {order.address}
             </dd>
           </div>
           {order.note ? (

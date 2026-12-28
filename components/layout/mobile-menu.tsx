@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { Dialog } from "radix-ui";
 import { Menu, X } from "lucide-react";
 import { Suspense, useState, type ReactNode } from "react";
-import { mainNav, site } from "@/lib/site";
+import { mainNav } from "@/lib/site";
 import { cx } from "@/lib/format";
 import { isActive } from "./nav-links";
 import { HeaderSearch } from "./header-search";
@@ -27,7 +27,6 @@ export function MobileMenu({ account }: { account: ReactNode }) {
           className="menu-panel fixed inset-0 z-50 flex flex-col overflow-y-auto bg-bg focus:outline-none"
           aria-describedby={undefined}
         >
-          <div className="paper-grid" aria-hidden />
           <div className="relative z-10 mx-3 mt-3 flex h-16 items-center justify-between rounded-full border border-line bg-surface pl-5 pr-2">
             <Wordmark onNavigate={close} />
             <Dialog.Close className="icon-btn" aria-label="Цэс хаах">
@@ -69,14 +68,6 @@ export function MobileMenu({ account }: { account: ReactNode }) {
               {account}
             </div>
             <ThemeToggle withLabel className="mt-6" />
-            <div className="mt-auto pt-10 text-muted">
-              <a href={`tel:${site.phone}`} className="link block w-fit py-2">
-                {site.phoneDisplay}
-              </a>
-              <a href={`mailto:${site.email}`} className="link block w-fit py-2">
-                {site.email}
-              </a>
-            </div>
           </div>
         </Dialog.Content>
       </Dialog.Portal>

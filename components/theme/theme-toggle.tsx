@@ -19,9 +19,15 @@ export function ThemeToggle({ className, withLabel = false }: { className?: stri
     <button
       type="button"
       onClick={() => {
-        document.documentElement.dataset.theme = next;
-        document.cookie = `${THEME_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
-        window.dispatchEvent(new Event(THEME_EVENT));
+        const apply = () => {
+          document.documentElement.dataset.theme = next;
+          document.cookie = `${THEME_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
+          window.dispatchEvent(new Event(THEME_EVENT));
+        };
+        // Cross-fade where the browser can, unless the person asked for less motion.
+        if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.startViewTransition(apply);
+        } else apply();
       }}
       aria-label={withLabel ? undefined : label}
       className={cx(withLabel ? "btn btn-secondary w-full" : "icon-btn", className)}

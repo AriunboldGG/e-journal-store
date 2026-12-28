@@ -173,7 +173,7 @@ function QpayInvoice({
                   disabled={expired}
                   className="flex min-h-14 w-full items-center gap-3 rounded-[14px] border border-line bg-surface-2 px-3 py-2 text-left text-sm transition-colors hover:border-line-strong disabled:opacity-50"
                 >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-deep text-[0.6875rem] font-bold text-accent" aria-hidden>
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-deep text-[0.6875rem] font-bold text-on-brand" aria-hidden>
                     {b.short}
                   </span>
                   <span className="min-w-0 break-words leading-snug [hyphens:auto]" lang="mn">{b.name}</span>

@@ -10,7 +10,7 @@ web
 
 ## Users
 
-Mongolian shoppers buying clothes for themselves and their families, mostly on phones. Their job on this site: find clothing, shoes or a bag for the right season, pick a size, see the price and stock, create an account and place an order without calling anyone. A secondary audience is the same shop owners discovering the Цахим дэвтэр mobile app.
+Mongolian shoppers buying clothes for themselves and their families, mostly on phones. Their job on this site: find clothing, shoes or a bag they need, pick a size, see the price and stock, create an account and place an order without calling anyone. A secondary audience is the same shop owners discovering the Цахим дэвтэр mobile app.
 
 ## Product Purpose
 
@@ -26,7 +26,7 @@ An online store run by Цахим дэвтэр софт ХХК that sells women'
 - Prices in whole tugrik, written `₮129,000`. Phone numbers are 8 digits, country code +976.
 - Payment by QPay (default), bank transfer or cash on delivery. QPay is a clearly labelled frontend demo until the backend and QPay merchant account are connected; no money moves.
 - Frontend-only for now: accounts and orders are stored in the visitor's browser and labelled as a demo.
-- Delivery addresses are given by Ulaanbaatar district plus street address.
+- Delivery addresses are given by Ulaanbaatar district, or aimag and soum, plus street address.
 
 ## Capabilities and Constraints
 
@@ -36,7 +36,7 @@ An online store run by Цахим дэвтэр софт ХХК that sells women'
 - Server-side order creation: prices and stock recalculated on the server, stock reduced in one transaction.
 - Contact form saved to the database.
 - Stack: Next.js App Router, TypeScript, Tailwind CSS, Supabase (Postgres, Auth, Storage), Zod, Radix primitives, Lucide icons.
-- Clothing in 5 categories (Эмэгтэй, Эрэгтэй, Хүүхдийн хувцас, Гутал, Цүнх ба дагалдах) with a season filter (Өвөл, Хавар-намар, Зун). Demo data uses Pexels photos until real product photos exist.
+- Clothing in 5 categories (Эмэгтэй, Эрэгтэй, Хүүхдийн хувцас, Гутал, Цүнх ба дагалдах). Demo data uses Pexels photos until real product photos exist.
 - *Open:* size chart per category, real product range and photos.
 - *Open:* delivery fee, delivery area, payment terms, return policy, bank account for transfers.
 - *Open:* support hours. The current site says both 24/7 and Mon–Fri 09:00–18:00; the store shows Mon–Fri 09:00–18:00 until confirmed.
@@ -70,3 +70,5 @@ An online store run by Цахим дэвтэр софт ХХК that sells women'
 ## Accessibility & Inclusion
 
 WCAG 2.2 AA: contrast, visible focus, full keyboard use, labelled controls, touch targets of about 44px. Works from 360px wide. Body text at least 16px. Respects reduced motion.
+
+Owner decision (2026-12-28): the site has no About page.

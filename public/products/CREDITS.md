@@ -37,3 +37,5 @@ Do not use photos with identifiable people in a way that suggests they endorse t
 | b-brown.jpg | https://www.pexels.com/photo/9327162/ |
 | b-beige.jpg | https://www.pexels.com/photo/8989582/ |
 | b-backpack.jpg | https://www.pexels.com/photo/9630186/ |
+
+Files ending in `-d1.jpg` or `-d2.jpg` are close-ups cut from the photo of the same name by `scripts/make-detail-photos.py`.

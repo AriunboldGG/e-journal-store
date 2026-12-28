@@ -1,30 +1,27 @@
 "use client";
 
 import { Dialog } from "radix-ui";
-import { Search, SlidersHorizontal, X } from "lucide-react";
-import { useSearchParams } from "next/navigation";
+import { FilterX, Search, SlidersHorizontal, X } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { seasonFilters, seasonLabel, type Category } from "@/lib/data/types";
+import { type Category } from "@/lib/data/types";
 import { sortOptions } from "@/lib/data/filters";
 import { cx } from "@/lib/format";
 import { useFilterState } from "./filter-state";
 
 function useCurrent() {
-  const params = useSearchParams();
+  const params = new URLSearchParams(useFilterState().query);
   return {
     q: params.get("q") ?? "",
     category: params.get("category") ?? "",
-    season: params.get("season") ?? "",
     min: params.get("min") ?? "",
     max: params.get("max") ?? "",
     stock: params.get("stock") === "1",
     sort: params.get("sort") ?? "new",
     activeCount:
       (params.get("category") ? 1 : 0) +
-      (params.get("season") ? 1 : 0) +
       (params.get("min") || params.get("max") ? 1 : 0) +
       (params.get("stock") === "1" ? 1 : 0),
-    key: params.toString(),
+    canClear: ["q", "category", "min", "max", "stock"].some((k) => params.get(k)),
   };
 }
 
@@ -79,10 +76,24 @@ function FilterFields({ categories, idPrefix, onDone }: { categories: Category[]
   const options = [{ slug: "", name: "Бүгд" }, ...categories];
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-5">
+      <button
+        type="button"
+        disabled={!current.canClear}
+        onClick={() => {
+          setPriceError(null);
+          update({ q: null, category: null, min: null, max: null, stock: null });
+          onDone?.();
+        }}
+        className="btn btn-secondary btn-sm w-full disabled:cursor-default disabled:opacity-40"
+      >
+        <FilterX size={17} aria-hidden />
+        Шүүлтүүр арилгах
+      </button>
+
       <fieldset>
         <legend className="mb-3 text-sm font-semibold text-muted">Ангилал</legend>
-        <ul className="space-y-1">
+        <ul className="space-y-0.5">
           {options.map((c) => {
             const active = current.category === c.slug;
             return (
@@ -95,7 +106,7 @@ function FilterFields({ categories, idPrefix, onDone }: { categories: Category[]
                     onDone?.();
                   }}
                   className={cx(
-                    "flex min-h-11 w-full items-center justify-between rounded-[12px] border px-3.5 text-left transition-colors",
+                    "flex min-h-11 w-full items-center justify-between lg:min-h-10 rounded-[12px] border px-3.5 text-left transition-colors",
                     active
                       ? "border-accent/60 bg-accent/10 text-text"
                       : "border-transparent text-muted hover:bg-surface-2 hover:text-text",
@@ -108,34 +119,6 @@ function FilterFields({ categories, idPrefix, onDone }: { categories: Category[]
             );
           })}
         </ul>
-      </fieldset>
-
-      <fieldset>
-        <legend className="mb-3 text-sm font-semibold text-muted">Улирал</legend>
-        <div className="flex flex-wrap gap-2">
-          {[{ value: "", label: "Бүгд" }, ...seasonFilters.map((v) => ({ value: v, label: seasonLabel[v] }))].map((o) => {
-            const active = current.season === o.value;
-            return (
-              <button
-                key={o.value || "all"}
-                type="button"
-                aria-pressed={active}
-                onClick={() => {
-                  update({ season: o.value || null });
-                  onDone?.();
-                }}
-                className={cx(
-                  "inline-flex min-h-11 items-center rounded-full border px-4 text-[0.9375rem] transition-colors",
-                  active
-                    ? "border-accent/60 bg-accent/10 text-text"
-                    : "border-line text-muted hover:border-line-strong hover:text-text",
-                )}
-              >
-                {o.label}
-              </button>
-            );
-          })}
-        </div>
       </fieldset>
 
       <form onSubmit={applyPrice} key={`${current.min}-${current.max}`} noValidate>
@@ -185,42 +168,17 @@ function FilterFields({ categories, idPrefix, onDone }: { categories: Category[]
         </fieldset>
       </form>
 
-      <StockToggle key={String(current.stock)} id={`${idPrefix}-stock`} initial={current.stock} />
-
-      {current.activeCount > 0 ? (
-        <button
-          type="button"
-          onClick={() => {
-            update({ category: null, season: null, min: null, max: null, stock: null });
-            onDone?.();
-          }}
-          className="link text-sm"
-        >
-          Шүүлтүүр арилгах
-        </button>
-      ) : null}
+      <label htmlFor={`${idPrefix}-stock`} className="flex min-h-11 cursor-pointer items-center gap-3">
+        <input
+          id={`${idPrefix}-stock`}
+          type="checkbox"
+          className="check"
+          checked={current.stock}
+          onChange={(e) => update({ stock: e.target.checked ? "1" : null })}
+        />
+        <span>Зөвхөн бэлэн байгаа</span>
+      </label>
     </div>
-  );
-}
-
-/** Flips at once; the URL catches up in the background. */
-function StockToggle({ id, initial }: { id: string; initial: boolean }) {
-  const { update } = useFilterState();
-  const [checked, setChecked] = useState(initial);
-  return (
-    <label htmlFor={id} className="flex min-h-11 cursor-pointer items-center gap-3">
-      <input
-        id={id}
-        type="checkbox"
-        className="check"
-        checked={checked}
-        onChange={(e) => {
-          setChecked(e.target.checked);
-          update({ stock: e.target.checked ? "1" : null });
-        }}
-      />
-      <span>Зөвхөн бэлэн байгаа</span>
-    </label>
   );
 }
 
@@ -231,7 +189,8 @@ export function ProductFilters({ categories }: { categories: Category[] }) {
     <>
       {/* Desktop column */}
       <aside aria-label="Шүүлтүүр" className="hidden lg:block">
-        <div className="panel sticky top-28 space-y-7 p-5">
+        {/* Never taller than the window: on short screens it scrolls by itself. */}
+        <div className="panel sticky top-28 max-h-[calc(100dvh-8rem)] space-y-5 overflow-y-auto p-4 [scrollbar-width:thin]">
           <SearchBox id="filter-search" />
           <FilterFields categories={categories} idPrefix="d" />
         </div>

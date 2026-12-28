@@ -1,17 +1,5 @@
 import { z } from "zod";
-
-/** Districts we deliver to. TODO(owner): confirm the delivery area. */
-export const districts = [
-  "Баянгол",
-  "Баянзүрх",
-  "Сонгинохайрхан",
-  "Сүхбаатар",
-  "Хан-Уул",
-  "Чингэлтэй",
-  "Налайх",
-  "Багануур",
-  "Багахангай",
-] as const;
+import { deliveryAreas } from "@/lib/locations";
 
 /** Strips spaces, dashes and a leading +976, leaving 8 digits. */
 export function normalizePhone(raw: string): string {
@@ -75,7 +63,7 @@ export const paymentMethods = ["qpay", "bank_transfer", "cash_on_delivery"] as c
 export const checkoutSchema = z.object({
   fullName,
   phone,
-  district: z.enum(districts, { error: "Дүүргээ сонгоно уу." }),
+  district: z.enum(deliveryAreas, { error: "Дүүрэг эсвэл сумаа сонгоно уу." }),
   address: z
     .string({ error: "Хаягаа оруулна уу." })
     .trim()
@@ -98,27 +86,6 @@ export const checkoutSchema = z.object({
 
 export type CheckoutInput = z.input<typeof checkoutSchema>;
 export type CheckoutData = z.output<typeof checkoutSchema>;
-
-export const contactSchema = z.object({
-  name: fullName,
-  phone: z
-    .string()
-    .transform(normalizePhone)
-    .pipe(z.string().regex(/^(\d{8})?$/, { error: "Утасны дугаар 8 оронтой байна." })),
-  email: z
-    .string()
-    .trim()
-    .toLowerCase()
-    .pipe(z.union([z.literal(""), z.email({ error: "И-мэйл хаяг буруу байна." })])),
-  message: z
-    .string({ error: "Зурвасаа бичнэ үү." })
-    .trim()
-    .min(10, { error: "Зурвас дор хаяж 10 тэмдэгт байна." })
-    .max(2000, { error: "Зурвас 2000 тэмдэгтээс ихгүй байна." }),
-}).refine((v) => v.phone !== "" || v.email !== "", {
-  error: "Утас эсвэл и-мэйлийн аль нэгийг оруулна уу.",
-  path: ["phone"],
-});
 
 /** Field errors keyed by field name, first message only. */
 export function fieldErrors(error: z.ZodError): Record<string, string> {

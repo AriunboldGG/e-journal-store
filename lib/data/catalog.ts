@@ -9,10 +9,10 @@ import type {
   ProductFilters,
   ProductPage,
   ProductSpec,
-  Season,
+  ProductVariant,
 } from "./types";
 
-export const PAGE_SIZE = 8;
+export const PAGE_SIZE = 24;
 
 /* ---------------------------------------------------------------- demo --- */
 
@@ -29,12 +29,12 @@ function fromDemo(p: DemoProduct): Product {
     short_description: p.short_description,
     description: p.description,
     price: p.price,
-    compare_at_price: p.compare_at_price,
     stock: p.stock,
+    code: p.code,
+    variants: p.variants,
     category_id: cat.id,
     category_slug: cat.slug,
     category_name: cat.name,
-    season: p.season as Season,
     sizes: p.sizes,
     specs: p.specs,
     is_featured: p.is_featured,
@@ -48,7 +48,7 @@ const demoProducts: Product[] = demo.products.map(fromDemo);
 /* ------------------------------------------------------------ supabase --- */
 
 const PRODUCT_SELECT =
-  "id, name, slug, short_description, description, price, compare_at_price, stock, category_id, specs, season, sizes, is_featured, created_at, categories!inner(name, slug), product_images(url, alt, sort_order)";
+  "id, name, slug, short_description, description, price, stock, code, variants, category_id, specs, sizes, is_featured, created_at, categories!inner(name, slug), product_images(url, alt, sort_order)";
 
 type ProductRow = {
   id: string;
@@ -57,11 +57,11 @@ type ProductRow = {
   short_description: string;
   description: string;
   price: number;
-  compare_at_price: number | null;
   stock: number;
+  code: string | null;
+  variants: ProductVariant[] | null;
   category_id: string;
   specs: ProductSpec[] | null;
-  season: Season;
   sizes: string[] | null;
   is_featured: boolean;
   created_at: string;
@@ -78,12 +78,12 @@ function fromRow(row: ProductRow): Product {
     short_description: row.short_description,
     description: row.description,
     price: row.price,
-    compare_at_price: row.compare_at_price,
     stock: row.stock,
+    code: row.code ?? "",
+    variants: Array.isArray(row.variants) ? row.variants : [],
     category_id: row.category_id,
     category_slug: cat?.slug ?? "",
     category_name: cat?.name ?? "",
-    season: row.season,
     sizes: row.sizes ?? [],
     specs: Array.isArray(row.specs) ? row.specs : [],
     is_featured: row.is_featured,
@@ -129,7 +129,6 @@ export async function getProducts(filters: ProductFilters): Promise<ProductPage>
     const needle = q.toLocaleLowerCase("mn");
     let list = demoProducts.filter((p) => {
       if (filters.category && p.category_slug !== filters.category) return false;
-      if (filters.season && p.season !== filters.season && p.season !== "all") return false;
       if (filters.inStock && p.stock <= 0) return false;
       if (filters.min !== null && p.price < filters.min) return false;
       if (filters.max !== null && p.price > filters.max) return false;
@@ -159,7 +158,6 @@ export async function getProducts(filters: ProductFilters): Promise<ProductPage>
       .select(PRODUCT_SELECT, { count: "exact" })
       .eq("is_active", true);
     if (filters.category) query = query.eq("categories.slug", filters.category);
-    if (filters.season) query = query.in("season", [filters.season, "all"]);
     if (filters.inStock) query = query.gt("stock", 0);
     if (filters.min !== null) query = query.gte("price", filters.min);
     if (filters.max !== null) query = query.lte("price", filters.max);

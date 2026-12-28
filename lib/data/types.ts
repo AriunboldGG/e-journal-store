@@ -12,17 +12,8 @@ export type ProductImage = {
 
 export type ProductSpec = { label: string; value: string };
 
-export type Season = "winter" | "spring-autumn" | "summer" | "all";
-
-export const seasonLabel: Record<Season, string> = {
-  winter: "Өвөл",
-  "spring-autumn": "Хавар, намар",
-  summer: "Зун",
-  all: "Бүх улирал",
-};
-
-/** Seasons offered as a shop filter, in the order a shopper thinks of them. */
-export const seasonFilters: Array<Exclude<Season, "all">> = ["winter", "spring-autumn", "summer"];
+/** One colour and size, with its own count. */
+export type ProductVariant = { color: string; size: string | null; stock: number };
 
 export type Product = {
   id: string;
@@ -31,12 +22,13 @@ export type Product = {
   short_description: string;
   description: string;
   price: number;
-  compare_at_price: number | null;
   stock: number;
+  /** Shop's own product code. */
+  code: string;
+  variants: ProductVariant[];
   category_id: string;
   category_slug: string;
   category_name: string;
-  season: Season;
   /** Empty means one size (bags, scarves). */
   sizes: string[];
   specs: ProductSpec[];
@@ -50,7 +42,6 @@ export type SortKey = "new" | "price-asc" | "price-desc";
 export type ProductFilters = {
   q: string;
   category: string;
-  season: Season | "";
   min: number | null;
   max: number | null;
   inStock: boolean;

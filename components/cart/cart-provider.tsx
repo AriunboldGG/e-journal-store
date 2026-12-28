@@ -29,8 +29,6 @@ export type CartProductInput = Omit<CartLine, "quantity" | "key" | "size">;
 
 export const lineKey = (id: string, size: string | null) => (size ? `${id}::${size}` : id);
 
-type Removed = { line: CartLine; index: number };
-
 type Toast = { id: number; text: string; action?: { label: string; href: string } };
 
 type CartContextValue = {
@@ -44,8 +42,6 @@ type CartContextValue = {
   remove: (key: string) => void;
   /** How many of a product are in the cart across all sizes. */
   countOf: (id: string) => number;
-  undoRemove: () => void;
-  lastRemoved: CartLine | null;
   clear: () => void;
   /** Applies fresh server prices and stock; returns names of lines that changed. */
   reconcile: (fresh: Array<{ id: string; price: number; stock: number; name: string }>) => string[];
@@ -84,7 +80,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<CartLine[]>([]);
   const [hydrated, setHydrated] = useState(false);
   const [isOpen, setOpen] = useState(false);
-  const [removed, setRemoved] = useState<Removed | null>(null);
   const [bumpKey, setBumpKey] = useState(0);
   const [toast, setToast] = useState<Toast | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -169,16 +164,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setLines(next);
   }, []);
 
-  const removedRef = useRef<Removed | null>(null);
-
   const remove = useCallback((key: string) => {
-    const current = linesRef.current;
-    const index = current.findIndex((l) => l.key === key);
-    if (index === -1) return;
-    const entry = { line: current[index], index };
-    removedRef.current = entry;
-    setRemoved(entry);
-    const next = current.filter((l) => l.key !== key);
+    const next = linesRef.current.filter((l) => l.key !== key);
     linesRef.current = next;
     setLines(next);
   }, []);
@@ -188,24 +175,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
     [],
   );
 
-  const undoRemove = useCallback(() => {
-    const r = removedRef.current;
-    removedRef.current = null;
-    setRemoved(null);
-    if (!r) return;
-    const current = linesRef.current;
-    if (current.some((l) => l.key === r.line.key)) return;
-    const next = current.slice();
-    next.splice(Math.min(r.index, next.length), 0, r.line);
-    linesRef.current = next;
-    setLines(next);
-  }, []);
-
   const clear = useCallback(() => {
     linesRef.current = [];
-    removedRef.current = null;
     setLines([]);
-    setRemoved(null);
+    
   }, []);
 
   const reconcile = useCallback<CartContextValue["reconcile"]>((fresh) => {
@@ -236,8 +209,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!isOpen) return;
     return () => {
-      removedRef.current = null;
-      setRemoved(null);
+      
     };
   }, [isOpen]);
 
@@ -251,8 +223,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
       setQuantity,
       remove,
       countOf,
-      undoRemove,
-      lastRemoved: removed?.line ?? null,
       clear,
       reconcile,
       isOpen,
@@ -260,7 +230,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       bumpKey,
       toast,
     }),
-    [lines, hydrated, add, setQuantity, remove, countOf, undoRemove, removed, clear, reconcile, isOpen, bumpKey, toast],
+    [lines, hydrated, add, setQuantity, remove, countOf, clear, reconcile, isOpen, bumpKey, toast],
   );
 
   return <CartContext value={value}>{children}</CartContext>;

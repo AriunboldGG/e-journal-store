@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { Mail, MapPin, Phone, Clock } from "lucide-react";
@@ -15,8 +16,11 @@ export function SiteFooter() {
     <footer className="relative mt-24 border-t border-line bg-surface/40">
       <div className="mx-auto grid max-w-[1200px] gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1.2fr_1.1fr]">
         <div>
-          <p className="font-display text-xl font-semibold tracking-[-0.02em]">
-            Цахим <span className="text-accent">дэвтэр</span>
+          <p className="flex items-center gap-2.5 font-display text-xl font-semibold tracking-[-0.02em]">
+            <Image src="/logo/logo-mark.svg" alt="" width={40} height={40} className="size-10 shrink-0" />
+            <span>
+              Цахим <span className="text-accent">дэвтэр</span>
+            </span>
           </p>
           <p className="mt-3 max-w-xs text-muted">{site.tagline}</p>
           <a
@@ -74,7 +78,7 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="text-sm font-semibold text-muted">Цахим дэвтэр апп</h2>
+          <h2 className="text-sm font-semibold text-muted">Цахим дэвтэр апп татах</h2>
           <StoreLinks className="mt-3" />
         </div>
       </div>

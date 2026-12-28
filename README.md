@@ -18,10 +18,10 @@ npm run lint
 ## What works today, with no backend
 
 - **Products** come from [supabase/demo-data.json](supabase/demo-data.json): 26 demo items in 5 categories.
-  - Each item has a season (winter, spring/autumn, summer, or all seasons) and a list of sizes.
+  - Each item has a list of sizes.
   - To change the products, edit [scripts/build-demo-data.mjs](scripts/build-demo-data.mjs), then run `node scripts/build-demo-data.mjs` and `node scripts/generate-seed-sql.mjs`.
 - **Photos** are Pexels photos stored in `public/products/`. They are not linked from Pexels. Sources are listed in [public/products/CREDITS.md](public/products/CREDITS.md). Replace them with your own product photos before launch.
-- **Filters:** category, season, price range, in-stock only, search and sort. All filters are kept in the URL.
+- **Filters:** category, price range, in-stock only, search and sort. All filters are kept in the URL.
 - **Sizes:** clothing and shoes need a size before they can go in the cart. The same item in M and L is two cart lines, and stock is shared across sizes.
 - **Accounts:** Бүртгүүлэх (sign up) and Нэвтрэх (sign in) are in the header and the phone menu.
   - **Sign up:** the customer enters name, email, phone and their own password (at least 8 characters). **Sign in:** email and password.
@@ -71,7 +71,7 @@ The whole flow is described in [lib/qpay.ts](lib/qpay.ts). In short:
 | Browser demo accounts and orders | [lib/local/store.ts](lib/local/store.ts) |
 | Payment methods | [lib/payment.ts](lib/payment.ts) |
 | QPay demo, and notes for the real integration | [lib/qpay.ts](lib/qpay.ts) |
-| Delivery districts | [lib/validation.ts](lib/validation.ts) |
+| Delivery areas | [lib/data/mongolia.json](lib/data/mongolia.json) |
 
 ## Open questions for the owner
 
@@ -85,6 +85,6 @@ Each one is marked `TODO(owner)` in the code.
 - **Delivery fee, area and time.**
 - **Return and exchange policy.** This matters for clothing.
 - **Cash-on-delivery terms.**
-- **The district list.** The 9 Ulaanbaatar districts are listed for now.
+- **The delivery areas.** All 9 Ulaanbaatar districts and the soums of the 21 aimags are listed for now.
 - **Theme colours.** PROMPT.md was not in the project, so the light theme colours were chosen to match the dark design. Send the real values to replace them.
 - **The QPay merchant account**, needed for real payments.

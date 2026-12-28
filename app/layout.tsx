@@ -1,6 +1,6 @@
 import { themeScript } from "@/lib/theme";
 import type { Metadata, Viewport } from "next";
-import { Geologica } from "next/font/google";
+import { Geologica, Onest } from "next/font/google";
 import { CartProvider } from "@/components/cart/cart-provider";
 import { CartSheet } from "@/components/cart/cart-sheet";
 import { CartToast } from "@/components/cart/cart-toast";
@@ -9,13 +9,18 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-// Geologica covers Mongolian Cyrillic (Ө ө Ү ү, in cyrillic-ext) and the ₮ sign (latin-ext)
-// in every weight. Unbounded and Onest were tested and dropped: Unbounded lacks Ө Ү ₮,
-// Onest lacks ₮. The SHRP axis gives display text its sharper cut.
+// Onest is the text face. It has Ө and Ү but no ₮, so Geologica sits behind it in the
+// font stack and supplies that sign. No adjusted fallback: a system face would claim ₮ first.
+const onest = Onest({
+  variable: "--font-onest",
+  subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext"],
+  display: "swap",
+  adjustFontFallback: false,
+});
+
 const geologica = Geologica({
   variable: "--font-geologica",
   subsets: ["cyrillic", "cyrillic-ext", "latin", "latin-ext"],
-  axes: ["SHRP"],
   display: "swap",
 });
 
@@ -42,15 +47,15 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   // Browser chrome colour follows the system setting; the page itself follows the td-theme cookie.
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f7f4" },
-    { media: "(prefers-color-scheme: dark)", color: "#050807" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#111214" },
   ],
   colorScheme: "dark light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="mn" data-theme="dark" className={`${geologica.variable} antialiased`} suppressHydrationWarning>
+    <html lang="mn" data-theme="dark" className={`${onest.variable} ${geologica.variable} antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
@@ -62,7 +67,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Үндсэн агуулга руу шилжих
         </a>
         <CartProvider>
-          <div className="paper-grid" aria-hidden />
           <SiteHeader />
           <main id="main" className="relative z-10 flex-1 overflow-x-clip pt-24 sm:pt-28">
             {children}

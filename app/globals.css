@@ -7,21 +7,19 @@
    td-theme cookie before first paint, so there is no flash. */
 :root,
 [data-theme="dark"] {
-  --bg: #050807;
-  --surface: #0f1512;
-  --surface-2: #18201c;
-  --border: rgb(255 255 255 / 0.1);
-  --border-strong: rgb(255 255 255 / 0.18);
+  --bg: #111214;
+  --surface: #1a1c20;
+  --surface-2: #24262d;
+  --border: rgb(255 255 255 / 0.09);
+  --border-strong: rgb(255 255 255 / 0.17);
   --border-hover: rgb(255 255 255 / 0.3);
-  --text: #f4f7f5;
-  --muted: #9ba8a1;
-  --placeholder: rgb(155 168 161 / 0.85);
+  --text: #f4f6fa;
+  --muted: #a5abba;
+  --placeholder: rgb(165 171 186 / 0.85);
   --accent: #8be04e;
   --accent-strong: #a3ef6c;
   --accent-ink: #06140c;
   --accent-ring: rgb(139 224 78 / 0.45);
-  --accent-glow: rgb(139 224 78 / 0.6);
-  --accent-glow-strong: rgb(139 224 78 / 0.75);
   --accent-focus: rgb(139 224 78 / 0.25);
   --brand-deep: #0b5132;
   --on-brand: #eef6f0;
@@ -29,12 +27,12 @@
   --on-brand-muted: #c3d6ca;
   --device: #07110c;
   /* "Paper" cards: white on light, a raised dark surface on dark. */
-  --paper: #121a16;
-  --paper-2: #1b241f;
-  --paper-ink: #f4f7f5;
-  --paper-muted: #a3b0a9;
-  --paper-line: rgb(255 255 255 / 0.1);
-  --ink-hover: #d5ded9;
+  --paper: #1a1c20;
+  --paper-2: #24262d;
+  --paper-ink: #f4f6fa;
+  --paper-muted: #a5abba;
+  --paper-line: rgb(255 255 255 / 0.09);
+  --ink-hover: #dce1ec;
   --paper-focus: #8be04e;
   --rule-red: #d9483b;
   --danger-on-dark: #ff9a8f;
@@ -46,11 +44,10 @@
   --dot-ok: #2f9e55;
   --dot-warn: #d99a1e;
   --disabled-bg: #3d5a2b;
-  --disabled-text: rgb(244 247 245 / 0.75);
-  --grid-line: rgb(255 255 255 / 0.055);
-  --shadow: rgb(0 0 0 / 0.9);
-  --shadow-soft: rgb(0 0 0 / 0.7);
-  --overlay: rgb(0 0 0 / 0.6);
+  --disabled-text: rgb(244 246 250 / 0.7);
+  --shadow: rgb(0 0 0 / 0.7);
+  --shadow-soft: rgb(0 0 0 / 0.5);
+  --overlay: rgb(0 0 0 / 0.65);
   --glow-a: rgb(139 224 78 / 0.22);
   --glow-b: rgb(11 81 50 / 0.18);
   --focus: var(--accent);
@@ -58,22 +55,20 @@
 }
 
 [data-theme="light"] {
-  --bg: #f4f7f4;
-  --surface: #ffffff;
-  --surface-2: #eaf0eb;
-  --border: rgb(16 26 21 / 0.12);
-  --border-strong: rgb(16 26 21 / 0.22);
-  --border-hover: rgb(16 26 21 / 0.36);
-  --text: #101a15;
-  --muted: #55645c;
-  --placeholder: rgb(85 100 92 / 0.8);
+  --bg: #ffffff;
+  --surface: #f7f8fb;
+  --surface-2: #eef1f7;
+  --border: rgb(17 18 20 / 0.14);
+  --border-strong: rgb(17 18 20 / 0.24);
+  --border-hover: rgb(17 18 20 / 0.4);
+  --text: #111214;
+  --muted: #565c6b;
+  --placeholder: rgb(86 92 107 / 0.85);
   /* Darker green so accent text and buttons pass contrast on white. */
   --accent: #2b7a16;
   --accent-strong: #21640f;
   --accent-ink: #ffffff;
   --accent-ring: rgb(43 122 22 / 0.35);
-  --accent-glow: rgb(43 122 22 / 0.3);
-  --accent-glow-strong: rgb(43 122 22 / 0.4);
   --accent-focus: rgb(43 122 22 / 0.2);
   --brand-deep: #0b5132;
   --on-brand: #eef6f0;
@@ -81,11 +76,11 @@
   --on-brand-muted: #c3d6ca;
   --device: #07110c;
   --paper: #ffffff;
-  --paper-2: #eef3ef;
-  --paper-ink: #101a15;
-  --paper-muted: #4a5a52;
-  --paper-line: #d8e2db;
-  --ink-hover: #0b5132;
+  --paper-2: #eef1f7;
+  --paper-ink: #111214;
+  --paper-muted: #4d5361;
+  --paper-line: rgb(17 18 20 / 0.14);
+  --ink-hover: #22242a;
   --paper-focus: #0b5132;
   --rule-red: #d9483b;
   --danger-on-dark: #b3261e;
@@ -97,11 +92,10 @@
   --dot-ok: #2f9e55;
   --dot-warn: #d99a1e;
   --disabled-bg: #c9d6cc;
-  --disabled-text: rgb(16 26 21 / 0.6);
-  --grid-line: rgb(16 26 21 / 0.06);
-  --shadow: rgb(16 26 21 / 0.18);
-  --shadow-soft: rgb(16 26 21 / 0.14);
-  --overlay: rgb(16 26 21 / 0.4);
+  --disabled-text: rgb(17 18 20 / 0.55);
+  --shadow: rgb(17 18 20 / 0.14);
+  --shadow-soft: rgb(17 18 20 / 0.09);
+  --overlay: rgb(17 18 20 / 0.4);
   --glow-a: rgb(139 224 78 / 0.28);
   --glow-b: rgb(11 81 50 / 0.1);
   color-scheme: light;
@@ -113,10 +107,18 @@
   --accent-on-brand: #8be04e;
   --qr-ink: #000000;
   --qr-bg: #ffffff;
-  --radius-panel: 20px;
+  --radius-panel: 24px;
   --radius-field: 12px;
   --header-h: 64px;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-sine: cubic-bezier(0.37, 0, 0.63, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 420ms;
+  /* Two shadow levels: resting surfaces and floating cards. */
+  --shadow-rest: 0 4px 16px var(--shadow-soft);
+  --shadow-lift: 0 24px 48px -16px var(--shadow);
 }
 
 @theme inline {
@@ -159,8 +161,8 @@
   --color-qr-bg: var(--qr-bg);
   --color-border-hover: var(--border-hover);
 
-  --font-sans: var(--font-geologica), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-geologica), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-onest), var(--font-geologica), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-onest), var(--font-geologica), ui-sans-serif, system-ui, sans-serif;
 
   --radius-panel: var(--radius-panel);
   --radius-field: var(--radius-field);
@@ -206,11 +208,6 @@
     caret-color: var(--accent);
   }
 
-  /* Display voice: the same family, cut sharper. */
-  .font-display {
-    font-variation-settings: "SHRP" 100;
-  }
-
   h1,
   h2,
   h3 {
@@ -242,42 +239,13 @@
 }
 
 @layer components {
-  /* ------------------------------------------------------------------
-     Squared notebook paper. A faint grid at the top of every page that
-     fades out below the first screen.
-     ------------------------------------------------------------------ */
-  .paper-grid {
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: min(1100px, 140vh);
-    pointer-events: none;
-    background-image:
-      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size: 32px 32px;
-    background-position: center top;
-    mask-image: radial-gradient(ellipse 85% 70% at 50% 0%, #000 35%, transparent 100%);
-    -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 0%, #000 35%, transparent 100%);
-    z-index: 0;
-  }
-
-  /* The small red double rule from the notebook cover. Used under one key heading. */
-  .double-rule {
-    display: block;
-    width: 72px;
-    height: 7px;
-    border-top: 2px solid var(--rule-red);
-    border-bottom: 2px solid var(--rule-red);
-  }
-
   /* Ruled lines for the order summary, like a ledger page. */
   .ruled > * + * {
     border-top: 1px solid var(--paper-line);
   }
 
   /* ------------------------------------------------------------------
-     Buttons. Pills. The primary carries the offset ring and the glow;
-     no other element on the site glows.
+     Buttons. Flat green pills.
      ------------------------------------------------------------------ */
   .btn {
     display: inline-flex;
@@ -293,11 +261,10 @@
     text-align: center;
     white-space: normal;
     transition:
-      transform 160ms var(--ease-out),
-      background-color 160ms var(--ease-out),
-      box-shadow 200ms var(--ease-out),
-      border-color 160ms var(--ease-out),
-      color 160ms var(--ease-out);
+      transform 220ms var(--ease-out),
+      background-color 220ms var(--ease-out),
+      border-color 220ms var(--ease-out),
+      color 220ms var(--ease-out);
     -webkit-tap-highlight-color: transparent;
     cursor: pointer;
   }
@@ -314,14 +281,19 @@
   .btn-primary {
     background: var(--accent);
     color: var(--accent-ink);
-    outline: 1px solid var(--accent-ring);
-    outline-offset: 3px;
-    box-shadow: 0 10px 32px -10px var(--accent-glow);
   }
 
   .btn-primary:hover:not(:disabled) {
     background: var(--accent-strong);
-    box-shadow: 0 14px 40px -10px var(--accent-glow-strong);
+  }
+
+  /* Trailing arrows lean forward on hover. */
+  .btn > svg:last-child:not(:first-child) {
+    transition: transform 220ms var(--ease-out);
+  }
+
+  .btn:hover > svg:last-child:not(:first-child) {
+    transform: translateX(3px);
   }
 
   .btn-primary:focus-visible {
@@ -332,18 +304,16 @@
   .btn-primary:disabled {
     background: var(--disabled-bg);
     color: var(--disabled-text);
-    outline-color: transparent;
-    box-shadow: none;
   }
 
   .btn-secondary {
-    background: var(--surface);
+    background: var(--surface-2);
     color: var(--text);
-    border: 1px solid var(--border-strong);
+    border: 1px solid transparent;
   }
 
   .btn-secondary:hover:not(:disabled) {
-    background: var(--surface-2);
+    background: var(--surface);
     border-color: var(--border-hover);
   }
 
@@ -408,8 +378,26 @@
   .paper-card {
     background: var(--paper);
     color: var(--paper-ink);
+    border: 1px solid var(--paper-line);
     border-radius: var(--radius-panel);
-    --focus: var(--brand-deep);
+    --focus: var(--paper-focus);
+  }
+
+  /* White on white needs an edge: light cards carry their border and a soft shadow. */
+  [data-theme="light"] :is(.panel, .paper-card) {
+    box-shadow: var(--shadow-rest);
+  }
+
+  /* Product cards lift a little under the pointer. */
+  article.paper-card.group {
+    transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    article.paper-card.group:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lift);
+    }
   }
 
   .field {
@@ -570,12 +558,6 @@
   }
 
 
-  .hero-card {
-    transform: rotate(var(--tilt, 0deg));
-    animation: card-rise 900ms var(--ease-out) both;
-    animation-delay: var(--delay, 0ms);
-  }
-
   .bump {
     animation: count-bump 420ms var(--ease-out);
   }
@@ -608,21 +590,32 @@
     animation: fade-out 160ms var(--ease-out);
   }
 }
+/* Headings: large and light, with the highlighted words carrying the weight. */
+h1.font-display {
+  font-weight: 300;
+  letter-spacing: -0.035em;
+}
+
+h2.font-display.text-3xl {
+  font-weight: 300;
+}
+
+h1.font-display span,
+h2.font-display.text-3xl span {
+  font-weight: 600;
+}
+
+/* Theme switch: one short cross-fade of the whole page. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
+  animation-timing-function: var(--ease-out);
+}
+
 /* ------------------------------------------------------------------
    Motion: the one hero entrance, and the add-to-cart response.
    Content is visible by default; animations only add movement.
    ------------------------------------------------------------------ */
-@keyframes card-rise {
-  from {
-    transform: translateY(28px) rotate(var(--tilt, 0deg));
-    opacity: 0.001;
-  }
-  to {
-    transform: translateY(0) rotate(var(--tilt, 0deg));
-    opacity: 1;
-  }
-}
-
 @keyframes count-bump {
   0% {
     transform: scale(1);
@@ -691,4 +684,346 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ------------------------------------------------------------------
+   Homepage patterns: main button, header contrast, scroll rows, FAQ.
+   ------------------------------------------------------------------ */
+.btn.btn-cta {
+  min-height: 52px;
+  gap: 0.875rem;
+  padding: 0.375rem 0.375rem 0.375rem 1.5rem;
+}
+
+.btn-cta:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.cta-dot {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 9999px;
+  background: var(--accent-ink);
+  color: var(--accent);
+}
+
+.cta-dot > svg {
+  transition: translate var(--dur-base) var(--ease-out);
+}
+
+.btn-cta:hover .cta-dot > svg {
+  translate: 2px -2px;
+}
+
+.site-pill,
+.site-pill :is(a, button, span, input) {
+  transition-property: background-color, border-color, color, transform, scale;
+  transition-duration: var(--dur-base);
+  transition-timing-function: var(--ease-out);
+}
+
+/* Over the green app panel the pill takes the panel's colours; everything inside follows. */
+.site-pill[data-over-brand] {
+  --surface: var(--brand-deep);
+  --surface-2: rgb(255 255 255 / 0.14);
+  --border: rgb(255 255 255 / 0.22);
+  --border-strong: rgb(255 255 255 / 0.3);
+  --text: var(--on-brand);
+  --muted: var(--on-brand-muted);
+  --placeholder: var(--on-brand-muted);
+  --accent: var(--accent-on-brand);
+  --accent-strong: #a3ef6c;
+  --accent-ink: #06140c;
+  --focus: var(--accent-on-brand);
+  color: var(--text);
+}
+
+@supports (interpolate-size: allow-keywords) {
+  .faq {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      block-size var(--dur-base) var(--ease-out),
+      opacity var(--dur-base) var(--ease-out),
+      content-visibility var(--dur-base) allow-discrete;
+  }
+
+  .faq[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Motion system. Everything here is skipped under reduced motion, so the
+   finished state shows at once. Sequences use translate, scale and opacity
+   so they never overwrite a transform already on the element.
+   ------------------------------------------------------------------ */
+@keyframes fill {
+  from { opacity: 0; translate: 0 8px; }
+}
+
+@keyframes fill-photo {
+  from { opacity: 0; scale: 1.06; }
+}
+
+@keyframes pop {
+  from { opacity: 0; scale: 0.9; }
+}
+
+@keyframes press {
+  50% { scale: 0.96; }
+}
+
+@keyframes draw {
+  from { scale: 0 1; }
+}
+
+@keyframes draw-down {
+  from { scale: 1 0; }
+}
+
+@keyframes step-card {
+  from { border-color: var(--border); background-color: var(--bg); }
+}
+
+@keyframes step-badge {
+  from { border-color: var(--border-strong); background-color: var(--surface); color: var(--text); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-off :is(.m-fill, .m-photo, .m-pop, .card-photo img, .card-text, .card-pop),
+  :is(.m-fill, .m-photo, .m-pop).is-off {
+    opacity: 0;
+  }
+
+  .is-off .m-draw { scale: 0 1; }
+  .is-off .m-draw-down { scale: 1 0; }
+  .is-off .step { border-color: var(--border); background-color: var(--bg); }
+  .is-off .step-badge { border-color: var(--border-strong); background-color: var(--surface); color: var(--text); }
+
+  .is-turning :is(.m-fill, .m-photo, .m-pop, .m-press, .m-draw, .m-draw-down, .step, .step-badge, .card-photo img, .card-text, .card-pop) {
+    animation-duration: var(--dur-slow);
+    animation-timing-function: var(--ease-out);
+    animation-fill-mode: backwards;
+    animation-delay: calc(var(--i, 0) * var(--stagger, 80ms) + var(--d, 0ms));
+  }
+
+  .is-turning .m-fill, .is-turning .card-text { animation-name: fill; }
+  .is-turning .m-photo, .is-turning .card-photo img { animation-name: fill-photo; }
+  .is-turning .m-pop, .is-turning .card-pop { animation-name: pop; animation-duration: var(--dur-base); }
+  .is-turning .m-press { animation-name: press; animation-duration: 240ms; }
+  .is-turning .m-draw { animation-name: draw; animation-duration: 600ms; }
+  .is-turning .m-draw-down { animation-name: draw-down; animation-duration: 250ms; }
+  .is-turning .step { animation-name: step-card; }
+  .is-turning .step-badge { animation-name: step-badge; }
+  .is-turning .card-text { --d: 140ms; }
+  .is-turning .card-pop { --d: 300ms; }
+
+  /* Hero: the words settle in, the photo opens, then the timer runs. */
+  .hero-in {
+    animation: fill var(--dur-slow) var(--ease-out) backwards;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+
+  .hero-frame {
+    animation: hero-open 1s var(--ease-out) backwards;
+  }
+
+  .hero-progress {
+    animation: hero-progress 5s linear both;
+  }
+
+  .showcase:is([data-paused], :has(:focus-visible)) .hero-progress {
+    animation-play-state: paused;
+  }
+
+  @media (hover: hover) {
+    .showcase:hover .hero-progress {
+      animation-play-state: paused;
+    }
+  }
+}
+
+@keyframes hero-open {
+  from { clip-path: inset(12% 8% 12% 8% round 28px); opacity: 0; }
+  to { clip-path: inset(0 0 0 0 round 0); }
+}
+
+@keyframes hero-progress {
+  from { scale: 0 1; }
+}
+
+/* Hero photos cross-fade; the one on show eases from slightly close to rest. */
+.hero-slide {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.9s var(--ease-in-out), visibility 0.9s;
+}
+
+.hero-slide > img {
+  scale: 1.08;
+  transition: scale 5s var(--ease-out);
+}
+
+.hero-slide[data-active] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hero-slide[data-active] > img {
+  scale: 1;
+}
+
+/* One sideways row: full width of the screen, first item on the page's text line. */
+.scroll-row {
+  --gutter: 1.25rem;
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+  padding: 6px var(--gutter) 28px;
+  cursor: grab;
+}
+
+.scroll-row > li {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.scroll-row[data-dragging] {
+  cursor: grabbing;
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+@media (min-width: 640px) {
+  .scroll-row {
+    --gutter: max(2rem, calc((100% - 1200px) / 2 + 2rem));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-row:not([data-dragging]) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* The rack: products on coat hangers along one rail. The items touch so the
+   rail runs unbroken, and short ends carry it to the edges of the screen. */
+.scroll-row.rack {
+  gap: 0;
+}
+
+.rail-bar,
+.rack > li:first-child::before,
+.rack > li:last-child::after {
+  position: absolute;
+  top: 11px;
+  height: 2px;
+  background: var(--border-hover);
+}
+
+.rail-bar {
+  inset-inline: 0;
+}
+
+.rack > li:first-child::before,
+.rack > li:last-child::after {
+  content: "";
+}
+
+.rack > li:first-child::before {
+  right: 100%;
+  width: 100vw; /* nothing scrolls to the left of the start, so this is safe */
+}
+
+.rack > li:last-child::after {
+  left: 100%;
+  width: max(1.25rem, calc((100vw - 1200px) / 2 + 1.25rem));
+}
+
+.hanger {
+  position: relative;
+  width: 260px;
+  padding: 4px 16px 20px;
+}
+
+/* Turns about the hook on the rail; useSwing sets the angle. */
+.swing {
+  position: relative;
+  transform-origin: 50% 8px;
+}
+
+.coat-hanger {
+  position: relative;
+  z-index: 20;
+  display: block;
+  overflow: visible;
+}
+
+.coat-hanger path {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.coat-hanger rect {
+  fill: var(--muted);
+}
+
+/* At rest the clothes hang a little unevenly. */
+.rack > li:nth-child(3n + 1) .swing {
+  transform: rotate(-1.2deg);
+}
+
+.rack > li:nth-child(3n + 2) .swing {
+  transform: rotate(0.9deg);
+}
+
+/* Hero ground: a soft tint that fades out at both ends, with a dot grid behind
+   the words. */
+.hero-backdrop {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(transparent, var(--surface) 45%, transparent);
+}
+
+.hero-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(var(--border-strong) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(60% 70% at 18% 45%, #000, transparent);
+}
+
+/* The old name leaves first, then the new one rises in, so they never overlap. */
+.hero-caption {
+  opacity: 0;
+  translate: 0 12px;
+  transition: opacity 0.2s, translate 0.2s;
+}
+
+.hero-slide[data-active] .hero-caption {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 0.4s var(--ease-out) 0.3s, translate 0.6s var(--ease-out) 0.3s;
 }

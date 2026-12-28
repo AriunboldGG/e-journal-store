@@ -14,14 +14,15 @@ export default async function Home() {
     getFeaturedProducts(8),
     getAllProducts(),
   ]);
-  const heroProduct = featured.find((p) => p.slug === "urt-puujin-kurtik-shar") ?? featured[0] ?? everything[0];
-  const heroExtra = everything.find((p) => p.slug === "mur-nii-tsunkh-shar") ?? everything[1];
+  // Four strong photos from different categories; featured products fill any gap.
+  const picks = ["402540241248", "542550613132", "540150705038", "476169460544"]
+    .map((slug) => everything.find((p) => p.slug === slug))
+    .filter((p) => p !== undefined);
+  const heroProducts = picks.length === 4 ? picks : featured.slice(0, 4);
 
-  const cover: Record<string, { image: string; count: number }> = {};
-  for (const c of categories) {
-    const items = everything.filter((p) => p.category_slug === c.slug);
-    const pick = items.find((p) => p.is_featured) ?? items[0];
-    cover[c.slug] = { image: pick?.images[0]?.url ?? "", count: items.length };
+  const counts: Record<string, number> = {};
+  for (const p of everything) {
+    if (p.category_slug) counts[p.category_slug] = (counts[p.category_slug] ?? 0) + 1;
   }
 
   const orgJsonLd = {
@@ -39,8 +40,8 @@ export default async function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c") }} />
-      {heroProduct && heroExtra ? <Hero product={heroProduct} extra={heroExtra} /> : null}
-      <Categories categories={categories} cover={cover} />
+      <Hero products={heroProducts} />
+      <Categories categories={categories} counts={counts} />
       <Featured products={featured} />
       <HowItWorks />
       <AppSection />

@@ -6,10 +6,10 @@
 export default function GlobalError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
     <html lang="mn">
-      <body style={{ margin: 0, minHeight: "100vh", background: "#050807", color: "#F4F7F5", fontFamily: "system-ui, sans-serif", display: "grid", placeItems: "center", padding: 24 }}>
+      <body style={{ margin: 0, minHeight: "100vh", background: "#111214", color: "#F4F6FA", fontFamily: "system-ui, sans-serif", display: "grid", placeItems: "center", padding: 24 }}>
         <div style={{ maxWidth: 420 }}>
           <h1 style={{ fontSize: 28, margin: 0 }}>Алдаа гарлаа</h1>
-          <p style={{ color: "#9BA8A1", lineHeight: 1.6 }}>Хуудсыг ачаалж чадсангүй. Дахин оролдоно уу.</p>
+          <p style={{ color: "#A5ABBA", lineHeight: 1.6 }}>Хуудсыг ачаалж чадсангүй. Дахин оролдоно уу.</p>
           <button
             type="button"
             onClick={reset}

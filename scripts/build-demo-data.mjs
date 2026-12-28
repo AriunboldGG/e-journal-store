@@ -1,5 +1,6 @@
 // Writes supabase/demo-data.json. DEMO DATA: replace products, prices and photos before launch.
-import { writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, writeFileSync } from "node:fs";
 
 const W = ["XS", "S", "M", "L", "XL"];
 const M = ["S", "M", "L", "XL", "XXL"];
@@ -159,15 +160,40 @@ const rows = [
     [["w-scarf-knit", "Улбар шар сүлжмэл ороолт"]]],
 ];
 
+// Stock split across the sizes, the remainder going to the middle ones.
+const variantsOf = (color, sizes, stock) => {
+  if (sizes.length === 0) return [{ color, size: null, stock }];
+  const base = Math.floor(stock / sizes.length);
+  const byMiddle = sizes.map((_, i) => i).sort((a, b) => Math.abs(a - (sizes.length - 1) / 2) - Math.abs(b - (sizes.length - 1) / 2));
+  const extra = new Set(byMiddle.slice(0, stock % sizes.length));
+  return sizes.map((size, i) => ({ color, size, stock: base + (extra.has(i) ? 1 : 0) }));
+};
+
+// Close-ups cut from the product's own photos by scripts/make-detail-photos.py.
+const withCloseUps = (name, images) => {
+  const closeUps = images.flatMap(([file]) =>
+    [1, 2]
+      .filter((n) => existsSync(new URL(`../public/products/${file}-d${n}.jpg`, import.meta.url)))
+      .map((n) => [`${file}-d${n}`, `${name}: ойрын зураг`]),
+  );
+  return [...images, ...closeUps];
+};
+
+// The 12-digit number in a product's address (/product/813983480633). Derived from
+// the row's key, so it stays the same every time the data is rebuilt.
+const publicId = (key) => String(100_000_000_000 + (parseInt(createHash("sha256").update(key).digest("hex").slice(0, 12), 16) % 900_000_000_000));
+
 const start = Date.parse("2026-12-20T10:00:00+08:00");
 const products = rows.map((r, i) => {
   const [slug, name, category, season, price, compare_at_price, stock, is_featured, sizes, short_description, description, specs, images] = r;
   return {
     id: `8a3d5b20-0000-4000-8000-${String(i + 1).padStart(12, "0")}`,
-    name, slug, category, season, sizes, short_description, description, price, compare_at_price, stock, is_featured,
+    name, slug: publicId(slug), category, season, sizes,
+    code: `${category.toUpperCase()}-${String(i + 1).padStart(3, "0")}`,
+    variants: variantsOf(specs.find((s) => s.label === "Өнгө").value, sizes, stock), short_description, description, price, compare_at_price, stock, is_featured,
     created_at: new Date(start - i * 86400000).toISOString().replace("Z", "+00:00"),
     specs,
-    images: images.map(([file, alt]) => ({ url: `/products/${file}.jpg`, alt })),
+    images: withCloseUps(name, images).map(([file, alt]) => ({ url: `/products/${file}.jpg`, alt })),
   };
 });
 

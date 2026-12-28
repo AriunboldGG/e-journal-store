@@ -8,8 +8,9 @@ import { useCart } from "@/components/cart/cart-provider";
 import { useCartSync } from "@/components/cart/use-cart-sync";
 import { FormMessage, TextField } from "@/components/forms/fields";
 import type { PlaceOrderResult } from "@/app/checkout/actions";
+import { capitalName, regions } from "@/lib/locations";
 import { paymentOptions } from "@/lib/payment";
-import { checkoutSchema, districts, fieldErrors, type CheckoutData } from "@/lib/validation";
+import { checkoutSchema, fieldErrors, type CheckoutData } from "@/lib/validation";
 import type { CartLine } from "@/components/cart/cart-provider";
 import { OrderSummary } from "./order-summary";
 
@@ -27,6 +28,7 @@ export function CheckoutForm({ defaults, submit }: { defaults: Defaults; submit:
   const [message, setMessage] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   const [done, setDone] = useState(false);
+  const [region, setRegion] = useState(capitalName);
 
   if (!hydrated) return <div className="skeleton h-96 rounded-[20px]" role="status" aria-label="Ачаалж байна" />;
   if (lines.length === 0 && !done) {
@@ -85,6 +87,8 @@ export function CheckoutForm({ defaults, submit }: { defaults: Defaults; submit:
   };
 
   const selectError = errors.district;
+  const inCapital = region === capitalName;
+  const areas = regions.find((r) => r.name === region)?.areas ?? [];
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[1fr_400px]">
       <form onSubmit={onSubmit} noValidate className="panel space-y-6 p-5 sm:p-8" aria-busy={pending}>
@@ -109,10 +113,23 @@ export function CheckoutForm({ defaults, submit }: { defaults: Defaults; submit:
         <fieldset className="space-y-5">
           <legend className="font-display text-lg font-medium">Хүргэлтийн хаяг</legend>
           <div>
+            <label htmlFor="f-region" className="label">
+              Хот / Аймаг
+            </label>
+            <select id="f-region" value={region} onChange={(e) => setRegion(e.target.value)} className="field" autoComplete="address-level1">
+              {regions.map((r) => (
+                <option key={r.name} value={r.name}>
+                  {r.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
             <label htmlFor="f-district" className="label">
-              Дүүрэг
+              {inCapital ? "Дүүрэг" : "Сум"}
             </label>
             <select
+              key={region}
               id="f-district"
               name="district"
               defaultValue=""
@@ -122,11 +139,11 @@ export function CheckoutForm({ defaults, submit }: { defaults: Defaults; submit:
               required
             >
               <option value="" disabled>
-                Дүүргээ сонгоно уу
+                {inCapital ? "Дүүргээ сонгоно уу" : "Сумаа сонгоно уу"}
               </option>
-              {districts.map((d) => (
-                <option key={d} value={d}>
-                  {d}
+              {areas.map((a) => (
+                <option key={a.value} value={a.value}>
+                  {a.name}
                 </option>
               ))}
             </select>
@@ -145,7 +162,7 @@ export function CheckoutForm({ defaults, submit }: { defaults: Defaults; submit:
               name="address"
               rows={3}
               autoComplete="street-address"
-              placeholder="Хороо, байр, орц, тоот"
+              placeholder={inCapital ? "Хороо, байр, орц, тоот" : "Баг, гудамж, байр, тоот"}
               className="field min-h-[96px]"
               aria-invalid={errors.address ? true : undefined}
               aria-describedby={errors.address ? "f-address-error" : undefined}

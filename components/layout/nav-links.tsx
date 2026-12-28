@@ -6,7 +6,10 @@ import { mainNav } from "@/lib/site";
 import { cx } from "@/lib/format";
 
 export function isActive(pathname: string, href: string) {
-  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  if (href === "/") return pathname === "/";
+  // A single product lives at /product/<id> but belongs to the /products section.
+  const path = pathname.replace(/^\/product\//, "/products/");
+  return path === href || path.startsWith(`${href}/`);
 }
 
 export function NavLinks({ pathname: fixed }: { pathname?: string } = {}) {

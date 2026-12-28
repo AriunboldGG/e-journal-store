@@ -8,7 +8,7 @@ import { useCart } from "./cart-provider";
 import { CartLines } from "./cart-lines";
 
 export function CartSheet() {
-  const { isOpen, setOpen, lines, subtotal, count, lastRemoved } = useCart();
+  const { isOpen, setOpen, lines, subtotal, count } = useCart();
   const close = () => setOpen(false);
   const empty = lines.length === 0;
 
@@ -29,7 +29,7 @@ export function CartSheet() {
             </Dialog.Close>
           </div>
 
-          {empty && !lastRemoved ? (
+          {empty ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center">
               <span className="grid size-16 place-items-center rounded-full border border-line bg-surface">
                 <ShoppingBag size={26} className="text-muted" aria-hidden />
