@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Цахим дэвтэр — хувцас, гутал, цүнх";
+export const alt = "Цахим дэвтэр — Таны бизнесийн ухаалаг туслах";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

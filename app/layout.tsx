@@ -27,7 +27,7 @@ const geologica = Geologica({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — хувцас, гутал, цүнх`,
+    default: `${site.name} — Таны бизнесийн ухаалаг туслах`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "mn_MN",
     siteName: site.name,
-    title: `${site.name} — хувцас, гутал, цүнх`,
+    title: `${site.name} — Таны бизнесийн ухаалаг туслах`,
     description: site.description,
     url: "/",
   },
