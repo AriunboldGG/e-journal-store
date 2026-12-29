@@ -27,7 +27,6 @@ export function parseFilters(params: RawParams): ProductFilters {
     category: /^[a-z0-9-]{1,40}$/.test(category) ? category : "",
     min: money(one(params.min)),
     max: money(one(params.max)),
-    inStock: one(params.stock) === "1",
     sort: sort === "price-asc" || sort === "price-desc" ? sort : "new",
     page: Number.isFinite(page) && page > 0 ? Math.min(page, 1000) : 1,
   };
@@ -40,7 +39,6 @@ export function filtersToQuery(f: Partial<ProductFilters>): string {
   if (f.category) p.set("category", f.category);
   if (f.min !== null && f.min !== undefined) p.set("min", String(f.min));
   if (f.max !== null && f.max !== undefined) p.set("max", String(f.max));
-  if (f.inStock) p.set("stock", "1");
   if (f.sort && f.sort !== "new") p.set("sort", f.sort);
   if (f.page && f.page > 1) p.set("page", String(f.page));
   const s = p.toString();

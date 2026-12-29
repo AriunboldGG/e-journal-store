@@ -25,7 +25,7 @@ export default function ProductsPage({ searchParams }: PageProps<"/products">) {
           Бүтээгдэхүүн
         </h1>
         <p className="mt-3 max-w-xl text-muted">
-          Гэр бүлийн хувцас, гутал, цүнх. Ангиллаар шүүж, хэмжээгээ сонгоод захиална уу.
+          Та хүссэн бүтээгдэхүүнээ ангиллаар шүүж, хэмжээгээ сонгоод онлайнаар захиалаарай.
         </p>
       </div>
       <Suspense fallback={<CatalogSkeleton />}>
@@ -63,7 +63,6 @@ async function Results({ searchParams }: { searchParams: PageProps<"/products">[
     active.push(
       `${filters.min !== null ? formatPrice(filters.min) : "₮0"}–${filters.max !== null ? formatPrice(filters.max) : "…"}`,
     );
-  if (filters.inStock) active.push("бэлэн байгаа");
 
   return (
     <section aria-labelledby="results-heading">

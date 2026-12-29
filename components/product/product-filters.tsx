@@ -2,11 +2,25 @@
 
 import { Dialog } from "radix-ui";
 import { FilterX, Search, SlidersHorizontal, X } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import { type Category } from "@/lib/data/types";
 import { sortOptions } from "@/lib/data/filters";
-import { cx } from "@/lib/format";
+import { cx, groupDigits } from "@/lib/format";
 import { useFilterState } from "./filter-state";
+
+/** Adds thousand separators while typing, keeping the caret after the same digit. */
+function formatPriceInput(e: ChangeEvent<HTMLInputElement>) {
+  const input = e.currentTarget;
+  const caret = input.selectionStart ?? input.value.length;
+  const digitsBefore = input.value.slice(0, caret).replace(/\D/g, "").length;
+  const next = groupDigits(input.value);
+  let pos = 0;
+  for (let seen = 0; pos < next.length && seen < digitsBefore; pos++) {
+    if (next[pos] !== ",") seen++;
+  }
+  input.value = next;
+  input.setSelectionRange(pos, pos);
+}
 
 function useCurrent() {
   const params = new URLSearchParams(useFilterState().query);
@@ -15,13 +29,11 @@ function useCurrent() {
     category: params.get("category") ?? "",
     min: params.get("min") ?? "",
     max: params.get("max") ?? "",
-    stock: params.get("stock") === "1",
     sort: params.get("sort") ?? "new",
     activeCount:
       (params.get("category") ? 1 : 0) +
-      (params.get("min") || params.get("max") ? 1 : 0) +
-      (params.get("stock") === "1" ? 1 : 0),
-    canClear: ["q", "category", "min", "max", "stock"].some((k) => params.get(k)),
+      (params.get("min") || params.get("max") ? 1 : 0),
+    canClear: ["q", "category", "min", "max"].some((k) => params.get(k)),
   };
 }
 
@@ -82,7 +94,7 @@ function FilterFields({ categories, idPrefix, onDone }: { categories: Category[]
         disabled={!current.canClear}
         onClick={() => {
           setPriceError(null);
-          update({ q: null, category: null, min: null, max: null, stock: null });
+          update({ q: null, category: null, min: null, max: null });
           onDone?.();
         }}
         className="btn btn-secondary btn-sm w-full disabled:cursor-default disabled:opacity-40"
@@ -133,8 +145,8 @@ function FilterFields({ categories, idPrefix, onDone }: { categories: Category[]
                 id={`${idPrefix}-min`}
                 name="min"
                 inputMode="numeric"
-                pattern="[0-9]*"
-                defaultValue={current.min}
+                defaultValue={groupDigits(current.min)}
+                onChange={formatPriceInput}
                 placeholder="0"
                 className="field tnum"
                 aria-invalid={priceError ? true : undefined}
@@ -149,9 +161,9 @@ function FilterFields({ categories, idPrefix, onDone }: { categories: Category[]
                 id={`${idPrefix}-max`}
                 name="max"
                 inputMode="numeric"
-                pattern="[0-9]*"
-                defaultValue={current.max}
-                placeholder="500000"
+                defaultValue={groupDigits(current.max)}
+                onChange={formatPriceInput}
+                placeholder="500,000"
                 className="field tnum"
                 aria-invalid={priceError ? true : undefined}
               />
@@ -167,17 +179,6 @@ function FilterFields({ categories, idPrefix, onDone }: { categories: Category[]
           </button>
         </fieldset>
       </form>
-
-      <label htmlFor={`${idPrefix}-stock`} className="flex min-h-11 cursor-pointer items-center gap-3">
-        <input
-          id={`${idPrefix}-stock`}
-          type="checkbox"
-          className="check"
-          checked={current.stock}
-          onChange={(e) => update({ stock: e.target.checked ? "1" : null })}
-        />
-        <span>Зөвхөн бэлэн байгаа</span>
-      </label>
     </div>
   );
 }

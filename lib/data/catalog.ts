@@ -129,7 +129,6 @@ export async function getProducts(filters: ProductFilters): Promise<ProductPage>
     const needle = q.toLocaleLowerCase("mn");
     let list = demoProducts.filter((p) => {
       if (filters.category && p.category_slug !== filters.category) return false;
-      if (filters.inStock && p.stock <= 0) return false;
       if (filters.min !== null && p.price < filters.min) return false;
       if (filters.max !== null && p.price > filters.max) return false;
       if (
@@ -158,7 +157,6 @@ export async function getProducts(filters: ProductFilters): Promise<ProductPage>
       .select(PRODUCT_SELECT, { count: "exact" })
       .eq("is_active", true);
     if (filters.category) query = query.eq("categories.slug", filters.category);
-    if (filters.inStock) query = query.gt("stock", 0);
     if (filters.min !== null) query = query.gte("price", filters.min);
     if (filters.max !== null) query = query.lte("price", filters.max);
     if (q) query = query.or(`name.ilike.%${q}%,short_description.ilike.%${q}%`);

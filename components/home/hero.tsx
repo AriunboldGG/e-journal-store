@@ -5,7 +5,7 @@ import type { Product } from "@/lib/data/types";
 
 // Only what the site already says elsewhere; no delivery times or numbers.
 const facts = [
-  { icon: Smartphone, title: "Апп-аас удирдана", text: "Бараа, борлуулалт нэг дор" },
+  { icon: Smartphone, title: "Апп-аас дэлгүүрээ удирдана", text: "Бараа, борлуулалт нэг дор" },
   { icon: QrCode, title: "QPay эсвэл бэлнээр", text: "Төлбөрөө сонгож төлнө" },
   { icon: Truck, title: "Хаягаар хүргэнэ", text: "Захиалгаа хүлээн авна" },
 ];

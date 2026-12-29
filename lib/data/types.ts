@@ -44,7 +44,6 @@ export type ProductFilters = {
   category: string;
   min: number | null;
   max: number | null;
-  inStock: boolean;
   sort: SortKey;
   page: number;
 };

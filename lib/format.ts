@@ -7,6 +7,11 @@ export function formatPrice(value: number): string {
   return `₮${priceFormatter.format(Math.round(value))}`;
 }
 
+/** "20000" → "20,000" for price inputs. Anything that isn't a digit is dropped. */
+export function groupDigits(value: string): string {
+  return value.replace(/\D/g, "").replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
 /** 91031616 → 9103 1616 */
 export function formatPhone(digits: string): string {
   const d = digits.replace(/\D/g, "").slice(-8);
