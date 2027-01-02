@@ -10,7 +10,7 @@ export function AccountMenu({ name, onSignOut }: { name: string; onSignOut?: () 
   return (
     <DropdownMenu.Root modal={false}>
       <DropdownMenu.Trigger className="inline-flex min-h-11 max-w-[11rem] items-center gap-2 rounded-full border border-line bg-surface-2 pl-2 pr-3 text-[0.9375rem] font-medium hover:border-line-strong data-[state=open]:border-line-strong">
-        <span className="grid size-7 place-items-center rounded-full bg-brand-deep text-accent">
+        <span className="grid size-7 place-items-center rounded-full bg-brand-deep text-primary-on-brand">
           <UserRound size={16} aria-hidden />
         </span>
         <span className="truncate">{first}</span>

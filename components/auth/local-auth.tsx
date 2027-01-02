@@ -24,7 +24,7 @@ function useNext(fallback = "/account") {
 export function DemoNotice({ children }: { children?: React.ReactNode }) {
   return (
     <p className="flex gap-2.5 rounded-[12px] border border-line bg-surface-2 px-4 py-3 text-sm text-muted">
-      <Info size={18} className="mt-0.5 shrink-0 text-accent" aria-hidden />
+      <Info size={18} className="mt-0.5 shrink-0 text-primary-text" aria-hidden />
       <span>{children ?? "Туршилтын хувилбар: бүртгэл, захиалга зөвхөн энэ хөтөч дээр хадгалагдана."}</span>
     </p>
   );

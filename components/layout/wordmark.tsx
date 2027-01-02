@@ -1,19 +1,19 @@
-import Image from "next/image";
+"use client";
+
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { useStoreTheme } from "@/lib/store-theme/client";
+import { StoreBrand } from "./store-brand";
 
 export function Wordmark({ onNavigate }: { onNavigate?: () => void }) {
+  const { theme } = useStoreTheme();
   return (
     <Link
       href="/"
       onClick={onNavigate}
-      className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full font-display text-[1.0625rem] font-semibold tracking-[-0.02em] text-text"
-      aria-label={`${site.name}, нүүр хуудас`}
+      className="inline-flex min-h-11 min-w-0 max-w-[15rem] items-center gap-2 whitespace-nowrap rounded-full font-display text-[1.0625rem] font-semibold tracking-[-0.02em] text-text"
+      aria-label={`${theme.storeName}, нүүр хуудас`}
     >
-      <Image src="/logo/logo-mark.svg" alt="" width={32} height={32} className="size-8 shrink-0" />
-      <span>
-        Цахим&nbsp;<span className="text-accent">дэвтэр</span>
-      </span>
+      <StoreBrand logoClassName="h-8 max-w-24" />
     </Link>
   );
 }

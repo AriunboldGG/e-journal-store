@@ -21,11 +21,11 @@ export async function generateMetadata({ params }: PageProps<"/product/[slug]">)
   if (!product) return { title: "Бүтээгдэхүүн олдсонгүй" };
   return {
     title: product.name,
-    description: product.short_description,
+    description: product.short_description || `${product.name} — ${product.category_name}`,
     alternates: { canonical: `/product/${product.slug}` },
     openGraph: {
       title: product.name,
-      description: product.short_description,
+      description: product.short_description || `${product.name} — ${product.category_name}`,
       url: `/product/${product.slug}`,
       type: "website",
     },
@@ -97,7 +97,7 @@ async function ProductDetail({ params }: { params: PageProps<"/product/[slug]">[
       price: product.price,
       availability:
         product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-      seller: { "@type": "Organization", name: site.company },
+      seller: { "@type": "Organization", name: site.name },
     },
   };
 
@@ -136,7 +136,7 @@ async function ProductDetail({ params }: { params: PageProps<"/product/[slug]">[
           <h1 className="font-display text-[1.75rem] font-medium leading-[1.15] tracking-[-0.025em] sm:text-4xl">
             {product.name}
           </h1>
-          <p className="mt-4 text-lg text-muted">{product.short_description}</p>
+          {product.short_description ? <p className="mt-4 text-lg text-muted">{product.short_description}</p> : null}
 
           <ProductFacts product={product} />
 

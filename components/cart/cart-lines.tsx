@@ -35,7 +35,7 @@ export function CartLines({ onNavigate }: { onNavigate?: () => void }) {
                   <Link
                     href={`/product/${line.slug}`}
                     onClick={onNavigate}
-                    className="line-clamp-2 font-medium leading-snug hover:text-accent-strong"
+                    className="line-clamp-2 font-medium leading-snug hover:text-primary-text-hover"
                   >
                     {line.name}
                   </Link>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { AlertTriangle, ShoppingBag } from "lucide-react";
+import { AlertTriangle, ReceiptText, ShoppingBag } from "lucide-react";
 import { formatPrice } from "@/lib/format";
 import { useCart } from "./cart-provider";
 import { CartLines } from "./cart-lines";
@@ -53,7 +53,8 @@ export function CartView() {
         <CartLines />
       </div>
       <aside className="paper-card p-6 lg:sticky lg:top-28" aria-labelledby="summary-heading">
-        <h2 id="summary-heading" className="font-display text-lg font-medium">
+        <h2 id="summary-heading" className="flex items-center gap-2 font-display text-lg font-medium">
+          <ReceiptText size={20} className="shrink-0 text-primary-text" aria-hidden />
           Захиалгын дүн
         </h2>
         <dl className="ruled mt-4">

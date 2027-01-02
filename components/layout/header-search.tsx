@@ -26,7 +26,7 @@ export function HeaderSearch({ className, id = "header-search" }: { className?: 
         placeholder="Хайх"
         enterKeyHint="search"
         autoComplete="off"
-        className="h-11 w-full rounded-full border border-line bg-surface-2 pl-10 pr-4 text-[0.9375rem] text-text placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
+        className="h-11 w-full rounded-full border border-line bg-surface-2 pl-10 pr-4 text-[0.9375rem] text-text placeholder:text-muted focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/30"
       />
     </Form>
   );

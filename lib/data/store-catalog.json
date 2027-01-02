@@ -1,0 +1,1595 @@
+{
+  "categories": [
+    {
+      "id": "67",
+      "name": "Бараа",
+      "slug": "c67",
+      "sort_order": 1
+    },
+    {
+      "id": "0",
+      "name": "Бусад",
+      "slug": "c0",
+      "sort_order": 2
+    },
+    {
+      "id": "64",
+      "name": "гоо сайхан",
+      "slug": "c64",
+      "sort_order": 3
+    },
+    {
+      "id": "62",
+      "name": "гэр ахуй",
+      "slug": "c62",
+      "sort_order": 4
+    },
+    {
+      "id": "66",
+      "name": "Өмд",
+      "slug": "c66",
+      "sort_order": 5
+    },
+    {
+      "id": "61",
+      "name": "тавилга",
+      "slug": "c61",
+      "sort_order": 6
+    },
+    {
+      "id": "68",
+      "name": "Хувцас",
+      "slug": "c68",
+      "sort_order": 7
+    },
+    {
+      "id": "63",
+      "name": "хүүхэд",
+      "slug": "c63",
+      "sort_order": 8
+    },
+    {
+      "id": "60",
+      "name": "Электрон",
+      "slug": "c60",
+      "sort_order": 9
+    },
+    {
+      "id": "41",
+      "name": "Car edited",
+      "slug": "c41",
+      "sort_order": 10
+    },
+    {
+      "id": "52",
+      "name": "Devter",
+      "slug": "c52",
+      "sort_order": 11
+    },
+    {
+      "id": "69",
+      "name": "ger ahui",
+      "slug": "c69",
+      "sort_order": 12
+    },
+    {
+      "id": "28",
+      "name": "Tv",
+      "slug": "c28",
+      "sort_order": 13
+    },
+    {
+      "id": "32",
+      "name": "Us",
+      "slug": "c32",
+      "sort_order": 14
+    }
+  ],
+  "products": [
+    {
+      "id": "1442",
+      "name": "тавилга",
+      "slug": "1442",
+      "short_description": "",
+      "description": "",
+      "price": 80000,
+      "stock": 100,
+      "code": "ТАВИ-JB0JJX",
+      "variants": [
+        {
+          "color": "Цагаан",
+          "size": "40х30",
+          "stock": 50
+        },
+        {
+          "color": "Саарал",
+          "size": "40х40",
+          "stock": 50
+        }
+      ],
+      "category_id": "61",
+      "category_slug": "c61",
+      "category_name": "тавилга",
+      "sizes": [
+        "40х30",
+        "40х40"
+      ],
+      "specs": [],
+      "is_featured": true,
+      "created_at": "2027-01-02T04:36:30.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1442/image_f3b1a1d167274d8e9661e982b475fb1e.webp",
+          "alt": "тавилга"
+        }
+      ]
+    },
+    {
+      "id": "1411",
+      "name": "Ayga",
+      "slug": "1411",
+      "short_description": "",
+      "description": "",
+      "price": 10000,
+      "stock": 129,
+      "code": "test1",
+      "variants": [
+        {
+          "color": "Хөх",
+          "size": "M",
+          "stock": 82
+        },
+        {
+          "color": "Алтан шаргал",
+          "size": "Xl",
+          "stock": 47
+        }
+      ],
+      "category_id": "69",
+      "category_slug": "c69",
+      "category_name": "ger ahui",
+      "sizes": [
+        "M",
+        "Xl"
+      ],
+      "specs": [],
+      "is_featured": true,
+      "created_at": "2027-01-02T04:36:29.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1411/image_27af612028a5474f91acee7e33a79c4a.webp",
+          "alt": "Ayga"
+        }
+      ]
+    },
+    {
+      "id": "1404",
+      "name": "Jeans өмд",
+      "slug": "1404",
+      "short_description": "",
+      "description": "",
+      "price": 70000,
+      "stock": 35,
+      "code": "JEAN-UPE9IB",
+      "variants": [
+        {
+          "color": "Хөх",
+          "size": "30",
+          "stock": 16
+        },
+        {
+          "color": "Цэнхэр",
+          "size": "32",
+          "stock": 19
+        }
+      ],
+      "category_id": "66",
+      "category_slug": "c66",
+      "category_name": "Өмд",
+      "sizes": [
+        "30",
+        "32"
+      ],
+      "specs": [],
+      "is_featured": true,
+      "created_at": "2027-01-02T04:36:28.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1404/image_26b29a4d190b4a3d904a27fd152e9b7a.webp",
+          "alt": "Jeans өмд"
+        }
+      ]
+    },
+    {
+      "id": "1403",
+      "name": "Цамц",
+      "slug": "1403",
+      "short_description": "",
+      "description": "",
+      "price": 60000,
+      "stock": 20,
+      "code": "ЦАМЦ-A0F7N6",
+      "variants": [
+        {
+          "color": "ягаан",
+          "size": "М",
+          "stock": 20
+        }
+      ],
+      "category_id": "67",
+      "category_slug": "c67",
+      "category_name": "Бараа",
+      "sizes": [
+        "М"
+      ],
+      "specs": [],
+      "is_featured": true,
+      "created_at": "2027-01-02T04:36:27.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1403/image_d39c6e0017db4178802737172a07a19e.webp",
+          "alt": "Цамц"
+        }
+      ]
+    },
+    {
+      "id": "1398",
+      "name": "jeans",
+      "slug": "1398",
+      "short_description": "",
+      "description": "",
+      "price": 60000,
+      "stock": 49,
+      "code": "JEAN-HKQ4JF",
+      "variants": [
+        {
+          "color": "Хөх",
+          "size": "30",
+          "stock": 49
+        }
+      ],
+      "category_id": "66",
+      "category_slug": "c66",
+      "category_name": "Өмд",
+      "sizes": [
+        "30"
+      ],
+      "specs": [],
+      "is_featured": true,
+      "created_at": "2027-01-02T04:36:26.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1398/image_949a4abc6c4642328bc6681b10367369.webp",
+          "alt": "jeans"
+        }
+      ]
+    },
+    {
+      "id": "1397",
+      "name": "гэрийн шаахай",
+      "slug": "1397",
+      "short_description": "",
+      "description": "",
+      "price": 20000,
+      "stock": 114,
+      "code": "ГЭРИ-Z0U7TB",
+      "variants": [
+        {
+          "color": "цагаан",
+          "size": "37",
+          "stock": 45
+        },
+        {
+          "color": "цагаан",
+          "size": "38",
+          "stock": 22
+        },
+        {
+          "color": "бор",
+          "size": "40",
+          "stock": 47
+        }
+      ],
+      "category_id": "62",
+      "category_slug": "c62",
+      "category_name": "гэр ахуй",
+      "sizes": [
+        "37",
+        "38",
+        "40"
+      ],
+      "specs": [],
+      "is_featured": true,
+      "created_at": "2027-01-02T04:36:25.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1397/image_7f136e6ebb4d4f79a6f2c0925bb6ad65.webp",
+          "alt": "гэрийн шаахай"
+        }
+      ]
+    },
+    {
+      "id": "1396",
+      "name": "гоо сайхны цүнх",
+      "slug": "1396",
+      "short_description": "",
+      "description": "",
+      "price": 20000,
+      "stock": 144,
+      "code": "ГООС-YA1UG6",
+      "variants": [
+        {
+          "color": "цагаан",
+          "size": "м",
+          "stock": 72
+        },
+        {
+          "color": "бор",
+          "size": "м",
+          "stock": 72
+        }
+      ],
+      "category_id": "64",
+      "category_slug": "c64",
+      "category_name": "гоо сайхан",
+      "sizes": [
+        "м"
+      ],
+      "specs": [],
+      "is_featured": true,
+      "created_at": "2027-01-02T04:36:24.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1396/image_5130301d905d4810bbb94cc7fe9c9e94.webp",
+          "alt": "гоо сайхны цүнх"
+        }
+      ]
+    },
+    {
+      "id": "1395",
+      "name": "термометр",
+      "slug": "1395",
+      "short_description": "",
+      "description": "",
+      "price": 10000,
+      "stock": 3,
+      "code": "ТЕРМ-BLR5YW",
+      "variants": [
+        {
+          "color": "цагаан",
+          "size": null,
+          "stock": 3
+        }
+      ],
+      "category_id": "62",
+      "category_slug": "c62",
+      "category_name": "гэр ахуй",
+      "sizes": [],
+      "specs": [],
+      "is_featured": true,
+      "created_at": "2027-01-02T04:36:23.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1395/image_7f3d89c11a1948ea80014d39e9208b7b.webp",
+          "alt": "термометр"
+        }
+      ]
+    },
+    {
+      "id": "1394",
+      "name": "банны гишгүүр",
+      "slug": "1394",
+      "short_description": "",
+      "description": "",
+      "price": 30000,
+      "stock": 59,
+      "code": "БАНН-H9E09E",
+      "variants": [
+        {
+          "color": "цагаан",
+          "size": "40х60",
+          "stock": 29
+        },
+        {
+          "color": "хар",
+          "size": "40х60",
+          "stock": 30
+        }
+      ],
+      "category_id": "62",
+      "category_slug": "c62",
+      "category_name": "гэр ахуй",
+      "sizes": [
+        "40х60"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:36:22.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1394/image_53b28137e3d342ce8a728c49f8abd70b.webp",
+          "alt": "банны гишгүүр"
+        }
+      ]
+    },
+    {
+      "id": "1393",
+      "name": "хүүхдийн хумсны хуурай",
+      "slug": "1393",
+      "short_description": "",
+      "description": "",
+      "price": 45000,
+      "stock": 100,
+      "code": "ХҮҮХ-W86RNC",
+      "variants": [
+        {
+          "color": "ягаан",
+          "size": null,
+          "stock": 50
+        },
+        {
+          "color": "Цэнхэр",
+          "size": null,
+          "stock": 50
+        }
+      ],
+      "category_id": "63",
+      "category_slug": "c63",
+      "category_name": "хүүхэд",
+      "sizes": [],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:36:21.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1393/image_4d4f5db8466a4d8c8b1baeb412f4f10a.webp",
+          "alt": "хүүхдийн хумсны хуурай"
+        }
+      ]
+    },
+    {
+      "id": "1392",
+      "name": "үүдний гишгүүр",
+      "slug": "1392",
+      "short_description": "",
+      "description": "",
+      "price": 60000,
+      "stock": 100,
+      "code": "ҮҮДН-WW7VB7",
+      "variants": [
+        {
+          "color": "бор",
+          "size": "23х35",
+          "stock": 100
+        }
+      ],
+      "category_id": "62",
+      "category_slug": "c62",
+      "category_name": "гэр ахуй",
+      "sizes": [
+        "23х35"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:36:20.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1392/image_4ae6853d0bfe4d60acd482c409c19e1c.webp",
+          "alt": "үүдний гишгүүр"
+        }
+      ]
+    },
+    {
+      "id": "1391",
+      "name": "3н давхар дугуйтай тавиур",
+      "slug": "1391",
+      "short_description": "",
+      "description": "",
+      "price": 25000,
+      "stock": 100,
+      "code": "3НДА-6WABFT",
+      "variants": [
+        {
+          "color": "цагаан",
+          "size": null,
+          "stock": 100
+        }
+      ],
+      "category_id": "61",
+      "category_slug": "c61",
+      "category_name": "тавилга",
+      "sizes": [],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:36:19.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1391/image_262f4cb53d1f41b9a405fc3a63aae3f5.webp",
+          "alt": "3н давхар дугуйтай тавиур"
+        }
+      ]
+    },
+    {
+      "id": "1390",
+      "name": "Hugo подволк",
+      "slug": "1390",
+      "short_description": "",
+      "description": "",
+      "price": 50000,
+      "stock": 101,
+      "code": "ТЕСТ-LDDAO0",
+      "variants": [
+        {
+          "color": "Хар",
+          "size": "M",
+          "stock": 5
+        },
+        {
+          "color": "Шаргал",
+          "size": "М",
+          "stock": 96
+        }
+      ],
+      "category_id": "41",
+      "category_slug": "c41",
+      "category_name": "Car edited",
+      "sizes": [
+        "M",
+        "М"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:36:18.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1390/image_efdc5fc772584e09935a95d10fe15dcb.webp",
+          "alt": "Hugo подволк"
+        }
+      ]
+    },
+    {
+      "id": "1389",
+      "name": "Чихэвч",
+      "slug": "1389",
+      "short_description": "",
+      "description": "",
+      "price": 1500,
+      "stock": 6,
+      "code": "chihevch1",
+      "variants": [
+        {
+          "color": "huren",
+          "size": null,
+          "stock": 6
+        }
+      ],
+      "category_id": "60",
+      "category_slug": "c60",
+      "category_name": "Электрон",
+      "sizes": [],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:36:17.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1389/image_1acaa900090b42ed803eb7bb479c2d9c.webp",
+          "alt": "Чихэвч"
+        }
+      ]
+    },
+    {
+      "id": "1241",
+      "name": "Хар цамц",
+      "slug": "1241",
+      "short_description": "",
+      "description": "",
+      "price": 25000,
+      "stock": 58,
+      "code": "CASE-GWE1G9",
+      "variants": [
+        {
+          "color": "shuren ulaan",
+          "size": "h",
+          "stock": 8
+        },
+        {
+          "color": "Har",
+          "size": "M",
+          "stock": 50
+        }
+      ],
+      "category_id": "0",
+      "category_slug": "c0",
+      "category_name": "Бусад",
+      "sizes": [
+        "h",
+        "M"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:36:16.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1241/image_a096c012ba834bb49cdeabe6fbb572a4.webp",
+          "alt": "Хар цамц"
+        }
+      ]
+    },
+    {
+      "id": "1240",
+      "name": "хөх цамц",
+      "slug": "1240",
+      "short_description": "",
+      "description": "",
+      "price": 5000,
+      "stock": 5,
+      "code": "TSAG-M42FGP",
+      "variants": [
+        {
+          "color": "huren",
+          "size": "H",
+          "stock": 5
+        }
+      ],
+      "category_id": "0",
+      "category_slug": "c0",
+      "category_name": "Бусад",
+      "sizes": [
+        "H"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:36:15.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1240/image_20bc08ad9c4945ab9d14adfc9279af61.webp",
+          "alt": "хөх цамц"
+        }
+      ]
+    },
+    {
+      "id": "1239",
+      "name": "ягаан хүрэм",
+      "slug": "1239",
+      "short_description": "",
+      "description": "",
+      "price": 50000,
+      "stock": 3,
+      "code": "BUTE-3ZT6V3",
+      "variants": [
+        {
+          "color": "ygaan",
+          "size": "h",
+          "stock": 3
+        }
+      ],
+      "category_id": "0",
+      "category_slug": "c0",
+      "category_name": "Бусад",
+      "sizes": [
+        "h"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:36:14.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1239/image_be7991c7d5814b9f8ac1549ed65f7d34.webp",
+          "alt": "ягаан хүрэм"
+        }
+      ]
+    },
+    {
+      "id": "1238",
+      "name": "хүрэн подволк",
+      "slug": "1238",
+      "short_description": "",
+      "description": "",
+      "price": 90000,
+      "stock": 5,
+      "code": "GAMB-T5I1MN",
+      "variants": [
+        {
+          "color": "hoh",
+          "size": "H",
+          "stock": 5
+        }
+      ],
+      "category_id": "0",
+      "category_slug": "c0",
+      "category_name": "Бусад",
+      "sizes": [
+        "H"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:36:13.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1238/image_0321b7fe9ddb4053aa2fcc0acf706fbe.webp",
+          "alt": "хүрэн подволк"
+        }
+      ]
+    },
+    {
+      "id": "1236",
+      "name": "jeans хөх",
+      "slug": "1236",
+      "short_description": "",
+      "description": "",
+      "price": 60000,
+      "stock": 98,
+      "code": "SERE-RGKSOX",
+      "variants": [
+        {
+          "color": "hoh",
+          "size": "H",
+          "stock": 98
+        }
+      ],
+      "category_id": "0",
+      "category_slug": "c0",
+      "category_name": "Бусад",
+      "sizes": [
+        "H"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:36:12.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1236/image_b4014e008c554b7a834d9a93d75040d9.webp",
+          "alt": "jeans хөх"
+        }
+      ]
+    },
+    {
+      "id": "1235",
+      "name": "Zuragс хар",
+      "slug": "1235",
+      "short_description": "",
+      "description": "",
+      "price": 100000,
+      "stock": 98,
+      "code": "ZURA-B2YAAQ",
+      "variants": [
+        {
+          "color": "tsaivar tsenher",
+          "size": "y",
+          "stock": 3
+        },
+        {
+          "color": "ulaan",
+          "size": "M",
+          "stock": 50
+        },
+        {
+          "color": "ulaan",
+          "size": "N",
+          "stock": 35
+        },
+        {
+          "color": "ulaan",
+          "size": "B",
+          "stock": 10
+        }
+      ],
+      "category_id": "0",
+      "category_slug": "c0",
+      "category_name": "Бусад",
+      "sizes": [
+        "y",
+        "M",
+        "N",
+        "B"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:36:11.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1235/image_5db469ec1b6449829010cf2a19122db2.webp",
+          "alt": "Zuragс хар"
+        }
+      ]
+    },
+    {
+      "id": "1234",
+      "name": "ягаан цамц",
+      "slug": "1234",
+      "short_description": "",
+      "description": "",
+      "price": 150000,
+      "stock": 3,
+      "code": "GERE-1ZK1IJ",
+      "variants": [
+        {
+          "color": "saaral",
+          "size": "Y",
+          "stock": 3
+        }
+      ],
+      "category_id": "0",
+      "category_slug": "c0",
+      "category_name": "Бусад",
+      "sizes": [
+        "Y"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:36:10.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1234/image_87de01bc0f4a4925b41b9a2d9d29ff82.webp",
+          "alt": "ягаан цамц"
+        }
+      ]
+    },
+    {
+      "id": "1233",
+      "name": "улаан цамц",
+      "slug": "1233",
+      "short_description": "",
+      "description": "",
+      "price": 60000,
+      "stock": 8,
+      "code": "UTAS-KPU0VZ",
+      "variants": [
+        {
+          "color": "huren",
+          "size": "h",
+          "stock": 8
+        }
+      ],
+      "category_id": "0",
+      "category_slug": "c0",
+      "category_name": "Бусад",
+      "sizes": [
+        "h"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:36:09.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1233/image_92c505c3cb154d71b3559020c0bf4182.webp",
+          "alt": "улаан цамц"
+        }
+      ]
+    },
+    {
+      "id": "1200",
+      "name": "tvlhvvrni oosor",
+      "slug": "1200",
+      "short_description": "",
+      "description": "",
+      "price": 17500,
+      "stock": 285,
+      "code": "TVLH-R0RIOV",
+      "variants": [
+        {
+          "color": "tsagaan",
+          "size": "h",
+          "stock": 285
+        }
+      ],
+      "category_id": "0",
+      "category_slug": "c0",
+      "category_name": "Бусад",
+      "sizes": [
+        "h"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:36:08.042Z",
+      "images": [
+        {
+          "url": "/product-placeholder.svg",
+          "alt": "tvlhvvrni oosor"
+        }
+      ]
+    },
+    {
+      "id": "1198",
+      "name": "хүүхдийн цүнх",
+      "slug": "1198",
+      "short_description": "",
+      "description": "",
+      "price": 55000,
+      "stock": 30,
+      "code": "ХҮҮХ-0E89TH",
+      "variants": [
+        {
+          "color": "хөх",
+          "size": "M",
+          "stock": 30
+        }
+      ],
+      "category_id": "0",
+      "category_slug": "c0",
+      "category_name": "Бусад",
+      "sizes": [
+        "M"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:36:07.042Z",
+      "images": [
+        {
+          "url": "/product-placeholder.svg",
+          "alt": "хүүхдийн цүнх"
+        }
+      ]
+    },
+    {
+      "id": "1193",
+      "name": "nvvrni tos",
+      "slug": "1193",
+      "short_description": "",
+      "description": "",
+      "price": 65000,
+      "stock": 25,
+      "code": "NVVR-HKKBU2",
+      "variants": [
+        {
+          "color": "saaral",
+          "size": "jijig sawlagaa",
+          "stock": 25
+        }
+      ],
+      "category_id": "0",
+      "category_slug": "c0",
+      "category_name": "Бусад",
+      "sizes": [
+        "jijig sawlagaa"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:36:06.042Z",
+      "images": [
+        {
+          "url": "/product-placeholder.svg",
+          "alt": "nvvrni tos"
+        }
+      ]
+    },
+    {
+      "id": "1192",
+      "name": "dotuur omd",
+      "slug": "1192",
+      "short_description": "",
+      "description": "",
+      "price": 50000,
+      "stock": 353,
+      "code": "DOTU-444Z1T",
+      "variants": [
+        {
+          "color": "har",
+          "size": "L",
+          "stock": 353
+        }
+      ],
+      "category_id": "0",
+      "category_slug": "c0",
+      "category_name": "Бусад",
+      "sizes": [
+        "L"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:36:05.042Z",
+      "images": [
+        {
+          "url": "/product-placeholder.svg",
+          "alt": "dotuur omd"
+        }
+      ]
+    },
+    {
+      "id": "1180",
+      "name": "puma ket",
+      "slug": "1180",
+      "short_description": "",
+      "description": "",
+      "price": 100000,
+      "stock": 43,
+      "code": "PUMA-FI07MU",
+      "variants": [
+        {
+          "color": "tsagaan",
+          "size": "37",
+          "stock": 43
+        }
+      ],
+      "category_id": "0",
+      "category_slug": "c0",
+      "category_name": "Бусад",
+      "sizes": [
+        "37"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:36:04.042Z",
+      "images": [
+        {
+          "url": "/product-placeholder.svg",
+          "alt": "puma ket"
+        }
+      ]
+    },
+    {
+      "id": "1179",
+      "name": "northface tsamts",
+      "slug": "1179",
+      "short_description": "",
+      "description": "",
+      "price": 150000,
+      "stock": 48,
+      "code": "NORT-L67XPH",
+      "variants": [
+        {
+          "color": "hoh",
+          "size": "m",
+          "stock": 48
+        }
+      ],
+      "category_id": "0",
+      "category_slug": "c0",
+      "category_name": "Бусад",
+      "sizes": [
+        "m"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:36:03.042Z",
+      "images": [
+        {
+          "url": "/product-placeholder.svg",
+          "alt": "northface tsamts"
+        }
+      ]
+    },
+    {
+      "id": "1178",
+      "name": "vzeg",
+      "slug": "1178",
+      "short_description": "",
+      "description": "",
+      "price": 50000,
+      "stock": 50,
+      "code": "VZEG-9HUF92",
+      "variants": [
+        {
+          "color": "shar",
+          "size": "m",
+          "stock": 50
+        }
+      ],
+      "category_id": "0",
+      "category_slug": "c0",
+      "category_name": "Бусад",
+      "sizes": [
+        "m"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:36:02.042Z",
+      "images": [
+        {
+          "url": "/product-placeholder.svg",
+          "alt": "vzeg"
+        }
+      ]
+    },
+    {
+      "id": "1177",
+      "name": "shakeni saw",
+      "slug": "1177",
+      "short_description": "",
+      "description": "",
+      "price": 30000,
+      "stock": 50,
+      "code": "SHAK-0VBQAS",
+      "variants": [
+        {
+          "color": "nogoon",
+          "size": "m",
+          "stock": 50
+        }
+      ],
+      "category_id": "0",
+      "category_slug": "c0",
+      "category_name": "Бусад",
+      "sizes": [
+        "m"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:36:01.042Z",
+      "images": [
+        {
+          "url": "/product-placeholder.svg",
+          "alt": "shakeni saw"
+        }
+      ]
+    },
+    {
+      "id": "1164",
+      "name": "жирэмсний өмд",
+      "slug": "1164",
+      "short_description": "",
+      "description": "",
+      "price": 45000,
+      "stock": 50,
+      "code": "ЖИРЭ-7D67QP",
+      "variants": [
+        {
+          "color": "хар",
+          "size": "M",
+          "stock": 50
+        }
+      ],
+      "category_id": "0",
+      "category_slug": "c0",
+      "category_name": "Бусад",
+      "sizes": [
+        "M"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:36:00.042Z",
+      "images": [
+        {
+          "url": "/product-placeholder.svg",
+          "alt": "жирэмсний өмд"
+        }
+      ]
+    },
+    {
+      "id": "1160",
+      "name": "Bayraa product end bn urt nertei",
+      "slug": "1160",
+      "short_description": "",
+      "description": "",
+      "price": 100,
+      "stock": 48,
+      "code": "BAYR-C4ZP3I",
+      "variants": [
+        {
+          "color": "Har",
+          "size": "M",
+          "stock": 48
+        }
+      ],
+      "category_id": "0",
+      "category_slug": "c0",
+      "category_name": "Бусад",
+      "sizes": [
+        "M"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:35:59.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1160/image_1a13aed7e2a24fb0984dbde6f852d820.webp",
+          "alt": "Bayraa product end bn urt nertei"
+        }
+      ]
+    },
+    {
+      "id": "1152",
+      "name": "T1",
+      "slug": "1152",
+      "short_description": "",
+      "description": "",
+      "price": 100,
+      "stock": 10,
+      "code": "T1-RSQ81C",
+      "variants": [
+        {
+          "color": "shar",
+          "size": "M",
+          "stock": 10
+        }
+      ],
+      "category_id": "0",
+      "category_slug": "c0",
+      "category_name": "Бусад",
+      "sizes": [
+        "M"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:35:58.042Z",
+      "images": [
+        {
+          "url": "/product-placeholder.svg",
+          "alt": "T1"
+        }
+      ]
+    },
+    {
+      "id": "1151",
+      "name": "Test6",
+      "slug": "1151",
+      "short_description": "",
+      "description": "",
+      "price": 100,
+      "stock": 29,
+      "code": "TEST-AYISC3",
+      "variants": [
+        {
+          "color": "shar",
+          "size": "Xl",
+          "stock": 29
+        }
+      ],
+      "category_id": "52",
+      "category_slug": "c52",
+      "category_name": "Devter",
+      "sizes": [
+        "Xl"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:35:57.042Z",
+      "images": [
+        {
+          "url": "/product-placeholder.svg",
+          "alt": "Test6"
+        }
+      ]
+    },
+    {
+      "id": "1150",
+      "name": "Test5",
+      "slug": "1150",
+      "short_description": "",
+      "description": "",
+      "price": 50,
+      "stock": 95,
+      "code": "TEST-7QJF3K",
+      "variants": [
+        {
+          "color": "tsenher",
+          "size": "M",
+          "stock": 2
+        },
+        {
+          "color": "huren",
+          "size": "45",
+          "stock": 93
+        }
+      ],
+      "category_id": "52",
+      "category_slug": "c52",
+      "category_name": "Devter",
+      "sizes": [
+        "M",
+        "45"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:35:56.042Z",
+      "images": [
+        {
+          "url": "/product-placeholder.svg",
+          "alt": "Test5"
+        }
+      ]
+    },
+    {
+      "id": "1149",
+      "name": "Test4",
+      "slug": "1149",
+      "short_description": "",
+      "description": "",
+      "price": 100,
+      "stock": 36,
+      "code": "TEST-0Z6DDR",
+      "variants": [
+        {
+          "color": "Har",
+          "size": "M",
+          "stock": 36
+        }
+      ],
+      "category_id": "41",
+      "category_slug": "c41",
+      "category_name": "Car edited",
+      "sizes": [
+        "M"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:35:55.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1149/image_8b34baec10ec433ebbb5bec0c10cd646.webp",
+          "alt": "Test4"
+        }
+      ]
+    },
+    {
+      "id": "1148",
+      "name": "Test2",
+      "slug": "1148",
+      "short_description": "",
+      "description": "",
+      "price": 1000,
+      "stock": 74,
+      "code": "TEST-QCXGNA",
+      "variants": [
+        {
+          "color": "shar",
+          "size": "M",
+          "stock": 74
+        }
+      ],
+      "category_id": "41",
+      "category_slug": "c41",
+      "category_name": "Car edited",
+      "sizes": [
+        "M"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:35:54.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1148/image_86884fbb5a5c4a0c9577bdd8195f1264.webp",
+          "alt": "Test2"
+        }
+      ]
+    },
+    {
+      "id": "1147",
+      "name": "Test1",
+      "slug": "1147",
+      "short_description": "",
+      "description": "",
+      "price": 50,
+      "stock": 95,
+      "code": "TEST-N0UV9W",
+      "variants": [
+        {
+          "color": "Har",
+          "size": "M",
+          "stock": 95
+        }
+      ],
+      "category_id": "52",
+      "category_slug": "c52",
+      "category_name": "Devter",
+      "sizes": [
+        "M"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:35:53.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1147/image_bcb8141a8525475f84a5fd150cb01c42.webp",
+          "alt": "Test1"
+        }
+      ]
+    },
+    {
+      "id": "1146",
+      "name": "Nvidia",
+      "slug": "1146",
+      "short_description": "",
+      "description": "",
+      "price": 100,
+      "stock": 56,
+      "code": "test123",
+      "variants": [
+        {
+          "color": "ulaan",
+          "size": "M",
+          "stock": 4
+        },
+        {
+          "color": "ulaan",
+          "size": "N",
+          "stock": 52
+        }
+      ],
+      "category_id": "41",
+      "category_slug": "c41",
+      "category_name": "Car edited",
+      "sizes": [
+        "M",
+        "N"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:35:52.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/1146/image_f76e91531558428d8add82b4a37c1183.webp",
+          "alt": "Nvidia"
+        }
+      ]
+    },
+    {
+      "id": "494",
+      "name": "delgets",
+      "slug": "494",
+      "short_description": "",
+      "description": "",
+      "price": 500,
+      "stock": 10,
+      "code": "865600063118m",
+      "variants": [
+        {
+          "color": "shar",
+          "size": "M",
+          "stock": 10
+        }
+      ],
+      "category_id": "28",
+      "category_slug": "c28",
+      "category_name": "Tv",
+      "sizes": [
+        "M"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:35:51.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/494/image_cebd126c6ea14ff9aae728518009f907.webp",
+          "alt": "delgets"
+        }
+      ]
+    },
+    {
+      "id": "490",
+      "name": "Дугуй энгэртэй цамц",
+      "slug": "490",
+      "short_description": "",
+      "description": "",
+      "price": 80000,
+      "stock": 72,
+      "code": "8656000631182",
+      "variants": [
+        {
+          "color": "ulaan",
+          "size": "M",
+          "stock": 5
+        },
+        {
+          "color": "ulaan",
+          "size": "N",
+          "stock": 10
+        },
+        {
+          "color": "Хөх",
+          "size": "M",
+          "stock": 7
+        },
+        {
+          "color": "Хөх",
+          "size": "Xl",
+          "stock": 50
+        }
+      ],
+      "category_id": "68",
+      "category_slug": "c68",
+      "category_name": "Хувцас",
+      "sizes": [
+        "M",
+        "N",
+        "Xl"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:35:50.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/490/image_b2bd820afe8f42128427db08031a25b6.webp",
+          "alt": "Дугуй энгэртэй цамц"
+        }
+      ]
+    },
+    {
+      "id": "478",
+      "name": "Test",
+      "slug": "478",
+      "short_description": "",
+      "description": "",
+      "price": 1000,
+      "stock": 4,
+      "code": "hsgavsv",
+      "variants": [
+        {
+          "color": "Har",
+          "size": "M",
+          "stock": 0
+        },
+        {
+          "color": "shar",
+          "size": "M",
+          "stock": 4
+        }
+      ],
+      "category_id": "32",
+      "category_slug": "c32",
+      "category_name": "Us",
+      "sizes": [
+        "M"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:35:49.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/478/image_4db58a2ee5554875bf4f6bc1a7148395.webp",
+          "alt": "Test"
+        }
+      ]
+    },
+    {
+      "id": "114",
+      "name": "Tv",
+      "slug": "114",
+      "short_description": "",
+      "description": "",
+      "price": 100,
+      "stock": 79,
+      "code": "tv1",
+      "variants": [
+        {
+          "color": "ulaan",
+          "size": "M",
+          "stock": 29
+        },
+        {
+          "color": "ulaan",
+          "size": "15",
+          "stock": 10
+        },
+        {
+          "color": "Har",
+          "size": "XS",
+          "stock": 20
+        },
+        {
+          "color": "hoh",
+          "size": "M",
+          "stock": 5
+        },
+        {
+          "color": "shar",
+          "size": "M",
+          "stock": 5
+        },
+        {
+          "color": "tsagaan",
+          "size": "25",
+          "stock": 10
+        }
+      ],
+      "category_id": "28",
+      "category_slug": "c28",
+      "category_name": "Tv",
+      "sizes": [
+        "M",
+        "15",
+        "XS",
+        "25"
+      ],
+      "specs": [],
+      "is_featured": false,
+      "created_at": "2027-01-02T04:35:48.042Z",
+      "images": [
+        {
+          "url": "https://cdn.tsahimdevter.mn/products/01a09ae0-998b-78bf-9063-4d08a69ebfaf/114/image_b175c3a9048f4ed7864b0f467559a867.webp",
+          "alt": "Tv"
+        }
+      ]
+    }
+  ]
+}

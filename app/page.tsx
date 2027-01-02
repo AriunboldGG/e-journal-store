@@ -14,11 +14,7 @@ export default async function Home() {
     getFeaturedProducts(8),
     getAllProducts(),
   ]);
-  // Four strong photos from different categories; featured products fill any gap.
-  const picks = ["402540241248", "542550613132", "540150705038", "476169460544"]
-    .map((slug) => everything.find((p) => p.slug === slug))
-    .filter((p) => p !== undefined);
-  const heroProducts = picks.length === 4 ? picks : featured.slice(0, 4);
+  const heroProducts = featured.slice(0, 4);
 
   const counts: Record<string, number> = {};
   for (const p of everything) {
@@ -28,8 +24,7 @@ export default async function Home() {
   const orgJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: site.company,
-    alternateName: site.name,
+    name: site.name,
     url: site.url,
     email: site.email,
     telephone: site.phone,

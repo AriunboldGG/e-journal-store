@@ -12,7 +12,7 @@ type Props = { product: CartProductInput; sizes: string[]; variants: ProductVari
 
 const chip = cx(
   "inline-flex min-h-12 cursor-pointer items-center rounded-full border border-line bg-surface-2 px-4 font-medium text-text transition-colors",
-  "hover:border-line-strong peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent",
+  "hover:border-line-strong peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring",
   "peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
 );
 
@@ -42,12 +42,15 @@ const swatch: Record<string, string> = {
 export function PurchasePanel({ product, sizes, variants }: Props) {
   const [qty, setQty] = useState(1);
   const [size, setSize] = useState<string | null>(null);
-  const colors = [...new Set(variants.map((v) => v.color))];
+  const colors = [...new Set(variants.map((v) => v.color))].filter(Boolean);
   const colorStock = (c: string) => variants.filter((v) => v.color === c).reduce((n, v) => n + v.stock, 0);
   const [color, setColor] = useState(() => colors.find((c) => colorStock(c) > 0) ?? colors[0] ?? "");
   const [sizeError, setSizeError] = useState(false);
   const groupRef = useRef<HTMLFieldSetElement>(null);
   const errorId = useId();
+  // Each panel needs its own radio groups: Next keeps earlier product pages
+  // mounted but hidden, and same-named radios would uncheck each other.
+  const groupId = useId();
   const { lines } = useCart();
   const needsSize = sizes.length > 0;
   const inCart = lines.filter((l) => l.id === product.id).reduce((n, l) => n + l.quantity, 0);
@@ -94,7 +97,7 @@ export function PurchasePanel({ product, sizes, variants }: Props) {
               <label key={c} className="relative">
                 <input
                   type="radio"
-                  name="color"
+                  name={`${groupId}-color`}
                   value={c}
                   checked={color === c}
                   disabled={colorStock(c) <= 0}
@@ -105,7 +108,7 @@ export function PurchasePanel({ product, sizes, variants }: Props) {
                   }}
                   className="peer sr-only"
                 />
-                <span className={cx(chip, "gap-2.5 pl-3 peer-checked:border-accent peer-checked:bg-accent/10")}>
+                <span className={cx(chip, "gap-2.5 pl-3 peer-checked:border-primary peer-checked:bg-primary-soft")}>
                   <span aria-hidden className="size-5 shrink-0 rounded-full border border-line-strong" style={{ background: swatch[c] }} />
                   {c}
                 </span>
@@ -129,7 +132,7 @@ export function PurchasePanel({ product, sizes, variants }: Props) {
               <label key={s} className="relative">
                 <input
                   type="radio"
-                  name="size"
+                  name={`${groupId}-size`}
                   value={s}
                   checked={size === s}
                   disabled={stockOf(s) <= 0}
@@ -144,7 +147,7 @@ export function PurchasePanel({ product, sizes, variants }: Props) {
                   className={cx(
                     chip,
                     "tnum min-w-16 flex-col justify-center py-1.5 leading-tight",
-                    "peer-checked:border-accent peer-checked:bg-accent peer-checked:text-accent-ink peer-checked:[&>small]:text-accent-ink",
+                    "peer-checked:border-primary peer-checked:bg-primary peer-checked:text-on-primary peer-checked:[&>small]:text-on-primary",
                     sizeError && "border-danger/70",
                   )}
                 >

@@ -52,7 +52,7 @@ export function MobileMenu({ account }: { account: ReactNode }) {
                         aria-current={active ? "page" : undefined}
                         className={cx(
                           "flex min-h-16 items-center justify-between font-display text-2xl font-medium tracking-[-0.02em]",
-                          active ? "text-accent" : "text-text",
+                          active ? "text-primary-text" : "text-text",
                         )}
                       >
                         {item.label}

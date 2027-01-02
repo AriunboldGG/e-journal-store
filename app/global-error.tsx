@@ -13,7 +13,7 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
           <button
             type="button"
             onClick={reset}
-            style={{ marginTop: 16, minHeight: 48, padding: "0 24px", borderRadius: 999, border: 0, background: "#8BE04E", color: "#06140C", fontWeight: 600, fontSize: 16, cursor: "pointer" }}
+            style={{ marginTop: 16, minHeight: 48, padding: "0 24px", borderRadius: 999, border: 0, background: "var(--primary, #8BE04E)", color: "var(--on-primary, #06140C)", fontWeight: 600, fontSize: 16, cursor: "pointer" }}
           >
             Дахин оролдох
           </button>

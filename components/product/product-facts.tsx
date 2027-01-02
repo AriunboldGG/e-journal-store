@@ -35,7 +35,7 @@ export function ProductFacts({ product }: { product: Product }) {
       <div className={cx(tile, "border-line")}>
         <dt className="text-sm text-muted">Ангилал</dt>
         <dd className={value}>
-          <Link href={`/products?category=${product.category_slug}`} className="hover:text-accent">
+          <Link href={`/products?category=${product.category_slug}`} className="hover:text-primary-text">
             {product.category_name}
           </Link>
         </dd>

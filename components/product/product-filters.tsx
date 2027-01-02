@@ -1,7 +1,7 @@
 "use client";
 
 import { Dialog } from "radix-ui";
-import { FilterX, Search, SlidersHorizontal, X } from "lucide-react";
+import { Banknote, FilterX, LayoutGrid, Search, SlidersHorizontal, X } from "lucide-react";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { type Category } from "@/lib/data/types";
 import { sortOptions } from "@/lib/data/filters";
@@ -104,7 +104,10 @@ function FilterFields({ categories, idPrefix, onDone }: { categories: Category[]
       </button>
 
       <fieldset>
-        <legend className="mb-3 text-sm font-semibold text-muted">Ангилал</legend>
+        <legend className="mb-3 flex items-center gap-2 text-sm font-semibold text-muted">
+          <LayoutGrid size={16} className="text-primary-text" aria-hidden />
+          Ангилал
+        </legend>
         <ul className="space-y-0.5">
           {options.map((c) => {
             const active = current.category === c.slug;
@@ -120,12 +123,12 @@ function FilterFields({ categories, idPrefix, onDone }: { categories: Category[]
                   className={cx(
                     "flex min-h-11 w-full items-center justify-between lg:min-h-10 rounded-[12px] border px-3.5 text-left transition-colors",
                     active
-                      ? "border-accent/60 bg-accent/10 text-text"
+                      ? "border-primary/60 bg-primary-soft text-text"
                       : "border-transparent text-muted hover:bg-surface-2 hover:text-text",
                   )}
                 >
                   {c.name}
-                  {active ? <span className="size-2 rounded-full bg-accent" aria-hidden /> : null}
+                  {active ? <span className="size-2 rounded-full bg-primary" aria-hidden /> : null}
                 </button>
               </li>
             );
@@ -135,7 +138,10 @@ function FilterFields({ categories, idPrefix, onDone }: { categories: Category[]
 
       <form onSubmit={applyPrice} key={`${current.min}-${current.max}`} noValidate>
         <fieldset>
-          <legend className="mb-3 text-sm font-semibold text-muted">Үнэ (₮)</legend>
+          <legend className="mb-3 flex items-center gap-2 text-sm font-semibold text-muted">
+            <Banknote size={16} className="text-primary-text" aria-hidden />
+            Үнэ (₮)
+          </legend>
           <div className="grid grid-cols-2 gap-2">
             <div>
               <label htmlFor={`${idPrefix}-min`} className="mb-1 block text-sm text-muted">
@@ -210,7 +216,7 @@ export function ProductFilters({ categories }: { categories: Category[] }) {
             <SlidersHorizontal size={18} aria-hidden />
             <span className="hidden sm:inline">Шүүлтүүр</span>
             {current.activeCount > 0 ? (
-              <span className="tnum grid size-5 place-items-center rounded-full bg-accent text-xs font-bold text-accent-ink">
+              <span className="tnum grid size-5 place-items-center rounded-full bg-primary text-xs font-bold text-on-primary">
                 {current.activeCount}
               </span>
             ) : null}

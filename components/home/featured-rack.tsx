@@ -35,7 +35,7 @@ export function FeaturedRack({
 }
 
 const plus =
-  "absolute -bottom-4 -right-3 z-10 grid size-12 place-items-center rounded-full border-2 border-bg bg-accent text-accent-ink transition-[scale] duration-200 hover:scale-110";
+  "absolute -bottom-4 -right-3 z-10 grid size-12 place-items-center rounded-full border-2 border-bg bg-primary text-on-primary transition-[scale] duration-200 hover:scale-110";
 
 // A slim metal hanger: a hook over the rail, one fine line for the shoulders
 // and two narrow clips holding the card.

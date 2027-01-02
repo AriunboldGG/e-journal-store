@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { Mail, MapPin, Phone, Clock } from "lucide-react";
 import { mainNav, site } from "@/lib/site";
+import { StoreBrand } from "./store-brand";
 import { StoreLinks } from "./store-links";
 
 async function CurrentYear() {
@@ -14,13 +14,10 @@ async function CurrentYear() {
 export function SiteFooter() {
   return (
     <footer className="relative mt-24 border-t border-line bg-surface/40">
-      <div className="mx-auto grid max-w-[1200px] gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1.2fr_1.1fr]">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1.2fr_1.1fr]">
         <div>
           <p className="flex items-center gap-2.5 font-display text-xl font-semibold tracking-[-0.02em]">
-            <Image src="/logo/logo-mark.svg" alt="" width={40} height={40} className="size-10 shrink-0" />
-            <span>
-              Цахим <span className="text-accent">дэвтэр</span>
-            </span>
+            <StoreBrand logoClassName="h-10 max-w-40" nameClassName="min-w-0 break-words" />
           </p>
           <p className="mt-3 max-w-xs text-muted">{site.tagline}</p>
           <a
@@ -38,13 +35,13 @@ export function SiteFooter() {
           <ul className="mt-3 space-y-1">
             {mainNav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="inline-flex min-h-10 items-center hover:text-accent-strong">
+                <Link href={item.href} className="inline-flex min-h-10 items-center hover:text-primary-text-hover">
                   {item.label}
                 </Link>
               </li>
             ))}
             <li>
-              <Link href="/cart" className="inline-flex min-h-10 items-center hover:text-accent-strong">
+              <Link href="/cart" className="inline-flex min-h-10 items-center hover:text-primary-text-hover">
                 Сагс
               </Link>
             </li>
@@ -56,13 +53,13 @@ export function SiteFooter() {
           <ul className="mt-3 space-y-1">
             <li className="flex min-h-10 items-start gap-3 py-1.5">
               <Phone size={18} className="mt-1 shrink-0 text-muted" aria-hidden />
-              <a href={`tel:${site.phone}`} className="tnum -my-2 inline-flex min-h-10 items-center hover:text-accent-strong">
+              <a href={`tel:${site.phone}`} className="tnum -my-2 inline-flex min-h-10 items-center hover:text-primary-text-hover">
                 {site.phoneDisplay}
               </a>
             </li>
             <li className="flex min-h-10 items-start gap-3 py-1.5">
               <Mail size={18} className="mt-1 shrink-0 text-muted" aria-hidden />
-              <a href={`mailto:${site.email}`} className="-my-2 inline-flex min-h-10 items-center break-all hover:text-accent-strong">
+              <a href={`mailto:${site.email}`} className="-my-2 inline-flex min-h-10 items-center break-all hover:text-primary-text-hover">
                 {site.email}
               </a>
             </li>
@@ -85,7 +82,7 @@ export function SiteFooter() {
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-[1200px] flex-col gap-2 px-5 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>
-            © <CurrentYear /> {site.company}
+            © <CurrentYear /> {site.name}
           </p>
           <a href={site.privacy} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-10 w-fit items-center text-muted">
             Нууцлалын бодлого

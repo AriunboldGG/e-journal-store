@@ -46,7 +46,7 @@ export function QuantityStepper({ value, max, onChange, label, tone = "dark", si
         h,
         tone === "paper"
           ? "border-paper-line bg-paper text-paper-ink outline-paper-focus"
-          : "border-line bg-surface-2 text-text outline-accent",
+          : "border-line bg-surface-2 text-text outline-ring",
       )}
     >
       <button

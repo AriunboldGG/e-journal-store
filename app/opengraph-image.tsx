@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
+import { site } from "@/lib/site";
 
-export const alt = "Цахим дэвтэр — Таны бизнесийн ухаалаг туслах";
+export const alt = `${site.name} — онлайн дэлгүүр`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -17,9 +18,9 @@ async function loadFont(text: string): Promise<ArrayBuffer | null> {
 }
 
 export default async function OpengraphImage() {
-  const line1 = "Гэр бүлийн хувцас, гутал";
-  const line2 = "нэг дороос";
-  const brand = "Цахим дэвтэр";
+  const line1 = "Манай бараа";
+  const line2 = "онлайнаар";
+  const brand = site.name;
   const font = await loadFont(line1 + line2 + brand);
   return new ImageResponse(
     (

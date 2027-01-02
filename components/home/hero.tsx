@@ -27,7 +27,7 @@ export function Hero({ products }: { products: Product[] }) {
         {/* Lead-in small and light, the promise large: two sizes from one heading. */}
         <h1 className="hero-in font-display text-[1.75rem] font-medium leading-[1.2] tracking-[-0.035em] sm:text-[2.5rem] lg:text-[2.25rem] xl:text-[2.75rem]">
           Аппликейшнээс эрхээ идэвхжүүлээд{" "}
-          <span className="mt-3 block text-balance text-[1.43em] leading-[1.04] text-accent">онлайн шоптой болоорой</span>
+          <span className="mt-3 block text-balance text-[1.43em] leading-[1.04] text-primary-text">онлайн шоптой болоорой</span>
         </h1>
         <p
           className="hero-in mt-6 max-w-[30rem] text-balance text-lg leading-relaxed text-muted"
@@ -60,7 +60,7 @@ export function Hero({ products }: { products: Product[] }) {
       <ul className="hero-in grid gap-4 border-t border-line-strong pt-6 sm:grid-cols-3 lg:col-start-1 lg:self-start" style={{ ["--i" as string]: 3 }}>
         {facts.map(({ icon: Icon, title, text }) => (
           <li key={title} className="flex gap-3 sm:flex-col">
-            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent/12 text-accent">
+            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary-soft text-primary-text">
               <Icon size={20} aria-hidden />
             </span>
             <span>

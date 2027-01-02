@@ -1,9 +1,12 @@
+import store from "./data/store.json";
+
 /**
  * Company facts. Source: the owner's brief, quoting https://www.tsahimdevter.mn/.
  * Do not add customers, reviews, ratings or statistics here.
  */
 export const site = {
-  name: "Цахим дэвтэр",
+  /** The shop's name in the app (`npm run sync`). */
+  name: store.name,
   company: "Цахим дэвтэр софт ХХК",
   tagline: "Таны бизнесийн хувийн санхүүч",
   description:

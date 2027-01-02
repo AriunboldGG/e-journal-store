@@ -103,7 +103,7 @@ export function FormMessage({ status, message }: { status: "idle" | "success" | 
       role={status === "error" ? "alert" : "status"}
       className={cx(
         "rounded-[12px] border px-4 py-3",
-        status === "error" ? "border-danger/40 bg-danger/10 text-danger" : "border-accent/40 bg-accent/10 text-text",
+        status === "error" ? "border-danger/40 bg-danger/10 text-danger" : "border-ok/40 bg-ok/10 text-text",
       )}
     >
       {message}

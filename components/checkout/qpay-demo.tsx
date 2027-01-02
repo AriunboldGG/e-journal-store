@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
-import { CheckCircle2, Clock, Loader2, Smartphone } from "lucide-react";
+import { CheckCircle2, Clock, Loader2, QrCode, Smartphone } from "lucide-react";
 import { useRequireLocalUser } from "@/components/account/local-account";
 import { DemoNotice } from "@/components/auth/local-auth";
 import { formatPrice } from "@/lib/format";
@@ -117,7 +117,8 @@ function QpayInvoice({
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,420px)_1fr]">
         <section className="paper-card p-5 text-center sm:p-7" aria-labelledby="qpay-heading">
           <div className="flex items-center justify-between text-left">
-            <h2 id="qpay-heading" className="font-display text-xl font-semibold tracking-[-0.02em]">
+            <h2 id="qpay-heading" className="flex items-center gap-2 font-display text-xl font-semibold tracking-[-0.02em]">
+              <QrCode size={20} className="shrink-0 text-primary-text" aria-hidden />
               QPay
             </h2>
             <span className="tnum inline-flex items-center gap-1.5 rounded-full bg-paper-2 px-3 py-1 text-sm">
@@ -160,7 +161,7 @@ function QpayInvoice({
         {/* On a phone the QR cannot be scanned from the same screen, so bank apps come first. */}
         <section className="panel order-first p-5 sm:p-6 lg:order-none" aria-labelledby="banks-heading">
           <h2 id="banks-heading" className="flex items-center gap-2 font-display text-lg font-medium">
-            <Smartphone size={20} className="text-accent" aria-hidden />
+            <Smartphone size={20} className="text-primary-text" aria-hidden />
             Банкны аппаар төлөх
           </h2>
           <p className="mt-2 text-muted">Утсаараа орж байгаа бол банкаа сонгоход апп шууд нээгдэнэ.</p>

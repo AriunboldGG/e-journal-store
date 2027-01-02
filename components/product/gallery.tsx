@@ -200,7 +200,7 @@ export function Gallery({ images, name }: { images: ProductImage[]; name: string
           onPointerUp={onPointerEnd}
           onPointerCancel={onPointerEnd}
           className={cx(
-            "absolute inset-0 select-none outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent",
+            "absolute inset-0 select-none outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
             zoomed ? (moving ? "cursor-grabbing" : "cursor-grab") : "cursor-zoom-in",
           )}
           style={{ touchAction: zoomed ? "none" : "pan-y" }}
@@ -284,7 +284,7 @@ export function Gallery({ images, name }: { images: ProductImage[]; name: string
                 className={cx(
                   "relative block overflow-hidden rounded-[12px] border bg-paper transition-[border-color,opacity]",
                   full ? "size-16 sm:size-20" : "size-20 sm:size-24",
-                  i === index ? "border-2 border-accent" : "border-line opacity-70 hover:border-line-strong hover:opacity-100",
+                  i === index ? "border-2 border-primary" : "border-line opacity-70 hover:border-line-strong hover:opacity-100",
                 )}
               >
                 <Image src={img.url} alt="" fill sizes="96px" className="object-cover" />

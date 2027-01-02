@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
+import { Loader2, MapPin, UserRound, Wallet } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition, type FormEvent } from "react";
@@ -94,7 +94,10 @@ export function CheckoutForm({ defaults, submit }: { defaults: Defaults; submit:
       <form onSubmit={onSubmit} noValidate className="panel space-y-6 p-5 sm:p-8" aria-busy={pending}>
         {message ? <FormMessage status="error" message={message} /> : null}
         <fieldset className="space-y-5">
-          <legend className="font-display text-lg font-medium">Хүлээн авагч</legend>
+          <legend className="flex items-center gap-2 font-display text-lg font-medium">
+            <UserRound size={20} className="shrink-0 text-primary-text" aria-hidden />
+            Хүлээн авагч
+          </legend>
           <div className="grid gap-5 sm:grid-cols-2">
             <TextField label="Овог нэр" name="fullName" autoComplete="name" defaultValue={defaults.fullName} error={errors.fullName} required />
             <TextField
@@ -111,7 +114,10 @@ export function CheckoutForm({ defaults, submit }: { defaults: Defaults; submit:
           </div>
         </fieldset>
         <fieldset className="space-y-5">
-          <legend className="font-display text-lg font-medium">Хүргэлтийн хаяг</legend>
+          <legend className="flex items-center gap-2 font-display text-lg font-medium">
+            <MapPin size={20} className="shrink-0 text-primary-text" aria-hidden />
+            Хүргэлтийн хаяг
+          </legend>
           <div>
             <label htmlFor="f-region" className="label">
               Хот / Аймаг
@@ -182,12 +188,15 @@ export function CheckoutForm({ defaults, submit }: { defaults: Defaults; submit:
           </div>
         </fieldset>
         <fieldset>
-          <legend className="font-display text-lg font-medium">Төлбөр</legend>
+          <legend className="flex items-center gap-2 font-display text-lg font-medium">
+            <Wallet size={20} className="shrink-0 text-primary-text" aria-hidden />
+            Төлбөр
+          </legend>
           <div className="mt-4 grid gap-3">
             {paymentOptions.map((o, i) => (
               <label
                 key={o.value}
-                className="flex cursor-pointer gap-3 rounded-[16px] border border-line bg-surface-2 p-4 transition-colors hover:border-line-strong has-[:checked]:border-accent/70 has-[:checked]:bg-accent/10"
+                className="flex cursor-pointer gap-3 rounded-[16px] border border-line bg-surface-2 p-4 transition-colors hover:border-line-strong has-[:checked]:border-primary/70 has-[:checked]:bg-primary-soft"
               >
                 <input type="radio" name="paymentMethod" value={o.value} defaultChecked={i === 0} className="check check-radio mt-0.5" />
                 <span>

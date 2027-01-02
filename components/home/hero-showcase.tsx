@@ -58,7 +58,7 @@ export function HeroShowcase({ items }: { items: ShowcaseItem[] }) {
                 <span className="line-clamp-1 font-medium">{p.name}</span>
                 <span className="tnum block font-display text-lg font-medium">{formatPrice(p.price)}</span>
               </span>
-              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-accent-ink">
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-on-primary">
                 <ArrowUpRight
                   size={20}
                   className="transition-[translate] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"

@@ -27,17 +27,17 @@ const geologica = Geologica({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Таны бизнесийн ухаалаг туслах`,
+    default: `${site.name} — онлайн дэлгүүр`,
     template: `%s | ${site.name}`,
   },
-  description: site.description,
+  description: `${site.name} дэлгүүрийн бараа. Онлайнаар захиалаарай.`,
   applicationName: site.name,
   openGraph: {
     type: "website",
     locale: "mn_MN",
     siteName: site.name,
-    title: `${site.name} — Таны бизнесийн ухаалаг туслах`,
-    description: site.description,
+    title: `${site.name} — онлайн дэлгүүр`,
+    description: `${site.name} дэлгүүрийн бараа. Онлайнаар захиалаарай.`,
     url: "/",
   },
   twitter: { card: "summary_large_image" },
@@ -62,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="fixed left-4 top-4 z-[60] -translate-y-[calc(100%+2rem)] rounded-full bg-accent px-5 py-3 font-semibold text-accent-ink transition-transform focus:translate-y-0"
+          className="fixed left-4 top-4 z-[60] -translate-y-[calc(100%+2rem)] rounded-full bg-primary px-5 py-3 font-semibold text-on-primary transition-transform focus:translate-y-0"
         >
           Үндсэн агуулга руу шилжих
         </a>

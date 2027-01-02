@@ -86,7 +86,7 @@ export function ScrollRow({
   };
 
   const arrow =
-    "grid size-11 place-items-center rounded-full border border-transparent bg-text text-bg transition-[background-color,color,border-color,scale] duration-200 hover:bg-accent hover:text-accent-ink active:scale-95 disabled:pointer-events-none disabled:border-line-strong disabled:bg-transparent disabled:text-muted disabled:opacity-60";
+    "grid size-11 place-items-center rounded-full border border-transparent bg-text text-bg transition-[background-color,color,border-color,scale] duration-200 hover:bg-primary hover:text-on-primary active:scale-95 disabled:pointer-events-none disabled:border-line-strong disabled:bg-transparent disabled:text-muted disabled:opacity-60";
 
   return (
     <>

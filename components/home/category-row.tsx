@@ -38,7 +38,7 @@ function Pill({ name, href, count }: CategoryPill) {
           {count} бүтээгдэхүүн
         </span>
       </span>
-      <span className="grid size-14 shrink-0 place-items-center rounded-full border border-line bg-bg text-text transition-colors duration-500 group-hover:border-transparent group-hover:bg-accent-on-brand group-hover:text-brand-deep group-focus-visible:border-transparent group-focus-visible:bg-accent-on-brand group-focus-visible:text-brand-deep">
+      <span className="grid size-14 shrink-0 place-items-center rounded-full border border-line bg-bg text-text transition-colors duration-500 group-hover:border-transparent group-hover:bg-primary-on-brand group-hover:text-brand-deep group-focus-visible:border-transparent group-focus-visible:bg-primary-on-brand group-focus-visible:text-brand-deep">
         <span className="relative block size-5" aria-hidden>
           <ArrowUpRight size={20} className="absolute inset-0 transition-opacity duration-300 group-hover:opacity-0 group-focus-visible:opacity-0" />
           <ArrowRight size={20} className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />

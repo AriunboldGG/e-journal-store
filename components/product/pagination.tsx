@@ -30,7 +30,7 @@ export function Pagination({ filters, pageCount }: { filters: ProductFilters; pa
             className={cx(
               item,
               "tnum",
-              p === page ? "border-accent bg-accent text-accent-ink" : "border-line hover:bg-surface-2",
+              p === page ? "border-primary bg-primary text-on-primary" : "border-line hover:bg-surface-2",
             )}
           >
             {p}

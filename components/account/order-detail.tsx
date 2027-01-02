@@ -10,7 +10,7 @@ export function StatusPill({ status }: { status: Order["status"] }) {
       ? "border-danger/40 text-danger"
       : status === "completed"
         ? "border-line-strong text-muted"
-        : "border-accent/50 text-accent";
+        : "border-ok/50 text-ok";
   return <span className={`inline-flex rounded-full border px-3 py-1 text-sm font-medium ${tone}`}>{orderStatusLabel[status]}</span>;
 }
 
@@ -96,7 +96,7 @@ export function PaymentPill({ status }: { status: Order["payment_status"] }) {
   const paid = status === "paid";
   return (
     <span
-      className={`inline-flex rounded-full border px-2.5 py-0.5 text-sm font-medium ${paid ? "border-accent/50 text-accent" : "border-warn/50 text-warn"}`}
+      className={`inline-flex rounded-full border px-2.5 py-0.5 text-sm font-medium ${paid ? "border-ok/50 text-ok" : "border-warn/50 text-warn"}`}
     >
       {paymentStatusLabel[status]}
     </span>

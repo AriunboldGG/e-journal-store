@@ -19,7 +19,7 @@ export default function ContactPage() {
     <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
       <div className="pb-10 pt-6 sm:pt-12">
         <h1 className="font-display text-[2.5rem] font-medium leading-[1.05] tracking-[-0.035em] sm:text-6xl">
-          Холбоо <span className="text-accent">барих</span>
+          Холбоо <span className="text-primary-text">барих</span>
         </h1>
         <p className="mt-4 max-w-xl text-lg text-muted">Асуулт болон санал хүсэлтээ бидэнд илгээгээрэй.</p>
       </div>
@@ -27,7 +27,7 @@ export default function ContactPage() {
         {items.map(({ icon: Icon, label, value, href }) => (
           <li key={label} className="panel flex items-start gap-4 p-5">
             <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line bg-surface-2">
-              <Icon size={20} className="text-accent" aria-hidden />
+              <Icon size={20} className="text-primary-text" aria-hidden />
             </span>
             <span className="min-w-0">
               <span className="block text-sm text-muted">{label}</span>

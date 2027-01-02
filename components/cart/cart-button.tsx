@@ -12,7 +12,7 @@ export function CartButton() {
       {hydrated && count > 0 ? (
         <span
           key={bumpKey}
-          className="bump tnum absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1 text-xs font-bold text-accent-ink"
+          className="bump tnum absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1 text-xs font-bold text-on-accent"
           aria-hidden
         >
           {count > 99 ? "99+" : count}

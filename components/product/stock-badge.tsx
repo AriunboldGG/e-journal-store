@@ -11,7 +11,7 @@ export function StockBadge({ stock, tone = "paper", showCount = false }: { stock
   const text =
     tone === "paper"
       ? { in: "text-ok-paper", low: "text-warn-paper", out: "text-danger-paper" }[state]
-      : { in: "text-accent", low: "text-warn", out: "text-danger" }[state];
+      : { in: "text-ok", low: "text-warn", out: "text-danger" }[state];
   return (
     <p className={cx("inline-flex flex-wrap items-center gap-x-2 text-sm font-medium [&>span]:whitespace-nowrap", text)}>
       <span className={cx("size-2 shrink-0 rounded-full", dot)} aria-hidden />

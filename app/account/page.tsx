@@ -41,7 +41,7 @@ async function AccountContent({ searchParams }: { searchParams: PageProps<"/acco
           Хувийн мэдээлэл
         </h2>
         {sp.password === "updated" ? (
-          <p role="status" className="mt-4 rounded-[12px] border border-accent/40 bg-accent/10 px-4 py-3">
+          <p role="status" className="mt-4 rounded-[12px] border border-ok/40 bg-ok/10 px-4 py-3">
             Нууц үг амжилттай солигдлоо.
           </p>
         ) : null}

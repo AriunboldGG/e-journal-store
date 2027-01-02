@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ReceiptText } from "lucide-react";
 import { formatPrice } from "@/lib/format";
 import { useCart } from "@/components/cart/cart-provider";
 
@@ -9,7 +10,8 @@ export function OrderSummary() {
   const { lines, subtotal } = useCart();
   return (
     <aside className="paper-card p-5 sm:p-6 lg:sticky lg:top-28" aria-labelledby="order-summary">
-      <h2 id="order-summary" className="font-display text-lg font-medium">
+      <h2 id="order-summary" className="flex items-center gap-2 font-display text-lg font-medium">
+        <ReceiptText size={20} className="shrink-0 text-primary-text" aria-hidden />
         Таны захиалга
       </h2>
       <ul className="ruled mt-4">

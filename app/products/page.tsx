@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { SearchX } from "lucide-react";
+import { Package, SearchX, ShoppingBag } from "lucide-react";
 import { getCategories, getProducts } from "@/lib/data/catalog";
 import { parseFilters } from "@/lib/data/filters";
 import { ProductCard, ProductCardSkeleton } from "@/components/product/product-card";
@@ -9,6 +9,7 @@ import { ProductFilters, SortSelect } from "@/components/product/product-filters
 import { FilterStateProvider, ResultsFrame } from "@/components/product/filter-state";
 import { Pagination } from "@/components/product/pagination";
 import { formatPrice } from "@/lib/format";
+import { TitleIcon } from "@/components/layout/title-icon";
 
 export const metadata: Metadata = {
   title: "Бүтээгдэхүүн",
@@ -21,7 +22,8 @@ export default function ProductsPage({ searchParams }: PageProps<"/products">) {
   return (
     <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
       <div className="pb-8 pt-6 sm:pt-10">
-        <h1 className="font-display text-[2rem] font-medium leading-tight tracking-[-0.03em] sm:text-5xl">
+        <h1 className="flex items-center gap-3 font-display text-[2rem] font-medium leading-tight tracking-[-0.03em] sm:text-5xl">
+          <TitleIcon icon={ShoppingBag} />
           Бүтээгдэхүүн
         </h1>
         <p className="mt-3 max-w-xl text-muted">
@@ -67,9 +69,12 @@ async function Results({ searchParams }: { searchParams: PageProps<"/products">[
   return (
     <section aria-labelledby="results-heading">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <h2 id="results-heading" className="text-muted" aria-live="polite">
-          <span className="tnum font-semibold text-text">{result.total}</span> бүтээгдэхүүн
-          {category ? <span> · {category.name}</span> : null}
+        <h2 id="results-heading" className="flex items-center gap-2 text-muted" aria-live="polite">
+          <Package size={18} className="shrink-0 text-primary-text" aria-hidden />
+          <span>
+            <span className="tnum font-semibold text-text">{result.total}</span> бүтээгдэхүүн
+            {category ? <span> · {category.name}</span> : null}
+          </span>
         </h2>
         <SortSelect />
       </div>

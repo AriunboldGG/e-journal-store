@@ -1,6 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import demo from "@/supabase/demo-data.json";
+import snapshot from "./store-catalog.json";
 import { isSupabaseConfigured } from "@/lib/env";
 import { createPublicClient } from "@/lib/supabase/public";
 import type {
@@ -14,36 +14,12 @@ import type {
 
 export const PAGE_SIZE = 24;
 
-/* ---------------------------------------------------------------- demo --- */
+/* ------------------------------------------------------------ snapshot --- */
 
-type DemoProduct = (typeof demo.products)[number];
-
-const demoCategories: Category[] = demo.categories;
-
-function fromDemo(p: DemoProduct): Product {
-  const cat = demoCategories.find((c) => c.slug === p.category)!;
-  return {
-    id: p.id,
-    name: p.name,
-    slug: p.slug,
-    short_description: p.short_description,
-    description: p.description,
-    price: p.price,
-    stock: p.stock,
-    code: p.code,
-    variants: p.variants,
-    category_id: cat.id,
-    category_slug: cat.slug,
-    category_name: cat.name,
-    sizes: p.sizes,
-    specs: p.specs,
-    is_featured: p.is_featured,
-    created_at: p.created_at,
-    images: p.images,
-  };
-}
-
-const demoProducts: Product[] = demo.products.map(fromDemo);
+/* Used until Supabase is configured: the store's products, copied from the app
+   backend by `npm run sync`. */
+const demoCategories: Category[] = snapshot.categories;
+const demoProducts: Product[] = snapshot.products;
 
 /* ------------------------------------------------------------ supabase --- */
 

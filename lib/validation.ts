@@ -60,6 +60,9 @@ export const profileSchema = z.object({ fullName, phone });
 
 export const paymentMethods = ["qpay", "bank_transfer", "cash_on_delivery"] as const;
 
+/** A UUID (Supabase) or the app's numeric product id. */
+export const productId = z.union([z.uuid(), z.string().regex(/^\d{1,19}$/)]);
+
 export const checkoutSchema = z.object({
   fullName,
   phone,
@@ -75,7 +78,7 @@ export const checkoutSchema = z.object({
   items: z
     .array(
       z.object({
-        productId: z.uuid(),
+        productId,
         size: z.string().trim().min(1).max(20).nullable().optional(),
         quantity: z.number().int().min(1).max(99),
       }),

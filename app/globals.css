@@ -16,15 +16,26 @@
   --text: #f4f6fa;
   --muted: #a5abba;
   --placeholder: rgb(165 171 186 / 0.85);
+  /* Brand tokens. A saved store theme replaces them (lib/store-theme). */
+  --primary: #8be04e;
+  --primary-hover: #a3ef6c;
+  --on-primary: #06140c;
+  --primary-soft: color-mix(in srgb, var(--primary) 12%, transparent);
+  --primary-text: #8be04e;
+  --primary-text-hover: #a3ef6c;
   --accent: #8be04e;
-  --accent-strong: #a3ef6c;
-  --accent-ink: #06140c;
-  --accent-ring: rgb(139 224 78 / 0.45);
-  --accent-focus: rgb(139 224 78 / 0.25);
+  --on-accent: #06140c;
+  --ring: #8be04e;
+  /* The deep brand panel stays dark in both modes. */
   --brand-deep: #0b5132;
   --on-brand: #eef6f0;
   --on-brand-soft: #e3efe7;
   --on-brand-muted: #c3d6ca;
+  --primary-on-brand: #8be04e;
+  --primary-on-brand-hover: #a3ef6c;
+  --on-primary-on-brand: #06140c;
+  --accent-on-brand: #8be04e;
+  --on-accent-on-brand: #06140c;
   --device: #07110c;
   /* "Paper" cards: white on light, a raised dark surface on dark. */
   --paper: #1a1c20;
@@ -41,6 +52,8 @@
   --warn-on-dark: #f3c969;
   --warn-on-paper: #f3c969;
   --ok-on-paper: #7fd67a;
+  /* Status colours are fixed; the brand never changes them. */
+  --ok: #8be04e;
   --dot-ok: #2f9e55;
   --dot-warn: #d99a1e;
   --disabled-bg: #3d5a2b;
@@ -48,9 +61,7 @@
   --shadow: rgb(0 0 0 / 0.7);
   --shadow-soft: rgb(0 0 0 / 0.5);
   --overlay: rgb(0 0 0 / 0.65);
-  --glow-a: rgb(139 224 78 / 0.22);
-  --glow-b: rgb(11 81 50 / 0.18);
-  --focus: var(--accent);
+  --focus: var(--ring);
   color-scheme: dark;
 }
 
@@ -64,16 +75,26 @@
   --text: #111214;
   --muted: #565c6b;
   --placeholder: rgb(86 92 107 / 0.85);
-  /* Darker green so accent text and buttons pass contrast on white. */
+  /* Darker green so brand text and buttons pass contrast on white. */
+  --primary: #2b7a16;
+  --primary-hover: #21640f;
+  --on-primary: #ffffff;
+  --primary-soft: color-mix(in srgb, var(--primary) 12%, transparent);
+  --primary-text: #2b7a16;
+  --primary-text-hover: #21640f;
   --accent: #2b7a16;
-  --accent-strong: #21640f;
-  --accent-ink: #ffffff;
-  --accent-ring: rgb(43 122 22 / 0.35);
-  --accent-focus: rgb(43 122 22 / 0.2);
+  --on-accent: #ffffff;
+  --ring: #2b7a16;
+  /* The deep brand panel stays dark in both modes. */
   --brand-deep: #0b5132;
   --on-brand: #eef6f0;
   --on-brand-soft: #e3efe7;
   --on-brand-muted: #c3d6ca;
+  --primary-on-brand: #8be04e;
+  --primary-on-brand-hover: #a3ef6c;
+  --on-primary-on-brand: #06140c;
+  --accent-on-brand: #8be04e;
+  --on-accent-on-brand: #06140c;
   --device: #07110c;
   --paper: #ffffff;
   --paper-2: #eef1f7;
@@ -89,6 +110,7 @@
   --warn-on-dark: #8a5a00;
   --warn-on-paper: #8a5a00;
   --ok-on-paper: #1f6b3a;
+  --ok: #2b7a16;
   --dot-ok: #2f9e55;
   --dot-warn: #d99a1e;
   --disabled-bg: #c9d6cc;
@@ -96,15 +118,12 @@
   --shadow: rgb(17 18 20 / 0.14);
   --shadow-soft: rgb(17 18 20 / 0.09);
   --overlay: rgb(17 18 20 / 0.4);
-  --glow-a: rgb(139 224 78 / 0.28);
-  --glow-b: rgb(11 81 50 / 0.1);
+  --focus: var(--ring);
   color-scheme: light;
 }
 
 /* Fixed in every theme: a QR code must stay black on white to scan. */
 :root {
-  /* Bright green reads on the deep-green brand panel in both themes. */
-  --accent-on-brand: #8be04e;
   --qr-ink: #000000;
   --qr-bg: #ffffff;
   --radius-panel: 24px;
@@ -129,9 +148,16 @@
   --color-line-strong: var(--border-strong);
   --color-text: var(--text);
   --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-text: var(--primary-text);
+  --color-primary-text-hover: var(--primary-text-hover);
   --color-accent: var(--accent);
-  --color-accent-strong: var(--accent-strong);
-  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-ring: var(--ring);
+  --color-ok: var(--ok);
   --color-brand-deep: var(--brand-deep);
   --color-paper: var(--paper);
   --color-paper-2: var(--paper-2);
@@ -146,6 +172,7 @@
   --color-ok-paper: var(--ok-on-paper);
   --color-on-brand: var(--on-brand);
   --color-paper-focus: var(--paper-focus);
+  --color-primary-on-brand: var(--primary-on-brand);
   --color-accent-on-brand: var(--accent-on-brand);
   --color-on-brand-soft: var(--on-brand-soft);
   --color-on-brand-muted: var(--on-brand-muted);
@@ -155,8 +182,6 @@
   --color-overlay: var(--overlay);
   --color-shadow: var(--shadow);
   --color-shadow-soft: var(--shadow-soft);
-  --color-glow-a: var(--glow-a);
-  --color-glow-b: var(--glow-b);
   --color-qr-ink: var(--qr-ink);
   --color-qr-bg: var(--qr-bg);
   --color-border-hover: var(--border-hover);
@@ -192,8 +217,8 @@
   }
 
   ::selection {
-    background: var(--accent);
-    color: var(--accent-ink);
+    background: var(--primary);
+    color: var(--on-primary);
   }
 
   :focus-visible {
@@ -205,7 +230,7 @@
   input,
   textarea,
   select {
-    caret-color: var(--accent);
+    caret-color: var(--ring);
   }
 
   h1,
@@ -245,7 +270,7 @@
   }
 
   /* ------------------------------------------------------------------
-     Buttons. Flat green pills.
+     Buttons. Flat brand-coloured pills.
      ------------------------------------------------------------------ */
   .btn {
     display: inline-flex;
@@ -279,12 +304,12 @@
   }
 
   .btn-primary {
-    background: var(--accent);
-    color: var(--accent-ink);
+    background: var(--primary);
+    color: var(--on-primary);
   }
 
   .btn-primary:hover:not(:disabled) {
-    background: var(--accent-strong);
+    background: var(--primary-hover);
   }
 
   /* Trailing arrows lean forward on hover. */
@@ -297,7 +322,7 @@
   }
 
   .btn-primary:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--ring);
     outline-offset: 4px;
   }
 
@@ -424,8 +449,8 @@
 
   .field:focus {
     outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-focus);
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 25%, transparent);
   }
 
   .field[aria-invalid="true"] {
@@ -449,7 +474,7 @@
   select.field {
     appearance: none;
     padding-right: 2.75rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%239BA8A1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%239AA0AE' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.9rem center;
   }
@@ -493,15 +518,15 @@
     content: "";
     width: 11px;
     height: 6px;
-    border-left: 2.5px solid var(--accent-ink);
-    border-bottom: 2.5px solid var(--accent-ink);
+    border-left: 2.5px solid var(--on-primary);
+    border-bottom: 2.5px solid var(--on-primary);
     transform: translateY(-1px) rotate(-45deg) scale(0);
     transition: transform 140ms var(--ease-out);
   }
 
   .check:checked {
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--primary);
+    border-color: var(--primary);
   }
 
   .check:checked::after {
@@ -517,7 +542,7 @@
     height: 10px;
     border: 0;
     border-radius: 9999px;
-    background: var(--accent-ink);
+    background: var(--on-primary);
     transform: scale(0);
   }
 
@@ -536,7 +561,7 @@
   }
 
   .link:hover {
-    color: var(--accent-strong);
+    color: var(--primary-text-hover);
     text-decoration-color: currentColor;
   }
 
@@ -603,6 +628,11 @@ h2.font-display.text-3xl {
 h1.font-display span,
 h2.font-display.text-3xl span {
   font-weight: 600;
+}
+
+/* A saved store name or logo appears once it has loaded, never the default first. */
+[data-brand="custom"] [data-brand-slot]:not([data-ready]) {
+  visibility: hidden;
 }
 
 /* Theme switch: one short cross-fade of the whole page. */
@@ -706,8 +736,8 @@ h2.font-display.text-3xl span {
   height: 40px;
   flex: none;
   border-radius: 9999px;
-  background: var(--accent-ink);
-  color: var(--accent);
+  background: var(--on-primary);
+  color: var(--primary);
 }
 
 .cta-dot > svg {
@@ -725,7 +755,7 @@ h2.font-display.text-3xl span {
   transition-timing-function: var(--ease-out);
 }
 
-/* Over the green app panel the pill takes the panel's colours; everything inside follows. */
+/* Over the brand app panel the pill takes the panel's colours; everything inside follows. */
 .site-pill[data-over-brand] {
   --surface: var(--brand-deep);
   --surface-2: rgb(255 255 255 / 0.14);
@@ -734,10 +764,15 @@ h2.font-display.text-3xl span {
   --text: var(--on-brand);
   --muted: var(--on-brand-muted);
   --placeholder: var(--on-brand-muted);
+  --primary: var(--primary-on-brand);
+  --primary-hover: var(--primary-on-brand-hover);
+  --on-primary: var(--on-primary-on-brand);
+  --primary-text: var(--primary-on-brand);
+  --primary-text-hover: var(--primary-on-brand-hover);
   --accent: var(--accent-on-brand);
-  --accent-strong: #a3ef6c;
-  --accent-ink: #06140c;
-  --focus: var(--accent-on-brand);
+  --on-accent: var(--on-accent-on-brand);
+  --ring: var(--primary-on-brand);
+  --focus: var(--primary-on-brand);
   color: var(--text);
 }
 

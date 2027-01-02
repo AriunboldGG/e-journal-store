@@ -17,6 +17,7 @@ npm run lint
 
 ## What works today, with no backend
 
+- **Your store's products:** `npm run sync` copies the store name and products from the app backend into [lib/data/](lib/data/). It needs `.env.store` (never committed) with `STORE_API_URL`, `STORE_CDN_URL`, `STORE_PHONE` and `STORE_PIN`. Prices and stock are as of the last sync; products without a price are left out. The demo data below is no longer shown.
 - **Products** come from [supabase/demo-data.json](supabase/demo-data.json): 26 demo items in 5 categories.
   - Each item has a list of sizes.
   - To change the products, edit [scripts/build-demo-data.mjs](scripts/build-demo-data.mjs), then run `node scripts/build-demo-data.mjs` and `node scripts/generate-seed-sql.mjs`.
@@ -37,6 +38,7 @@ npm run lint
 
   **No money moves.**
 - **Light and dark themes:** the sun/moon button in the header and the phone menu switches them. Dark is the default. The choice is saved in the `td-theme` cookie, and a small script in `<head>` applies it before the page draws, so the wrong theme never flashes. All colours are CSS variables in [app/globals.css](app/globals.css). The QPay QR code is always black on white.
+- **Store brand:** `/theme-preview` (not in any menu, noindex) sets the store name, logo, two colours and default mode. Code is in [lib/store-theme/](lib/store-theme/). It is saved in this browser only; to connect the app backend, implement `ThemeSource` and change the last line of [lib/store-theme/source.ts](lib/store-theme/source.ts). Tests: `npm test`.
 - **My account:** edit name and phone; see totals; see current orders and order history (completed and cancelled) with order and payment status; open an order; pay an unpaid QPay order; or cancel it.
 
 ## Connecting the backend later

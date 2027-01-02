@@ -17,11 +17,11 @@ export function Categories({ categories, counts }: { categories: Category[]; cou
         id="cat-heading"
         title={
           <span className="flex items-center gap-2 whitespace-nowrap !font-light max-md:text-[clamp(1.125rem,6.2vw,1.875rem)] sm:gap-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-accent/12 text-accent max-[359px]:hidden sm:size-12">
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary-soft text-primary-text max-[359px]:hidden sm:size-12">
               <LayoutGrid size={22} aria-hidden />
             </span>
             <span className="!font-light">
-              Ангиллаар <span className="text-accent">хайх</span>
+              Ангиллаар <span className="text-primary-text">хайх</span>
             </span>
           </span>
         }
@@ -43,22 +43,22 @@ export function Featured({ products }: { products: Product[] }) {
         id="featured-heading"
         title={
           <span className="flex items-center gap-2 whitespace-nowrap !font-light max-md:text-[clamp(1.125rem,6.2vw,1.875rem)] sm:gap-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-accent/12 text-accent max-[359px]:hidden sm:size-12">
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary-soft text-primary-text max-[359px]:hidden sm:size-12">
               <Star size={22} aria-hidden />
             </span>
             <span className="!font-light">
-              Онцлох <span className="text-accent">бүтээгдэхүүн</span>
+              Онцлох <span className="text-primary-text">бүтээгдэхүүн</span>
             </span>
           </span>
         }
         action={
           <Link
             href="/products"
-            className="group inline-flex size-11 items-center justify-center gap-3 rounded-full border border-line-strong bg-surface font-medium transition-colors duration-200 hover:border-accent lg:w-auto lg:pl-5 lg:pr-1"
+            className="group inline-flex size-11 items-center justify-center gap-3 rounded-full border border-line-strong bg-surface font-medium transition-colors duration-200 hover:border-primary lg:w-auto lg:pl-5 lg:pr-1"
           >
             {/* Phones and tablets show the arrow alone, so it fits beside the title. */}
             <span className="max-lg:sr-only">Бүгдийг үзэх</span>
-            <span className="grid size-9 place-items-center rounded-full bg-accent/12 text-accent transition-colors duration-200 group-hover:bg-accent group-hover:text-accent-ink">
+            <span className="grid size-9 place-items-center rounded-full bg-primary-soft text-primary-text transition-colors duration-200 group-hover:bg-primary group-hover:text-on-primary">
               <ArrowRight size={18} className="transition-[translate] duration-200 group-hover:translate-x-0.5" aria-hidden />
             </span>
           </Link>
@@ -82,7 +82,7 @@ export function HowItWorks() {
       <div className={`${sectionWrap} grid gap-12 py-16 sm:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16`}>
         <div>
           <h2 id="how-heading" className="font-display text-3xl font-medium tracking-[-0.03em] sm:text-4xl">
-            Захиалга <span className="text-accent">гурван алхам</span>
+            Захиалга <span className="text-primary-text">гурван алхам</span>
           </h2>
           <p className="mt-5 max-w-sm text-muted">Хүссэн газраасаа, хүссэн бараагаа захиалаад аваарай</p>
         </div>
@@ -91,7 +91,7 @@ export function HowItWorks() {
             // Each step lights 500ms after the last; the line below draws in between.
             <li
               key={s.title}
-              className="step relative flex gap-5 rounded-[24px] border border-accent/60 bg-accent/[0.07] p-5 sm:p-6"
+              className="step relative flex gap-5 rounded-[24px] border border-primary/60 bg-primary/[0.07] p-5 sm:p-6"
               style={{ ["--d" as string]: `${i * 500}ms` }}
             >
               {i < steps.length - 1 ? (
@@ -102,7 +102,7 @@ export function HowItWorks() {
                 />
               ) : null}
               <span
-                className="step-badge tnum relative z-10 grid size-9 shrink-0 place-items-center rounded-full border border-accent bg-accent font-display text-sm font-semibold text-accent-ink"
+                className="step-badge tnum relative z-10 grid size-9 shrink-0 place-items-center rounded-full border border-primary bg-primary font-display text-sm font-semibold text-on-primary"
                 style={{ ["--d" as string]: `${i * 500}ms` }}
               >
                 {i + 1}
@@ -127,7 +127,7 @@ export function AppSection() {
         <div className="relative grid grid-cols-[minmax(0,1fr)] items-center gap-12 px-6 py-12 sm:px-12 sm:py-16 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
             <h2 id="app-heading" className="font-display text-3xl font-medium leading-[1.1] tracking-[-0.03em] sm:text-[2.75rem]">
-              Цахим дэвтэр <span className="text-accent-on-brand">апп</span>
+              Цахим дэвтэр <span className="text-primary-on-brand">апп</span>
             </h2>
             <p className="mt-4 text-xl text-on-brand-soft">{site.tagline}</p>
             <p className="mt-4 max-w-xl text-on-brand-muted">
@@ -180,7 +180,7 @@ export function Faq() {
     <section aria-labelledby="faq-heading" className={`${sectionWrap} grid gap-10 py-16 sm:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16`}>
       <div>
         <h2 id="faq-heading" className="font-display text-3xl font-medium tracking-[-0.03em] sm:text-4xl">
-          Түгээмэл <span className="text-accent">асуулт</span>
+          Түгээмэл <span className="text-primary-text">асуулт</span>
         </h2>
         <p className="mt-5 max-w-sm text-muted">
           Хариулт олдсонгүй юу?{" "}
